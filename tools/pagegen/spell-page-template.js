@@ -98,7 +98,6 @@ function methodColor(m) {
 }
 
 const dutyUnlocks = require("../data/duty-unlocks.json");
-const fateSpawns = require("../data/fate-spawns.json");
 const huntSpawns = require("../data/hunt-spawns.json");
 
 function methodMapLinks(method, url) {
@@ -112,8 +111,8 @@ function methodMapLinks(method, url) {
   if (method.type === "map" && method.position?.length >= 2) {
     links.push(`<a href="${esc(url)}&amp;map=encounter">查看野怪位置</a>`);
   }
-  if (method.type === "hunt" || method.type === "fate") {
-    const spawn = method.type === "fate" ? fateSpawns[method.name] : huntSpawns[method.mob];
+  if (method.type === "hunt") {
+    const spawn = huntSpawns[method.mob];
     const count = spawn && spawn.map === method.map ? spawn.positions.length : method.position?.length >= 2 ? 1 : 0;
     if (count) links.push(`<a href="${esc(url)}&amp;map=encounter">查看刷新点（${count}）</a>`);
   }
