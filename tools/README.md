@@ -24,6 +24,7 @@
 | `map-keys.json` | **自动生成**：`update/update-map-keys.js` 用 XIVAPI 反查中文地名 | `src/lib/map.ts` |
 | `fate-spawns.json` | 按 FATE 名称、游戏 ID 和所属地图维护的游戏内 X、Y 坐标数组 | 途径列表、地图弹窗、技能详情页 |
 | `descriptions.json` | **自动生成 + 缓存**：`update/update-descriptions.js` 抓取的官方描述（text + html 双格式） | `pagegen/generate-spell-pages.js`（详情页用 html、llms 用 text） |
+| `spellbook.json` | 国服客户端青魔法书条目，以动作 ID 为键，记录上游提交号 | 静态详情页与开发预览 |
 | `spell-history.json` | **离线生成，随仓库提交**：`update/import-spell-history.py` 从国服各版本标签的 `ActionTransient.csv` 生成版本索引与逐技能文本差异 | `pagegen/spell-page-template.js`（详情页「历史变更」区块） |
 | `spell-history-summaries.json` | **人工维护**：按动作 ID + 变更版本填写中文摘要；缺失时页面显示「描述文本变更」 | `pagegen/spell-page-template.js` |
 
@@ -122,7 +123,9 @@ node tools/update/sync-fate-spawns.js /path/to/fates.json
 
 FATE 行按 name、map 匹配 fate-spawns.json；新增事件请先登记并同步共享坐标，再导入途径。旧单点 position 仍可读取。单条 questStart 可填 mainScenario（true/false）；同一副本共用的主线标记维护在 duty-unlocks.json。
 
-技能详情页的响应式布局由开发预览与静态生成共用的 `pagegen/spell-page-template.js` 维护。视口达到 56rem 时，效果与获取途径并排显示；较窄视口按效果、获取途径、历史变更依次排列。
+技能详情页的响应式布局由开发预览与静态生成共用的 `pagegen/spell-page-template.js` 维护。视口达到 56rem 时，左栏展示效果和青魔法书描述，右栏展示获取途径；较窄视口按效果、青魔法书描述、获取途径、历史变更依次排列。
+
+从仓库根目录运行 `python3 tools/update/import-spellbook.py` 可从固定的国服解包版本重新采集青魔法书。更新数据版本可传入 `--revision <上游提交 SHA>`。脚本通过行键关联 `AozAction.Action` 与 `AozActionTransient.Description`，核对书中编号和覆盖率后写入缓存。日常构建直接读取缓存。
 
 静态技能详情页的 `spell-page-template.js` 也为有 position 的 map 途径生成野怪地点深链，与主列表单点入口一致。
 

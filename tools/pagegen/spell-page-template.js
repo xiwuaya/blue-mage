@@ -120,6 +120,7 @@ function methodMapLinks(method, url) {
   return links.join(" ");
 }
 
+const spellbook = require("../data/spellbook.json").descriptions;
 const archive = require("../data/spell-history.json");
 const summaries = require("../data/spell-history-summaries.json");
 const notes51 = "https://na.finalfantasyxiv.com/lodestone/topics/detail/3a23a8ba13b2c4152681ec4fa5716915b851002f";
@@ -183,7 +184,7 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--gold); outline
 .icon { width: clamp(48px, 6vw, 64px); height: auto; border-radius: 6px; flex: none; }
 h1 { margin: 0; font-size: clamp(1.45rem, 3vw, 2.2rem); line-height: 1.2; }
 .facts { margin: 6px 0 0; font-size: .9rem; color: var(--muted); }
-.overview, .methods { display: grid; gap: 12px; }
+.overview, .spell-info, .methods { display: grid; gap: 12px; }
 .panel, .history {
   min-width: 0;
   padding: clamp(14px, 2vw, 24px);
@@ -192,7 +193,9 @@ h1 { margin: 0; font-size: clamp(1.45rem, 3vw, 2.2rem); line-height: 1.2; }
   border-radius: 10px;
 }
 h2 { margin: 0 0 12px; font-size: 1.1rem; }
-.effect p { margin: 0; }
+.spell-info { min-width: 0; align-content: start; }
+.spell-info p { margin: 0; }
+.spellbook p { white-space: pre-line; }
 .methods { list-style: none; margin: 0; padding: 0; }
 .method { min-width: 0; padding: 12px 14px; background: #282828; border-radius: 6px; }
 .badge { display: table; color: var(--muted); font-size: .78rem; margin-bottom: 4px; }
@@ -216,7 +219,6 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
 .meta { color: var(--muted); font-size: .8rem; }
 @media (min-width: 56rem) {
   .overview { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; gap: 18px; }
-  .panel:only-child { grid-column: 1 / -1; }
   .methods { grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
 }
 @media (max-width: 35rem) {
@@ -323,6 +325,9 @@ function renderSpellPage({
     )
     .join("");
 
+  const bookText = spellbook[spell.action];
+  if (!bookText) throw new Error(`No.${spell.no} ${spell.spell} 缺少青魔法书描述，请运行 import-spellbook.py。`);
+
   const descHtml = descriptionHtml
     ? `<section class="panel effect"><h2>效果</h2><p>${descriptionHtml}</p></section>`
     : "";
@@ -366,7 +371,10 @@ function renderSpellPage({
   </div>
 </header>
 <div class="overview">
+<div class="spell-info">
 ${descHtml}
+<section class="panel spellbook"><h2>青魔法书描述</h2><p>${esc(bookText)}</p></section>
+</div>
 <section class="panel">
 <h2>获取途径（${spell.method.length} 条）</h2>
 <ol class="methods">${methodsHtml}
