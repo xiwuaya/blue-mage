@@ -109,6 +109,9 @@ function methodMapLinks(method, url) {
     const label = [purpose, pickup.quest, pickup.npc, pickup.map].filter(Boolean).join(" · ");
     links.push(`<a href="${esc(url)}&amp;map=quest">${esc(label)} (X:${esc(pickup.position[0])}, Y:${esc(pickup.position[1])})</a>`);
   }
+  if (method.type === "map" && method.position?.length >= 2) {
+    links.push(`<a href="${esc(url)}&amp;map=encounter">查看野怪位置</a>`);
+  }
   if (method.type === "hunt" || method.type === "fate") {
     const spawn = method.type === "fate" ? fateSpawns[method.name] : huntSpawns[method.mob];
     const count = spawn && spawn.map === method.map ? spawn.positions.length : method.position?.length >= 2 ? 1 : 0;

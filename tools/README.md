@@ -17,7 +17,7 @@
 
 | 文件 | 来源 | 消费方 |
 | --- | --- | --- |
-| `spells.json` | **自动生成**：`update/update-methods.js` 把 `method_updates.csv` 的增量应用到既有数据上 | `src/lib/spell.ts`、`src/lib/useSpellSync.ts`、`pagegen/` 全部脚本 |
+| `spells.json` | **随仓库维护**：`update/update-methods.js` 把 `method_updates.csv` 的增量应用到既有数据上 | `src/lib/spell.ts`、`src/lib/useSpellSync.ts`、`pagegen/` 全部脚本 |
 | `spells.csv` | 上游游戏数据（历史源，`oneoff/parse.js` 的输入） | 仅 `oneoff/parse.js` |
 | `method_updates.csv` | **人工维护**：新学习途径的增量更新 | `update/update-methods.js` |
 | `override.json` | 人工维护：parse.js 的字段覆盖 | 仅 `oneoff/parse.js` |
@@ -103,3 +103,25 @@ python tools/update/import-spell-history.py /path/to/ffxiv-datamining-cn
 ```sh
 node tools/update/sync-fate-spawns.js /path/to/fates.json
 ```
+
+### 学习途径 CSV 导入
+
+在仓库根目录运行 `node tools/update/update-methods.js`，或在构建前由 prebuild 调用。按列名读取，支持原 13 列表头与原顺序的无表头数据。保存为 UTF-8 CSV，坐标单元格含逗号，使用表格软件导出时会自动加双引号。`read-csv.js` 支持 BOM、CRLF、单元格内换行及成对双引号。
+
+| 列 | 输入约定 |
+| --- | --- |
+| `no,operation,pos` | 技能书编号；新增用 `+`，pos 是前面已有几条；删除用 `-`，pos 为从 1 开始的序号。留空或 0 均操作首位。 |
+| `type,level` | 新增必填，支持原中文类型别名和英文枚举，等级为正整数。 |
+| `map,name,mob,text` | 野怪、狩猎、理符填 map、mob；FATE 再填 name；副本、职业任务等具名内容填 name、mob；special 填 text。 |
+| `position,rank,note,color` | 可选。position 是战斗单点 X,Y 或 X,Y,Z；hunt 按 mob 和 map 引用共享表，旧单点也可导入。 |
+| `questNpc,questMap,questPosition` | 单条途径需要接取地图时三项一起填写，转换为 questStart 的 npc、map、position。 |
+| `quest,questId,questMapKey` | 可选任务名、任务数字行号、接取地图或楼层数字编号。共享副本解锁依旧按 name 查 duty-unlocks.json。 |
+| `status` | 新指令留空。成功行以后跳过，失败行写明原因并返回非零退出码。修正后重跑即可。已成功的新增行如需修改，应修改对应 JSON 或执行删除、再新增。 |
+
+例如理符在外层 map 填战斗地点，在 questNpc、questMap、questPosition 分别填“艾洛因”“伊修加德基础层”“10.1,10.3”。每只新狩猎怪的全部候选点维护在 hunt-spawns.json，共享表不是 CSV 的逐技能字段。update-map-keys.js 同时收集没有显式 mapKey 的共享解锁地点。历史 parse.js 识别 Elite Mark 时输出 hunt，并保留野怪坐标的数字 Z；它仍仅供早期数据溯源。
+
+FATE 行按 name、map 匹配 fate-spawns.json；新增事件请先登记并同步共享坐标，再导入途径。旧单点 position 仍可读取。单条 questStart 可填 mainScenario（true/false）；同一副本共用的主线标记维护在 duty-unlocks.json。
+
+静态技能详情页的 `spell-page-template.js` 也为有 position 的 map 途径生成野怪地点深链，与主列表单点入口一致。
+
+`sync-fate-spawns.js` 会先检查本地地图编号为整数，再与上游编号比对，避免两侧同时缺少地图编号时通过校验。

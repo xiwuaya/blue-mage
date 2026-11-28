@@ -18,6 +18,7 @@ const lines = [];
 for (const [name, entry] of Object.entries(catalog)) {
   const point = upstream[entry.id]?.position;
   assert(point && Number.isFinite(point.x) && Number.isFinite(point.y), `缺少事件中心：${name}`);
+  assert(Number.isSafeInteger(mapKeys[entry.map]), `地图编号缺失：${entry.map}`);
   assert.strictEqual(point.map, mapKeys[entry.map], `地图编号不匹配：${name}`);
   const positions = [[point.x, point.y]];
   for (const pair of entry.positions.slice(1)) {
