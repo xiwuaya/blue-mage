@@ -122,6 +122,8 @@ node tools/update/sync-fate-spawns.js /path/to/fates.json
 
 FATE 行按 name、map 匹配 fate-spawns.json；新增事件请先登记并同步共享坐标，再导入途径。旧单点 position 仍可读取。单条 questStart 可填 mainScenario（true/false）；同一副本共用的主线标记维护在 duty-unlocks.json。
 
+技能详情页的响应式布局由开发预览与静态生成共用的 `pagegen/spell-page-template.js` 维护。视口达到 56rem 时，效果与获取途径并排显示；较窄视口按效果、获取途径、历史变更依次排列。
+
 静态技能详情页的 `spell-page-template.js` 也为有 position 的 map 途径生成野怪地点深链，与主列表单点入口一致。
 
 `sync-fate-spawns.js` 会先检查本地地图编号为整数，再与上游编号比对，避免两侧同时缺少地图编号时通过校验。
