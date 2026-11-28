@@ -19,45 +19,78 @@
 <meta name="twitter:image" content="https://bluemagic.badend.cn/og-image.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"青魔法来源查询","item":"https://bluemagic.badend.cn/blue-mage/"},{"@type":"ListItem","position":2,"name":"万变水波","item":"https://bluemagic.badend.cn/blue-mage/spell/18296/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"FF14 万变水波怎么学？有哪些获取途径？","acceptedAnswer":{"@type":"Answer","text":"万变水波（No.51，Lv.60）是最终幻想14青魔法师技能，共 5 条获取途径：\n1. [大型任务] 亚历山大机神城 启动之章3 - 有生命活水（Lv.60）\n2. [大型任务] 亚历山大零式机神城 启动之章3 - 有生命活水（Lv.60）\n3. [假面狂欢] 假面狂欢29 - 水之式神、水龙卷（Lv.60） 备注：水龙卷自爆之后就可以习得。天青斗场中最难的一关，请慎重考虑\n4. [寻宝] 巡梦金库 - 金库液态灵魂（Lv.100） 备注：寻宝：陈旧的卡冈图亚革地图（G18），需要测试\n5. [迷宫] 红玉火山狱之盖 - 泉之式神（Lv.70） 备注：确定不会使用，BOSS#2后精英怪1只"}}]}]}</script>
 <style>
-:root{color-scheme:dark}
-*{box-sizing:border-box}
-body{margin:0;background:#2b2b2b;color:#fff;font-family:"Avenir",Helvetica,Arial,sans-serif;line-height:1.65}
-.crumbs{max-width:760px;margin:0 auto;padding:16px 16px 0;font-size:.85rem;opacity:.8}
-.crumbs a{color:#ffbe31;text-decoration:none}
-.crumbs a:hover{text-decoration:underline}
-main{max-width:760px;margin:0 auto;padding:4px 16px 32px}
-.head{display:flex;gap:16px;align-items:center;margin:20px 0 8px}
-.icon{width:64px;height:64px;border-radius:6px;box-shadow:0 2px 2px #070707;flex:none}
-h1{margin:0;font-size:1.6rem;font-weight:600}
-.facts{margin:4px 0 0;opacity:.8;font-size:.9rem}
-h2{font-size:1.05rem;color:#ffbe31;margin:28px 0 8px}
-.method{margin:0 0 14px;list-style:none}
-ol.methods{padding-left:0}
-.badge{display:inline-block;font-size:.72rem;background:#3a3a3a;border-radius:4px;padding:1px 6px;margin-right:8px;vertical-align:1px;color:#ddd}
-sup{opacity:.8}
-.note{margin:3px 0 0;font-size:.8rem;opacity:.75}
-.pager{display:flex;justify-content:space-between;gap:12px;margin-top:28px}
-.pager a{color:#ffbe31;text-decoration:none}
-.pager a:hover{text-decoration:underline}
-footer{border-top:1px solid #444;margin-top:28px;padding-top:12px;font-size:.85rem}
-footer a{color:#ffbe31;text-decoration:none}
-footer a:hover{text-decoration:underline}
-.meta{opacity:.6;font-size:.78rem}
-.history{margin:20px 0;border-block:1px solid #525252;padding:8px 0}
-.history summary{cursor:pointer;padding:5px 0}
-.history>summary strong,.history a{color:#ffbe31}
-.history>summary span{display:inline-block;max-width:100%;vertical-align:bottom;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.87rem;color:#ddd}
-.history ol{list-style:none;padding:0 0 0 14px}
-.history li{border-left:2px solid #666;padding:0 12px;margin:18px 0}
-.history p{margin:4px 0}.history .sources{margin-top:10px;font-size:.85rem}
-.wording{white-space:pre-wrap;overflow-wrap:anywhere;background:#202020;padding:8px 12px}
-.wording mark{color:#efffd9;background:#355138}.old mark{color:#ffe6dd;background:#633e38}
-.history summary:focus-visible{outline:2px solid #ffbe31}
-@media (max-width:480px){.head{gap:10px}.icon{width:48px;height:48px}h1{font-size:1.3rem}}
+:root {
+  color-scheme: dark;
+  --gold: #ffbe31;
+  --muted: #c2beba;
+  --panel: #313131;
+  --edge: #484541;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #252525;
+  color: #faf8f4;
+  font-family: "Avenir", Helvetica, Arial, sans-serif;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+main, .crumbs { max-width: 80rem; margin-inline: auto; padding-inline: clamp(12px, 3vw, 40px); }
+main { padding-bottom: 32px; }
+a, h2, .history > summary strong { color: var(--gold); }
+a { text-underline-offset: .2em; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.crumbs { padding-top: 8px; font-size: .85rem; color: var(--muted); }
+.crumbs a, .method a, footer a, .sources a { display: inline-block; padding-block: 8px; }
+.head { display: flex; align-items: center; gap: 14px; padding-block: 14px 22px; }
+.icon { width: clamp(48px, 6vw, 64px); height: auto; border-radius: 6px; flex: none; }
+h1 { margin: 0; font-size: clamp(1.45rem, 3vw, 2.2rem); line-height: 1.2; }
+.facts { margin: 6px 0 0; font-size: .9rem; color: var(--muted); }
+.overview, .spell-info, .methods { display: grid; gap: 12px; }
+.panel, .history {
+  min-width: 0;
+  padding: clamp(14px, 2vw, 24px);
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+}
+h2 { margin: 0 0 12px; font-size: 1.1rem; }
+.spell-info { min-width: 0; align-content: start; }
+.spell-info p { margin: 0; }
+.spellbook p { white-space: pre-line; }
+.methods { list-style: none; margin: 0; padding: 0; }
+.method { min-width: 0; padding: 12px 14px; background: #282828; border-radius: 6px; }
+.badge { display: table; color: var(--muted); font-size: .78rem; margin-bottom: 4px; }
+.method a { display: block; width: fit-content; max-width: 100%; font-size: .9rem; }
+sup { white-space: nowrap; }
+.note { margin: 6px 0 0; color: var(--muted); font-size: .9rem; }
+.history { margin-top: 12px; padding-block: 4px; }
+.history summary { cursor: pointer; padding-block: 10px; }
+.history > summary span { margin-inline-start: .5em; color: var(--muted); font-size: .9rem; }
+.history ol { list-style: none; padding: 0; }
+.history li { border-left: 2px solid #666; padding-inline: 12px; margin-block: 18px; }
+.history p { margin: 4px 0; }
+.sources { font-size: .85rem; }
+.wording { white-space: pre-wrap; background: #202020; padding: 8px 12px; }
+.wording mark { color: #efffd9; background: #355138; }
+.old mark { color: #ffe6dd; background: #633e38; }
+.pager { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 20px; }
+.pager a { display: flex; align-items: center; min-height: 44px; padding: 8px 12px; border: 1px solid var(--edge); border-radius: 6px; }
+.pager [rel="next"] { justify-content: flex-end; text-align: end; }
+footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; }
+.meta { color: var(--muted); font-size: .8rem; }
+@media (min-width: 56rem) {
+  .overview { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; gap: 18px; }
+  .methods { grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+}
+@media (max-width: 35rem) {
+  .history > summary span { display: block; margin-inline-start: 1.1em; }
+  .method a, .sources a { padding-block: 11px; }
+}
 </style>
 </head>
 <body>
-<nav class="crumbs"><a href="/blue-mage/">首页</a> › <a href="/blue-mage/">青魔法一览</a> › 万变水波</nav>
+<nav class="crumbs" aria-label="面包屑"><a href="/blue-mage/">首页</a> › <a href="/blue-mage/">青魔法一览</a> › 万变水波</nav>
 <main>
 <header class="head">
   <img class="icon" src="/blue-mage/assets/072252.e6cc601a.png" srcset="/blue-mage/assets/072252.e6cc601a.png 1x, /blue-mage/assets/072252_hr1.e4c29cc4.png 2x" alt="万变水波图标" width="64" height="64">
@@ -66,9 +99,13 @@ footer a:hover{text-decoration:underline}
     <p class="facts">No.51 · Lv.60 · 5.15 版本 · 最终幻想14 青魔法师技能</p>
   </div>
 </header>
-<section><h2>效果</h2><p>向自身前方发动水属性扇形范围魔法攻击　<span style="color:rgba(0,204,34,1);">威力：</span>220<br>攻击复数敌人时，对第一个之外的敌人威力降低50%<br><span style="color:rgba(0,204,34,1);">追加效果：</span>将范围内的敌人击退15米</p></section>
-
-<section>
+<div class="overview">
+<div class="spell-info">
+<section class="panel effect"><h2>效果</h2><p>向自身前方发动水属性扇形范围魔法攻击　<span style="color:rgba(0,204,34,1);">威力：</span>220<br>攻击复数敌人时，对第一个之外的敌人威力降低50%<br><span style="color:rgba(0,204,34,1);">追加效果：</span>将范围内的敌人击退15米</p></section>
+<section class="panel spellbook"><h2>青魔法书描述</h2><p>有生命活水的特殊攻击。
+机械装置“水合核心”通过操控流体创造了激流。如果能用魔法进行再现，就算再巨大的敌人也都可以冲走了。</p></section>
+</div>
+<section class="panel">
 <h2>获取途径（5 条）</h2>
 <ol class="methods">
       <li class="method">
@@ -103,14 +140,16 @@ footer a:hover{text-decoration:underline}
       </li>
 </ol>
 </section>
+</div>
 
-    <nav class="pager">
+
+    <nav class="pager" aria-label="相邻技能">
       <a href="/blue-mage/spell/18295/" rel="prev">« No.50 高山气流</a>
       <a href="/blue-mage/spell/18297/" rel="next">No.52 狂风暴雪 »</a>
     </nav>
 <footer>
 <p><a href="/blue-mage/?search=%E4%B8%87%E5%8F%98%E6%B0%B4%E6%B3%A2">在查询工具中打开「万变水波」</a>（可按副本 / 地图筛选，标记学习进度）</p>
-<p class="meta">青魔法来源查询 · 构建于 2026-11-28 · 游戏数据来源：最终幻想14</p>
+<p class="meta">青魔法来源查询 · 构建于 2026-11-29 · 游戏数据来源：最终幻想14</p>
 </footer>
 </main>
 </body>
