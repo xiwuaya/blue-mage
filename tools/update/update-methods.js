@@ -33,7 +33,7 @@ const colorMap = {
 };
 
 const oldFields = ['no', 'operation', 'pos', 'type', 'position', 'rank', 'map', 'name', 'mob', 'level', 'note', 'color', 'status'];
-const fields = [...oldFields.slice(0, -1), 'text', 'questNpc', 'questMap', 'questPosition', 'quest', 'questId', 'questMapKey', 'status'];
+const fields = [...oldFields.slice(0, -1), 'text', 'questNpc', 'questMap', 'questPosition', 'quest', 'questId', 'questMapKey', 'mainScenario', 'status'];
 const required = {
   map: ['map', 'mob'], hunt: ['map', 'mob'], levequests: ['map', 'mob'],
   fate: ['map', 'name', 'mob'], special: ['text'],
@@ -56,6 +56,7 @@ function point(value, field) {
   return parts.map(Number);
 }
 
+const fates = require('../data/fate-spawns.json');
 const hunts = require('../data/hunt-spawns.json');
 
 function makeMethod(row) {
@@ -78,12 +79,21 @@ function makeMethod(row) {
     check((spawn?.map === row.map && spawn.positions?.length) || method.position,
       '请先在 hunt-spawns.json 登记同名同图的刷新点，或填写单点 position');
   }
-  if (row.questNpc || row.questMap || row.questPosition || row.quest || row.questId || row.questMapKey) {
+  if (type === 'fate') {
+    const spawn = fates[row.name];
+    check((spawn?.map === row.map && spawn.positions?.length) || method.position,
+      '请先在 fate-spawns.json 登记同名同图的刷新点，或填写旧格式单点 position');
+  }
+  if (row.mainScenario || row.questNpc || row.questMap || row.questPosition || row.quest || row.questId || row.questMapKey) {
     check(row.questNpc && row.questMap && row.questPosition, '任务接取点须同时填写 questNpc、questMap、questPosition');
     const start = { npc: row.questNpc, map: row.questMap, position: point(row.questPosition, 'questPosition') };
     if (row.quest) start.quest = row.quest;
     if (row.questId) start.questId = integer(row.questId, 'questId');
     if (row.questMapKey) start.mapKey = integer(row.questMapKey, 'questMapKey');
+    if (row.mainScenario) {
+      check(['true', 'false'].includes(row.mainScenario), 'mainScenario 须为 true 或 false');
+      if (row.mainScenario === 'true') start.mainScenario = true;
+    }
     method.questStart = start;
   }
   return method;
