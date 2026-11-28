@@ -67,7 +67,7 @@ const user1Spells = ref<string>("");
 const mainUserSlot = ref<number>(loadSetting<number>("main-user-slot") ?? 0);
 const editAllUsers = ref(loadSetting<boolean>("edit-all-users") ?? (mainUserSlot.value === 0));
 // 空文本表示未配置的队友，保留非空标记才能继续编辑已全部掌握的队友。
-const fullyLearned = "已全部掌握";
+export const fullyLearned = "已全部掌握";
 const formatSlotText = (slot: number, text: string) => slot > 0 && !text ? fullyLearned : text;
 
 // 解析「未掌握技能编号串」。锁定技能永远已掌握，任何来源的文本都不能把它算作未掌握。

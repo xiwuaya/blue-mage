@@ -19,13 +19,6 @@ const MapModal = defineAsyncComponent(() => import("./components/MapModal.vue"))
 
 const {
   spellStatus,
-  partyData,
-  partyNames,
-  partyColors,
-  partyVisibilityStates,
-  user1Name,
-  user1VisibilityState,
-  user1Spells,
   mainUserSlot,
   mainUserName,
   editAllUsers,
@@ -221,13 +214,6 @@ const handleTypeChange = (type: string, checked: boolean) => {
   </Teleport>
 
   <PartyModal 
-    v-model:user1Spells="user1Spells" 
-    v-model:user1Name="user1Name"
-    v-model:partyData="partyData" 
-    v-model:partyNames="partyNames" 
-    v-model:partyColors="partyColors"
-    v-model:user1VisibilityState="user1VisibilityState"
-    v-model:partyVisibilityStates="partyVisibilityStates"
     :filterTypes="filterTypes"
     :orderByUnlearned="orderByUnlearned"
     :show="showPartyModal"
