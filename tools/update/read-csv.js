@@ -1,50 +1,33 @@
-module.exports = function (content, fields) {
-  const lines = []
-  let line = []
-  
-  let inQuote = false
-  let buf = ''
-  for (let i = 0; i < content.length; ++i) {
-    let chr = content[i]
-    if (inQuote) {
-      if (chr === '"') {
-        inQuote = false
+// Return rows, or map columns to field names for the historical importers.
+module.exports = function readCsv(content, fields) {
+  const rows = [];
+  let row = [], value = '', quoted = false;
+  content = content.replace(/^\uFEFF/, '');
+  for (let i = 0; i < content.length; i++) {
+    const ch = content[i];
+    if (ch === '"') {
+      if (quoted && content[i + 1] === '"') {
+        value += '"';
+        i++;
       } else {
-        buf += chr
+        quoted = !quoted;
       }
-      continue
-    }
-  
-    switch (chr) {
-      case ',':
-        line.push(buf)
-        buf = ''
-        break
-      case '"':
-        inQuote = !inQuote
-        break
-      case '\r': // @todo: find a better way to handle \r
-        break
-      case '\n':
-        line.push(buf)
-        buf = ''
-        lines.push(line)
-        line = []
-        break
-      default:
-        buf += chr
-        break
+    } else if (!quoted && ch === ',') {
+      row.push(value);
+      value = '';
+    } else if (!quoted && (ch === '\n' || ch === '\r')) {
+      if (ch === '\r' && content[i + 1] === '\n') i++;
+      row.push(value);
+      rows.push(row);
+      row = [];
+      value = '';
+    } else {
+      value += ch;
     }
   }
-  
-  if (line.length) {
-    lines.push(line)
-  }
-
-  return Array.isArray(fields) ? lines.map(line => fields.reduce((obj, field, i) => {
-    if (field) {
-      obj[field] = line[i]
-    }
-    return obj
-  }, {})) : lines
-}
+  if (quoted) throw new Error('CSV 引号未闭合');
+  if (row.length || value) rows.push([...row, value]);
+  if (!fields) return rows;
+  return rows.map(cells => Object.fromEntries(fields.flatMap((field, i) =>
+    field ? [[field, cells[i]]] : [])));
+};
