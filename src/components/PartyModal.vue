@@ -715,7 +715,7 @@ onBeforeUnmount(() => {
 
           <div class="help-text">
             <p style="margin-bottom: 20px;">
-              在此配置队伍成员<strong>未掌握</strong>的技能编号以开启共同学习。主用户（即“我”）默认为<strong>用户 1</strong>，默认以红色图标显示。点击队友的人形图标可切换到 TA 的视角。橙色表示只编辑当前用户，红色表示主页勾选同步所有已配置用户。再次点击当前用户的图标即可切换两种状态。拖动卡片顶部的用户编号可调整顺序，已有推荐会保留。<br />
+              在此配置队伍成员<strong>未掌握</strong>的技能编号以开启共同学习。主用户（即“我”）默认为<strong>用户 1</strong>，默认以红色图标显示。点击队友的人形图标可切换到 TA 的视角。橙色表示只编辑当前用户，红色表示主页勾选同步所有已配置用户。再次点击当前用户的图标即可切换两种状态。点击卡片标题可编辑昵称，拖动标题左侧的手柄可调整顺序，已有推荐会保留。<br />
               如果想指定某人<strong>必须参与</strong>最优组合计算，或顶替其隐藏，点击其名字右侧的
               <span class="eye-icon icon-visible inline-icon"></span>
               按钮切换状态。<br />
@@ -807,22 +807,22 @@ onBeforeUnmount(() => {
                   'drop-target': dropSlot === slot && dragSlot !== slot }"
                 @dragover="hoverCard(slot, $event)"
                 @drop="dropMember(slot, $event)">
-                <button type="button" class="drag-handle" draggable="true"
-                  :aria-label="'拖动用户 ' + (slot + 1) + ' 排序，也可使用方向键'"
-                  title="拖动排序，也可用方向键前移或后移"
-                  @dragstart="startDrag(slot, $event)" @dragend="endDrag"
-                  @pointerdown="startTouch(slot, $event)"
-                  @pointermove="$event.pointerType === 'touch' && dragSlot !== null && (dropSlot = touchTarget($event))"
-                  @pointerup="finishTouch" @pointercancel="$event.pointerType === 'touch' && endDrag()"
-                  @keydown.left.up.prevent="moveMember(slot, slot - 1)"
-                  @keydown.right.down.prevent="moveMember(slot, slot + 1)">
-                  <span>用户 {{ slot + 1 }}</span><span aria-hidden="true">⠿</span>
-                </button>
                 <div class="name-row">
+                  <button type="button" class="drag-handle" draggable="true"
+                    :aria-label="'拖动' + displayName(slot) + ' 排序，也可使用方向键'"
+                    title="拖动排序，也可用方向键前移或后移"
+                    @dragstart="startDrag(slot, $event)" @dragend="endDrag"
+                    @pointerdown="startTouch(slot, $event)"
+                    @pointermove="$event.pointerType === 'touch' && dragSlot !== null && (dropSlot = touchTarget($event))"
+                    @pointerup="finishTouch" @pointercancel="$event.pointerType === 'touch' && endDrag()"
+                    @keydown.left.up.prevent="moveMember(slot, slot - 1)"
+                    @keydown.right.down.prevent="moveMember(slot, slot + 1)">
+                    <span aria-hidden="true">⠿</span>
+                  </button>
                   <input v-if="slot === 0" v-model="user1Name" class="name-input" :style="{color: member.color}"
-                    :placeholder="displayName(slot)" />
+                    :placeholder="'用户 ' + (slot + 1)" :aria-label="'用户 ' + (slot + 1) + '的昵称'" title="点击编辑昵称" />
                   <input v-else v-model="partyNames[slot - 1]" class="name-input" :style="{color: member.color}"
-                    :placeholder="displayName(slot)" />
+                    :placeholder="'用户 ' + (slot + 1)" :aria-label="'用户 ' + (slot + 1) + '的昵称'" title="点击编辑昵称" />
                   <span class="set-main-wrap" @mouseenter="showUserPreview(slot, $event)" @mouseleave="schedulePreviewHide">
                     <button class="set-main-btn" :class="{ 'is-current': mainUserSlot === slot, 'is-global': mainUserSlot === slot && editAllUsers }"
                       :disabled="slot !== 0 && slot !== mainUserSlot && !member.text.trim()"
@@ -969,7 +969,7 @@ onBeforeUnmount(() => {
 
 .party-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 245px), 1fr));
   gap: 15px;
 }
 
@@ -990,9 +990,11 @@ onBeforeUnmount(() => {
 .member-card.drop-target { border-color: #ffbe31; box-shadow: inset 0 0 0 1px #ffbe31; }
 .drag-handle {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
-  padding: 3px 4px;
+  flex: 0 0 24px;
+  height: 28px;
+  padding: 0;
   border: 0;
   background: transparent;
   color: #c6c6c6;
@@ -1006,8 +1008,7 @@ onBeforeUnmount(() => {
 .name-row {
   display: flex;
   align-items: center;
-  margin-bottom: 5px;
-  gap: 5px;
+  gap: 3px;
 }
 
 .name-input {
