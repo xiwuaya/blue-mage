@@ -19,78 +19,45 @@
 <meta name="twitter:image" content="https://bluemagic.badend.cn/og-image.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"青魔法来源查询","item":"https://bluemagic.badend.cn/blue-mage/"},{"@type":"ListItem","position":2,"name":"终极针","item":"https://bluemagic.badend.cn/blue-mage/spell/11407/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"FF14 终极针怎么学？有哪些获取途径？","acceptedAnswer":{"@type":"Answer","text":"终极针（No.8，Lv.13）是最终幻想14青魔法师技能，共 4 条获取途径：\n1. [野怪] 中拉诺西亚 (x:15, y:15) - 杀手胡蜂（Lv.13）\n2. [迷宫] 古代遗迹喀恩埋没圣堂 - 圣堂蜂、粪便胡蜂（Lv.35） 备注：BOSS #1前小怪\n3. [迷宫] 财宝传说破舰岛 - 谢尔达莱黄蜂（Lv.50） 备注：一定生命值以下\n4. [迷宫] 空中神域不获岛 - 神域胡蜂（Lv.60） 备注：BOSS#1后多只"}}]}]}</script>
 <style>
-:root {
-  color-scheme: dark;
-  --gold: #ffbe31;
-  --muted: #c2beba;
-  --panel: #313131;
-  --edge: #484541;
-}
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: #252525;
-  color: #faf8f4;
-  font-family: "Avenir", Helvetica, Arial, sans-serif;
-  line-height: 1.65;
-  overflow-wrap: anywhere;
-}
-main, .crumbs { max-width: 80rem; margin-inline: auto; padding-inline: clamp(12px, 3vw, 40px); }
-main { padding-bottom: 32px; }
-a, h2, .history > summary strong { color: var(--gold); }
-a { text-underline-offset: .2em; }
-a:focus-visible, summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-.crumbs { padding-top: 8px; font-size: .85rem; color: var(--muted); }
-.crumbs a, .method a, footer a, .sources a { display: inline-block; padding-block: 8px; }
-.head { display: flex; align-items: center; gap: 14px; padding-block: 14px 22px; }
-.icon { width: clamp(48px, 6vw, 64px); height: auto; border-radius: 6px; flex: none; }
-h1 { margin: 0; font-size: clamp(1.45rem, 3vw, 2.2rem); line-height: 1.2; }
-.facts { margin: 6px 0 0; font-size: .9rem; color: var(--muted); }
-.overview, .spell-info, .methods { display: grid; gap: 12px; }
-.panel, .history {
-  min-width: 0;
-  padding: clamp(14px, 2vw, 24px);
-  background: var(--panel);
-  border: 1px solid var(--edge);
-  border-radius: 10px;
-}
-h2 { margin: 0 0 12px; font-size: 1.1rem; }
-.spell-info { min-width: 0; align-content: start; }
-.spell-info p { margin: 0; }
-.spellbook p { white-space: pre-line; }
-.methods { list-style: none; margin: 0; padding: 0; }
-.method { min-width: 0; padding: 12px 14px; background: #282828; border-radius: 6px; }
-.badge { display: table; color: var(--muted); font-size: .78rem; margin-bottom: 4px; }
-.method a { display: block; width: fit-content; max-width: 100%; font-size: .9rem; }
-sup { white-space: nowrap; }
-.note { margin: 6px 0 0; color: var(--muted); font-size: .9rem; }
-.history { margin-top: 12px; padding-block: 4px; }
-.history summary { cursor: pointer; padding-block: 10px; }
-.history > summary span { margin-inline-start: .5em; color: var(--muted); font-size: .9rem; }
-.history ol { list-style: none; padding: 0; }
-.history li { border-left: 2px solid #666; padding-inline: 12px; margin-block: 18px; }
-.history p { margin: 4px 0; }
-.sources { font-size: .85rem; }
-.wording { white-space: pre-wrap; background: #202020; padding: 8px 12px; }
-.wording mark { color: #efffd9; background: #355138; }
-.old mark { color: #ffe6dd; background: #633e38; }
-.pager { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 20px; }
-.pager a { display: flex; align-items: center; min-height: 44px; padding: 8px 12px; border: 1px solid var(--edge); border-radius: 6px; }
-.pager [rel="next"] { justify-content: flex-end; text-align: end; }
-footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; }
-.meta { color: var(--muted); font-size: .8rem; }
-@media (min-width: 56rem) {
-  .overview { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; gap: 18px; }
-  .methods { grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
-}
-@media (max-width: 35rem) {
-  .history > summary span { display: block; margin-inline-start: 1.1em; }
-  .method a, .sources a { padding-block: 11px; }
-}
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#2b2b2b;color:#fff;font-family:"Avenir",Helvetica,Arial,sans-serif;line-height:1.65}
+.crumbs{max-width:760px;margin:0 auto;padding:16px 16px 0;font-size:.85rem;opacity:.8}
+.crumbs a{color:#ffbe31;text-decoration:none}
+.crumbs a:hover{text-decoration:underline}
+main{max-width:760px;margin:0 auto;padding:4px 16px 32px}
+.head{display:flex;gap:16px;align-items:center;margin:20px 0 8px}
+.icon{width:64px;height:64px;border-radius:6px;box-shadow:0 2px 2px #070707;flex:none}
+h1{margin:0;font-size:1.6rem;font-weight:600}
+.facts{margin:4px 0 0;opacity:.8;font-size:.9rem}
+h2{font-size:1.05rem;color:#ffbe31;margin:28px 0 8px}
+.method{margin:0 0 14px;list-style:none}
+ol.methods{padding-left:0}
+.badge{display:inline-block;font-size:.72rem;background:#3a3a3a;border-radius:4px;padding:1px 6px;margin-right:8px;vertical-align:1px;color:#ddd}
+sup{opacity:.8}
+.note{margin:3px 0 0;font-size:.8rem;opacity:.75}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:28px}
+.pager a{color:#ffbe31;text-decoration:none}
+.pager a:hover{text-decoration:underline}
+footer{border-top:1px solid #444;margin-top:28px;padding-top:12px;font-size:.85rem}
+footer a{color:#ffbe31;text-decoration:none}
+footer a:hover{text-decoration:underline}
+.meta{opacity:.6;font-size:.78rem}
+.history{margin:20px 0;border-block:1px solid #525252;padding:8px 0}
+.history summary{cursor:pointer;padding:5px 0}
+.history>summary strong,.history a{color:#ffbe31}
+.history>summary span{display:inline-block;max-width:100%;vertical-align:bottom;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.87rem;color:#ddd}
+.history ol{list-style:none;padding:0 0 0 14px}
+.history li{border-left:2px solid #666;padding:0 12px;margin:18px 0}
+.history p{margin:4px 0}.history .sources{margin-top:10px;font-size:.85rem}
+.wording{white-space:pre-wrap;overflow-wrap:anywhere;background:#202020;padding:8px 12px}
+.wording mark{color:#efffd9;background:#355138}.old mark{color:#ffe6dd;background:#633e38}
+.history summary:focus-visible{outline:2px solid #ffbe31}
+@media (max-width:480px){.head{gap:10px}.icon{width:48px;height:48px}h1{font-size:1.3rem}}
 </style>
 </head>
 <body>
-<nav class="crumbs" aria-label="面包屑"><a href="/blue-mage/">首页</a> › <a href="/blue-mage/">青魔法一览</a> › 终极针</nav>
+<nav class="crumbs"><a href="/blue-mage/">首页</a> › <a href="/blue-mage/">青魔法一览</a> › 终极针</nav>
 <main>
 <header class="head">
   <img class="icon" src="/blue-mage/assets/072225.decb3b24.png" srcset="/blue-mage/assets/072225.decb3b24.png 1x, /blue-mage/assets/072225_hr1.79449dbd.png 2x" alt="终极针图标" width="64" height="64">
@@ -99,13 +66,22 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
     <p class="facts">No.8 · Lv.13 · 4.5 版本 · 最终幻想14 青魔法师技能</p>
   </div>
 </header>
-<div class="overview">
-<div class="spell-info">
-<section class="panel effect"><h2>效果</h2><p>对目标发动无属性物理攻击　<span style="color:rgba(0,204,34,1);">威力：</span>2000<br>发动后自身陷入无法战斗状态<br><span style="color:rgba(0,204,34,1);">追加效果：</span><span style="color:rgba(255,123,26,1);">意志薄弱</span><br>即使进入无法战斗状态也不会解除<span style="color:rgba(255,123,26,1);">意志薄弱</span><br><span style="color:rgba(0,204,34,1);">持续时间：</span>600秒<br><span style="color:rgba(0,204,34,1);">发动条件：</span>非<span style="color:rgba(255,123,26,1);">意志薄弱</span>状态中</p></section>
-<section class="panel spellbook"><h2>青魔法书描述</h2><p>胡蜂最后的一刺。
-将自身的生命力全部转换成魔力，生成剧毒注入敌人体内。若没有玉石俱焚的气魄不建议使用。</p></section>
-</div>
-<section class="panel">
+<section><h2>效果</h2><p>对目标发动无属性物理攻击　<span style="color:rgba(0,204,34,1);">威力：</span>2000<br>发动后自身陷入无法战斗状态<br><span style="color:rgba(0,204,34,1);">追加效果：</span><span style="color:rgba(255,123,26,1);">意志薄弱</span><br>即使进入无法战斗状态也不会解除<span style="color:rgba(255,123,26,1);">意志薄弱</span><br><span style="color:rgba(0,204,34,1);">持续时间：</span>600秒<br><span style="color:rgba(0,204,34,1);">发动条件：</span>非<span style="color:rgba(255,123,26,1);">意志薄弱</span>状态中</p></section>
+<details class="history"><summary><strong>历史变更（1 条）</strong>
+    <span>最早见于 5.1 · 威力提高，新增意志薄弱</span></summary>
+    <ol><li><strong>最早见于 5.1</strong> · 描述文本变更
+      <p>威力提高，新增意志薄弱</p>
+      <details><summary>查看改动前后</summary>
+      <p>改动前 · 5.05</p><div class="old wording">对目标发动无属性物理攻击　威力：<mark>1500</mark>
+发动后自身陷入无法战斗状态</div>
+      <p>改动后 · 5.1</p><div class="wording">对目标发动无属性物理攻击　威力：<mark>2000</mark>
+发动后自身陷入无法战斗状态<mark>
+追加效果：意志薄弱
+即使进入无法战斗状态也不会解除意志薄弱
+持续时间：600秒
+发动条件：非意志薄弱状态中</mark></div>
+      </details><p class="sources"><a href="https://github.com/thewakingsands/ffxiv-datamining-cn/blob/41d419b4060adc8e1f721692852022d5b2890caa/ActionTransient.csv">国服 5.05 快照</a> · <a href="https://github.com/thewakingsands/ffxiv-datamining-cn/blob/7a1c5c7c940c4c6e106dd3eabb1eae64d8c17e5d/ActionTransient.csv">国服 5.1 快照</a></p></li></ol></details>
+<section>
 <h2>获取途径（4 条）</h2>
 <ol class="methods">
       <li class="method">
@@ -134,23 +110,8 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
       </li>
 </ol>
 </section>
-</div>
-<details class="history"><summary><strong>历史变更（1 条）</strong>
-    <span>最早见于 5.1 · 威力提高，新增意志薄弱</span></summary>
-    <ol><li><strong>最早见于 5.1</strong> · 描述文本变更
-      <p>威力提高，新增意志薄弱</p>
-      <details><summary>查看改动前后</summary>
-      <p>改动前 · 5.05</p><div class="old wording">对目标发动无属性物理攻击　威力：<mark>1500</mark>
-发动后自身陷入无法战斗状态</div>
-      <p>改动后 · 5.1</p><div class="wording">对目标发动无属性物理攻击　威力：<mark>2000</mark>
-发动后自身陷入无法战斗状态<mark>
-追加效果：意志薄弱
-即使进入无法战斗状态也不会解除意志薄弱
-持续时间：600秒
-发动条件：非意志薄弱状态中</mark></div>
-      </details><p class="sources"><a href="https://github.com/thewakingsands/ffxiv-datamining-cn/blob/41d419b4060adc8e1f721692852022d5b2890caa/ActionTransient.csv">国服 5.05 快照</a> · <a href="https://github.com/thewakingsands/ffxiv-datamining-cn/blob/7a1c5c7c940c4c6e106dd3eabb1eae64d8c17e5d/ActionTransient.csv">国服 5.1 快照</a></p></li></ol></details>
 
-    <nav class="pager" aria-label="相邻技能">
+    <nav class="pager">
       <a href="/blue-mage/spell/11401/" rel="prev">« No.7 若隐若现</a>
       <a href="/blue-mage/spell/11386/" rel="next">No.9 苦闷之歌 »</a>
     </nav>
