@@ -17,7 +17,7 @@
 
 | 文件 | 来源 | 消费方 |
 | --- | --- | --- |
-| `spells.json` | **自动生成**：`update/update-methods.js` 把 `method_updates.csv` 的增量应用到既有数据上 | `src/lib/spell.ts`、`src/lib/useSpellSync.ts`、`pagegen/` 全部脚本 |
+| `spells.json` | **随仓库维护**：`update/update-methods.js` 把 `method_updates.csv` 的增量应用到既有数据上 | `src/lib/spell.ts`、`src/lib/useSpellSync.ts`、`pagegen/` 全部脚本 |
 | `spells.csv` | 上游游戏数据（历史源，`oneoff/parse.js` 的输入） | 仅 `oneoff/parse.js` |
 | `method_updates.csv` | **人工维护**：新学习途径的增量更新 | `update/update-methods.js` |
 | `override.json` | 人工维护：parse.js 的字段覆盖 | 仅 `oneoff/parse.js` |
@@ -84,3 +84,28 @@ python tools/update/import-spell-history.py /path/to/ffxiv-datamining-cn
   （`gamedata/cn/*.csv`、`Action.csv` 等）不在仓库里。保留用于追溯
   `data/spells.json` 的最初来源；现行数据更新请走 `method_updates.csv`
   + `update/` 管线。
+
+### 获取途径地图数据
+
+- 单条途径可以在 `spells.json` 里添加可选的 `questStart`，例如 `{"npc":"艾洛因","map":"伊修加德基础层","position":[10.1,10.3]}`。接取地点与途径本身的战斗地图分别维护。
+- 同名副本共用 `duty-unlocks.json` 的记录，以去除首尾空格后的途径名称查找。`quest` 是开放任务，`questId` 可用于复查游戏数据。需要完成前置剧情后直接对话开放的内容只记录对话对象。副本有多种开放方式时，记录其中一条可行途径。巴哈姆特大迷宫等按章节开放的内容标记该章节的起始任务。
+- `mapKey` 指定接取 NPC 所在的实际地图或楼层。任务接取人和坐标取自[国服游戏数据](https://github.com/thewakingsands/ffxiv-datamining-cn/tree/ae29be8b21a32329e3356709422427540bf7e364)，由 Quest 的 Issuer{Start}、Issuer{Location} 关联 ENpcResident、Level 和 Map。开放条件可在[副本前置条件表](https://ff14.huijiwiki.com/wiki/模块:Instance/Preq)复核。
+- 狩猎刷新点维护在 `hunt-spawns.json`，每只怪物一条记录。`positions` 中每对数字是一个候选点的游戏内 X、Y 坐标。同怪出现在多个技能中时只需更新一次。A级点位取自 [Scout 的怪物与刷新点对照表](https://github.com/pm-wobbuffet/scout/blob/11ae48b79098d6564c757394ffc9120e815113e0/resources/csv/SPAWN_POINT_MOBS.csv)，按区域、怪物和 valid_mobs 筛选。B、S 级点位取自 [PuniMapper](https://punimapper.ffxivhunts.com/about/)，B 级使用该怪物的专属点和额外点，S 级使用该地区的 S 级候选点。
+
+### 学习途径 CSV 导入
+
+在仓库根目录运行 `node tools/update/update-methods.js`，或在构建前由 prebuild 调用。按列名读取，支持原 13 列表头与原顺序的无表头数据。保存为 UTF-8 CSV，坐标单元格含逗号，使用表格软件导出时会自动加双引号。`read-csv.js` 支持 BOM、CRLF、单元格内换行及成对双引号。
+
+| 列 | 输入约定 |
+| --- | --- |
+| `no,operation,pos` | 技能书编号；新增用 `+`，pos 是前面已有几条；删除用 `-`，pos 为从 1 开始的序号。留空或 0 均操作首位。 |
+| `type,level` | 新增必填，支持原中文类型别名和英文枚举，等级为正整数。 |
+| `map,name,mob,text` | 野怪、狩猎、理符填 map、mob；FATE 再填 name；副本、职业任务等具名内容填 name、mob；special 填 text。 |
+| `position,rank,note,color` | 可选。position 是战斗单点 X,Y 或 X,Y,Z；hunt 按 mob 和 map 引用共享表，旧单点也可导入。 |
+| `questNpc,questMap,questPosition` | 单条途径需要接取地图时三项一起填写，转换为 questStart 的 npc、map、position。 |
+| `quest,questId,questMapKey` | 可选任务名、任务数字行号、接取地图或楼层数字编号。共享副本解锁依旧按 name 查 duty-unlocks.json。 |
+| `status` | 新指令留空。成功行以后跳过，失败行写明原因并返回非零退出码。修正后重跑即可。已成功的新增行如需修改，应修改对应 JSON 或执行删除、再新增。 |
+
+例如理符在外层 map 填战斗地点，在 questNpc、questMap、questPosition 分别填“艾洛因”“伊修加德基础层”“10.1,10.3”。每只新狩猎怪的全部候选点维护在 hunt-spawns.json，共享表不是 CSV 的逐技能字段。update-map-keys.js 同时收集没有显式 mapKey 的共享解锁地点。历史 parse.js 识别 Elite Mark 时输出 hunt，并保留野怪坐标的数字 Z；它仍仅供早期数据溯源。
+
+静态技能详情页的 `spell-page-template.js` 也为有 position 的 map 途径生成野怪地点深链，与主列表单点入口一致。

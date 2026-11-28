@@ -6,14 +6,18 @@ const mapKeysPath = './tools/data/map-keys.json';
 const XIVAPI_BASE = 'https://xivapi-v2.xivcdn.com';
 const CONCURRENCY_DELAY = 120; // XIVAPI 限速，逐个查询之间稍作等待
 
-// 收集 spells.json 里所有 type === 'map' 的唯一地图名
+// 显式指定楼层的共享任务不依赖中文地名反查。
 function collectMapNames(spells) {
   const names = new Set();
   spells.forEach(spell => {
     (spell.method || []).forEach(m => {
-      if (m.type === 'map' && m.map) names.add(m.map);
+      if ((m.type === 'map' || m.type === 'hunt') && m.map) names.add(m.map);
+      if (m.questStart) names.add(m.questStart.map);
     });
   });
+  for (const start of Object.values(require('../data/duty-unlocks.json'))) {
+    if (!start.mapKey) names.add(start.map);
+  }
   return [...names].sort();
 }
 
