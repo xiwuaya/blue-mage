@@ -36,7 +36,23 @@ const emit = defineEmits<{
 }>();
 
 // 主用户指针与切换动作来自全局 store（useSpellSync 单例，App.vue 已初始化监听）
-const { mainUserSlot, setMainUser } = useSpellSync();
+const { mainUserSlot, editAllUsers, setMainUser } = useSpellSync();
+
+const selectUser = (slot: number) => {
+  clearPreviewTimers();
+  previewTarget.value = null;
+  if (mainUserSlot.value === slot) editAllUsers.value = !editAllUsers.value;
+  else setMainUser(slot);
+};
+
+const scopeHint = (slot: number) => {
+  if (slot !== mainUserSlot.value) return slot === 0
+    ? '切回用户 1，主页勾选将同步所有用户'
+    : '设为主用户，主页勾选将只修改该用户';
+  return editAllUsers.value
+    ? '当前同步所有用户，点击切换为仅编辑当前用户'
+    : '当前仅编辑此用户，点击切换为同步所有用户';
+};
 
 // ==========================================
 // 2. 本地状态管理与双向数据对齐
@@ -171,6 +187,7 @@ const resetParty = () => {
   if (isConfirmed) {
     // 指针回用户 1：存档随之从槽 0 文本重建，避免停在数据被清空的队友槽位上
     mainUserSlot.value = 0;
+    editAllUsers.value = true;
     // const len = localPartyData.value.length;
     const len = 3;
     localPartyData.value = Array(len).fill("");
@@ -201,6 +218,7 @@ const removeTeammate = (index: number) => {
   // 删的是主用户上方的队友 -> 指针平移，继续指向同一个人
   if (slot === mainUserSlot.value) {
     mainUserSlot.value = 0;
+    editAllUsers.value = true;
   } else if (slot < mainUserSlot.value) {
     mainUserSlot.value -= 1;
   }
@@ -527,9 +545,7 @@ const previewData = computed<PreviewModel | null>(() => {
     subtitle: `未掌握 ${list.length} 个技能`,
     list,
     emptyText: '该用户没有未掌握的技能',
-    hint: slot === mainUserSlot.value
-      ? '该用户是当前主用户，主页勾选正在记录 TA 的存档'
-      : '点击「设为我」后，主页勾选将改为记录该用户的存档',
+    hint: scopeHint(slot),
   };
 });
 
@@ -748,11 +764,11 @@ onBeforeUnmount(() => {
 
           <div class="help-text">
             <p style="margin-bottom: 20px;">
-              在此配置队伍成员<strong>未掌握</strong>的技能编号以开启共同学习。主用户（即“我”）默认为<strong>用户 1</strong>，主页的勾选记录的就是主用户的存档；点击各用户名右侧的「设为我」可随时切换主用户，切换后原用户的数据原地保留。<br />
+              在此配置队伍成员<strong>未掌握</strong>的技能编号以开启共同学习。主用户（即“我”）默认为<strong>用户 1</strong>，默认以红色图标显示。点击队友的人形图标可切换到 TA 的视角。橙色表示只编辑当前用户，红色表示主页勾选同步所有已配置用户。再次点击当前用户的图标即可切换两种状态。<br />
               如果想指定某人<strong>必须参与</strong>最优组合计算，或顶替其隐藏，点击其名字右侧的
               <span class="eye-icon icon-visible inline-icon"></span>
               按钮切换状态。<br />
-              （默认：可见参与计算；点一次：高亮且最优推荐必带；再点一次：隐藏不计入且该用户数据不再跟随主页改动）<br />
+              （默认：可见参与计算；点一次：高亮且最优推荐必带；再点一次：隐藏不参与计算，全员同步仍会更新其存档）<br />
               当除用户1外文本框非空时，自动进入多人模式，恢复到单人模式仅需要清空其他用户文本框中的内容即可<br />
               （注：此功能尚在测试阶段，如果遇到问题可以<a href="https://docs.qq.com/sheet/DSE1BTnd5YkNJeGNk" target="_blank"
                 rel="noopener noreferrer">点此反馈</a>）
@@ -839,9 +855,9 @@ onBeforeUnmount(() => {
                 <div class="name-row">
                   <input class="name-input" v-model="localUser1Name" :style="{ color: ensurePartyColor(0) }" :placeholder="mainUserSlot === 0 ? '用户 1 (我)' : '用户 1'" />
                   <span class="set-main-wrap" @mouseenter="showUserPreview(0, $event)" @mouseleave="schedulePreviewHide">
-                    <button class="set-main-btn" :class="{ 'is-current': mainUserSlot === 0 }" :disabled="mainUserSlot === 0"
-                      :aria-label="mainUserSlot === 0 ? '当前主用户' : '设为主用户'"
-                      @click="setMainUser(0)">
+                    <button class="set-main-btn" :class="{ 'is-current': mainUserSlot === 0, 'is-global': mainUserSlot === 0 && editAllUsers }"
+                      :aria-label="scopeHint(0)"
+                      @click="selectUser(0)">
                       <span class="icon-user"></span>
                     </button>
                   </span>
@@ -851,7 +867,7 @@ onBeforeUnmount(() => {
                   </label>
                   <button class="visibility-btn" :class="{ 'is-must-include': localUser1VisibilityState === 1 }"
                     @click="localUser1VisibilityState = (localUser1VisibilityState + 1) % 3"
-                    :title="['该用户可见：参与计算，无限制', '该用户必须包含：最优队伍必带此人', '该用户隐藏：跳过该用户计算，主页改动不同步'][localUser1VisibilityState]">
+                    :title="['该用户可见：参与计算，无限制', '该用户必须包含：最优队伍必带此人', '该用户隐藏：不参与计算，全员同步仍然生效'][localUser1VisibilityState]">
                     <span class="eye-icon"
                       :class="localUser1VisibilityState === 2 ? 'icon-invisible' : 'icon-visible'"></span>
                   </button>
@@ -873,10 +889,10 @@ onBeforeUnmount(() => {
                   <input class="name-input" v-model="localPartyNames[index]" :style="{ color: ensurePartyColor(index + 1) }"
                     :placeholder="(index + 1 === mainUserSlot ? '用户 ' + (index + 2) + ' (我)' : '用户 ' + (index + 2))" />
                   <span class="set-main-wrap" @mouseenter="showUserPreview(index + 1, $event)" @mouseleave="schedulePreviewHide">
-                    <button class="set-main-btn" :class="{ 'is-current': index + 1 === mainUserSlot }"
-                      :disabled="index + 1 === mainUserSlot || !data.trim()"
-                      :aria-label="index + 1 === mainUserSlot ? '当前主用户' : '设为主用户'"
-                      @click="setMainUser(index + 1)"
+                    <button class="set-main-btn" :class="{ 'is-current': index + 1 === mainUserSlot, 'is-global': index + 1 === mainUserSlot && editAllUsers }"
+                      :disabled="index + 1 !== mainUserSlot && !data.trim()"
+                      :aria-label="scopeHint(index + 1)"
+                      @click="selectUser(index + 1)"
                       :title="!data.trim() && index + 1 !== mainUserSlot ? '该用户没有数据，无法设为主用户' : undefined">
                       <span class="icon-user"></span>
                     </button>
@@ -887,7 +903,7 @@ onBeforeUnmount(() => {
                   </label>
                   <button class="visibility-btn" :class="{ 'is-must-include': localPartyVisibilityStates[index] === 1 }"
                     @click="localPartyVisibilityStates[index] = (localPartyVisibilityStates[index] + 1) % 3"
-                    :title="['该用户可见：参与计算，无限制', '该用户必须包含：最优队伍必带此人', '该用户隐藏：跳过该用户计算，主页改动不同步'][localPartyVisibilityStates[index]]">
+                    :title="['该用户可见：参与计算，无限制', '该用户必须包含：最优队伍必带此人', '该用户隐藏：不参与计算，全员同步仍然生效'][localPartyVisibilityStates[index]]">
                     <span class="eye-icon"
                       :class="localPartyVisibilityStates[index] === 2 ? 'icon-invisible' : 'icon-visible'"></span>
                   </button>
@@ -1201,9 +1217,15 @@ onBeforeUnmount(() => {
   transform: scale(1.1);
 }
 
-.set-main-btn.is-current {
-  color: #ffbe31;
+.set-main-btn.is-current, .set-main-btn.is-current:hover {
+  color: #ffa541;
 }
+
+.set-main-btn.is-global, .set-main-btn.is-global:hover {
+  color: #ff6969;
+}
+
+.set-main-btn:focus-visible { outline: 2px solid currentColor; }
 
 .set-main-btn:disabled {
   opacity: 0.45;

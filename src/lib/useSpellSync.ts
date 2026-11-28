@@ -65,6 +65,10 @@ const user1Spells = ref<string>("");
 // 主页勾选状态（spellStatus）记录的就是这个人的存档；其余槽位的文本是静态 blob。
 // 「设为我」切换的就是这个指针，数据原地不动（见 AIWorks/主用户切换/plan.md）。
 const mainUserSlot = ref<number>(loadSetting<number>("main-user-slot") ?? 0);
+const editAllUsers = ref(loadSetting<boolean>("edit-all-users") ?? (mainUserSlot.value === 0));
+// 空文本表示未配置的队友，保留非空标记才能继续编辑已全部掌握的队友。
+const fullyLearned = "已全部掌握";
+const formatSlotText = (slot: number, text: string) => slot > 0 && !text ? fullyLearned : text;
 
 // 解析「未掌握技能编号串」。锁定技能永远已掌握，任何来源的文本都不能把它算作未掌握。
 const parseUnlearnedNos = (text: string) =>
@@ -117,14 +121,6 @@ const mainUserSpells = computed<string>({
   },
 });
 
-// 指针所指槽位的三态显隐（0 可见 / 1 必带 / 2 隐藏）。指针与三态正交：
-// 所指用户被「应用该配置」隐藏时，继承原用户 1 隐藏的全部语义。
-const mainUserVisibilityState = computed(() =>
-  mainUserSlot.value === 0
-    ? user1VisibilityState.value
-    : (partyVisibilityStates.value[mainUserSlot.value - 1] ?? 0)
-);
-
 // 主用户名（主页横幅用）
 const mainUserName = computed(() =>
   mainUserSlot.value === 0
@@ -163,46 +159,15 @@ export function useSpellSync() {
     saveSetting("user1-spells", user1Spells.value);
 
     // --- 注册响应式监听器 (Watchers) ---
-    // 1. 主界面勾选 -> 同步给主用户文本框（所指用户隐藏时冻结，见监听 3）
-    watch(spellStatus, () => {
-      if (mainUserVisibilityState.value !== 2) {
-        mainUserSpells.value = buildUnlearnedString();
-      }
-    }, { deep: true });
-
-    // 2. 主用户文本框编辑 -> 同步回主界面勾选。
-    //    指针切换也经这里完成装载：指针移动使 mainUserSpells 换源，监听按新槽位
-    //    的文本重建存档。JSON 对比去重，防止「存档 -> 文本 -> 存档」循环。
+    // 手工编辑文本或切换视角只装载当前存档，全员同步只由主页勾选触发。
     watch(mainUserSpells, (val) => {
       const statusArr = rebuildStatusFromString(val);
       if (JSON.stringify(statusArr) !== JSON.stringify(spellStatus.value)) {
         saveSetting("spell-status", statusArr);
         spellStatus.value = statusArr;
-        // 存档变更后由监听 1 基于新存档重建文本，锁定技能不会出现在里面
-        return;
       }
-      // 文本里若手动混入锁定技能的编号，回写成不含它的规范文本；重复触发时
-      // normalized === val，不会形成循环
-      const normalized = normalizeUnlearnedString(val);
-      if (normalized !== val) {
-        mainUserSpells.value = normalized;
-      }
-    });
-
-    // 3. 主用户取消隐藏时 -> 立刻对齐一次最新数据。
-    //    必须区分「所指槽位自己取消隐藏」和「指针移动带来的所指三态变化」：
-    //    后者是切换的必然副产物，若此时对齐，会把旧用户的存档写进新所指槽位，
-    //    随后被监听 2 当成新主用户的数据重建存档 —— 数据错乱。指针刚移动时跳过。
-    let pointedVisSlot = mainUserSlot.value;
-    watch(mainUserVisibilityState, (val) => {
-      const slotNow = mainUserSlot.value;
-      if (slotNow !== pointedVisSlot) {
-        pointedVisSlot = slotNow;
-        return;
-      }
-      if (val !== 2) {
-        mainUserSpells.value = buildUnlearnedString();
-      }
+      const normalized = val.trim() ? formatSlotText(mainUserSlot.value, normalizeUnlearnedString(val)) : "";
+      if (normalized !== val) mainUserSpells.value = normalized;
     });
 
     // 4. 自动保存队伍杂项到本地
@@ -215,6 +180,7 @@ export function useSpellSync() {
     watch(partyNames, val => saveSetting("party-names", val), { deep: true });
     watch(partyColors, val => saveSetting("party-colors", val), { deep: true });
     watch(partyVisibilityStates, val => saveSetting("party-visibility-states", val), { deep: true });
+    watch(editAllUsers, val => saveSetting("edit-all-users", val));
     watch(mainUserSlot, val => saveSetting("main-user-slot", val));
 
     // 5. 指针越界兜底：槽位比指针少（异常态）时回落到用户 1，存档随之从
@@ -222,6 +188,7 @@ export function useSpellSync() {
     watch(partyData, () => {
       if (mainUserSlot.value > partyData.value.length) {
         mainUserSlot.value = 0;
+        editAllUsers.value = true;
       }
     });
 
@@ -308,94 +275,49 @@ export function useSpellSync() {
   });
 
   // --- 核心操作方法 (Actions) ---
-  // 切换主用户（面板「设为我」按钮）。先把当前存档落盘到旧所指槽位，再移指针：
-  // 落盘时无视旧槽位的三态 —— 隐藏期间主页勾选只进了存档、没进文本框，这一步
-  // 把冻结期的勾选收敛进他的数据串，否则会在存档被新用户数据覆盖时静默丢失
-  // （可见状态下为幂等空转）。存档重建由 mainUserSpells 监听统一完成。
   const setMainUser = (slot: number) => {
-    if (slot === mainUserSlot.value) return;
-    if (!Number.isInteger(slot) || slot < 0 || slot > partyData.value.length) return;
-    mainUserSpells.value = buildUnlearnedString();
+    if (slot === mainUserSlot.value || !Number.isInteger(slot) || slot < 0 || slot > partyData.value.length) return;
+    const previousText = buildUnlearnedString();
+    if (previousText || mainUserSpells.value.trim()) {
+      mainUserSpells.value = formatSlotText(mainUserSlot.value, previousText);
+    }
     mainUserSlot.value = slot;
+    editAllUsers.value = slot === 0;
   };
 
-  // 单一状态改变同步处理器
-  const handleStatusChange = (index: number, learned: SpellStatus | boolean) => {
-    // 锁定技能（No.1 水泡）不接受任何勾选/取消操作
-    if (isAlwaysLearnedIndex(index)) return;
+  const applySpellChanges = (indices: number[], learned: boolean) => {
+    const status: SpellStatusArray = spells.map((_, i) => spellStatus.value[i] === 1 ? 1 : 0);
+    for (const index of indices) status[index] = learned ? 1 : 0;
+    spellStatus.value = status;
+    saveSetting("spell-status", status);
+    mainUserSpells.value = formatSlotText(mainUserSlot.value, buildUnlearnedString());
+    if (!editAllUsers.value) return;
 
-    const statusArr: SpellStatusArray = spells.map((_, i) =>
-      (i === index ? learned : spellStatus.value[i]) ? 1 : 0
+    const updateText = (slot: number, text: string) => {
+      const missing = parseUnlearnedNos(text);
+      for (const index of indices) {
+        const no = Number(spells[index].no);
+        if (learned) missing.delete(no);
+        else missing.add(no);
+      }
+      return formatSlotText(slot, Array.from(missing).sort((a, b) => a - b).join(" "));
+    };
+    if (mainUserSlot.value !== 0) user1Spells.value = updateText(0, user1Spells.value);
+    partyData.value = partyData.value.map((text, i) =>
+      text.trim() && i + 1 !== mainUserSlot.value ? updateText(i + 1, text) : text
     );
-    saveSetting("spell-status", statusArr);
-    spellStatus.value = statusArr;
-
-    const targetSpellNo = Number(spells[index].no);
-    const newPartyData = [...partyData.value];
-    let isChanged = false;
-    
-    for (let i = 0; i < newPartyData.length; i++) {
-      if (partyVisibilityStates.value[i] === 2) continue;
-      if (i + 1 === mainUserSlot.value) continue; // 所指槽位的数据由存档表达，监听 1 统一刷新
-
-      const str = newPartyData[i] || "";
-      if (str.trim()) {
-        const nums = (str.match(/\d+/g) || []).map(Number);
-        const numSet = new Set(nums);
-
-        if (learned) numSet.delete(targetSpellNo);
-        else numSet.add(targetSpellNo);
-
-        const newStr = Array.from(numSet).sort((a, b) => a - b).join(" ");
-        if (newStr !== str) {
-          newPartyData[i] = newStr;
-          isChanged = true;
-        }
-      }
-    }
-    if (isChanged) partyData.value = newPartyData;
   };
-  
-  // 批量状态改变同步处理器
+
+  const handleStatusChange = (index: number, learned: SpellStatus | boolean) => {
+    if (spells[index] && !isAlwaysLearnedIndex(index)) applySpellChanges([index], !!learned);
+  };
+
   const handleBatchStatusChange = (patch: string, learned: boolean) => {
-    const statusArr: SpellStatusArray = spells.map((s, i) => {
-      // 锁定技能永远已掌握，批量全选/清空都不能改动
-      if (isAlwaysLearnedIndex(i)) return 1;
-      if (patch === "all" || s.patch === patch) return learned ? 1 : 0;
-      return spellStatus.value[i];
+    const indices: number[] = [];
+    spells.forEach((spell, i) => {
+      if (!isAlwaysLearnedIndex(i) && (patch === "all" || spell.patch === patch)) indices.push(i);
     });
-    saveSetting("spell-status", statusArr);
-    spellStatus.value = statusArr;
-
-    const newPartyData = [...partyData.value];
-    let isChanged = false;
-    
-    for (let i = 0; i < newPartyData.length; i++) {
-      if (partyVisibilityStates.value[i] === 2) continue;
-      if (i + 1 === mainUserSlot.value) continue; // 所指槽位的数据由存档表达，监听 1 统一刷新
-
-      const str = newPartyData[i] || "";
-      if (str.trim()) {
-        const nums = (str.match(/\d+/g) || []).map(Number);
-        const numSet = new Set(nums);
-
-        spells.forEach((s, si) => {
-          if (isAlwaysLearnedIndex(si)) return;
-          if (patch === "all" || s.patch === patch) {
-            const targetSpellNo = Number(s.no);
-            if (learned) numSet.delete(targetSpellNo);
-            else numSet.add(targetSpellNo);
-          }
-        });
-        
-        const newStr = Array.from(numSet).sort((a, b) => a - b).join(" ");
-        if (newStr !== str) {
-          newPartyData[i] = newStr;
-          isChanged = true;
-        }
-      }
-    }
-    if (isChanged) partyData.value = newPartyData;
+    applySpellChanges(indices, learned);
   };
 
   // 返回所有给 UI 渲染或调用的变量与方法
@@ -410,6 +332,7 @@ export function useSpellSync() {
     user1Spells,
     mainUserSlot,
     mainUserName,
+    editAllUsers,
     setMainUser,
     unlearnedCountMap,
     unlearnedNamesMap,
