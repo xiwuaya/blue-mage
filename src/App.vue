@@ -19,15 +19,9 @@ const MapModal = defineAsyncComponent(() => import("./components/MapModal.vue"))
 
 const {
   spellStatus,
-  partyData,
-  partyNames,
-  partyColors,
-  partyVisibilityStates,
-  user1Name,
-  user1VisibilityState,
-  user1Spells,
   mainUserSlot,
   mainUserName,
+  editAllUsers,
   setMainUser,
   unlearnedCountMap,
   unlearnedNamesMap,
@@ -119,9 +113,10 @@ const handleTypeChange = (type: string, checked: boolean) => {
   <section>
     <aside>
       <!-- 主用户防呆横幅：浏览他人视角时常驻提示，防止把自己的进度记到别人头上 -->
-      <div v-if="mainUserSlot !== 0" class="main-user-banner">
-        <span>当前以「{{ mainUserName }}」的视角浏览，主页勾选记录的是 TA 的存档</span>
-        <span class="switch-back-btn" @click="setMainUser(0)" title="切回用户 1">切回</span>
+      <div class="main-user-banner" :class="{ 'all-users': editAllUsers }">
+        <span v-if="editAllUsers">当前以「{{ mainUserName }}」的视角浏览，主页勾选或取消勾选都会同步到所有用户的存档</span>
+        <span v-else>当前以「{{ mainUserName }}」的视角浏览，主页勾选记录的是 TA 的存档</span>
+        <span v-if="mainUserSlot !== 0" class="switch-back-btn" @click="setMainUser(0)" title="切回用户 1">切回</span>
       </div>
       <div class="sponsor-banner" @click="showHelpModal = true">
         <span>首次使用请点此查看帮助</span>
@@ -223,13 +218,6 @@ const handleTypeChange = (type: string, checked: boolean) => {
   </Teleport>
 
   <PartyModal 
-    v-model:user1Spells="user1Spells" 
-    v-model:user1Name="user1Name"
-    v-model:partyData="partyData" 
-    v-model:partyNames="partyNames" 
-    v-model:partyColors="partyColors"
-    v-model:user1VisibilityState="user1VisibilityState"
-    v-model:partyVisibilityStates="partyVisibilityStates"
     :filterTypes="filterTypes"
     :orderByUnlearned="orderByUnlearned"
     :show="showPartyModal"
@@ -264,6 +252,8 @@ input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; }
 .sponsor-banner { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; padding: 8px 12px; background: rgba(255, 190, 49, 0.1); border-left: 4px solid #ffbe31; border-radius: 4px; font-size: 0.9rem; }
 /* 主用户横幅：视觉上比帮助横幅更醒目一档，提示当前不是自己的存档 */
 .main-user-banner { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 15px; padding: 8px 12px; background: rgba(255, 190, 49, 0.2); border: 1px solid #ffbe31; border-radius: 4px; font-size: 0.9rem; }
+.main-user-banner.all-users { background: rgba(238, 68, 68, 0.2); border-color: #ff6969; }
+.all-users .switch-back-btn { color: #ff9696; }
 .switch-back-btn { color: #ffbe31; font-weight: bold; cursor: pointer; text-decoration: underline; white-space: nowrap; }
 .switch-back-btn:hover { color: #fff; }
 .help-icon { width: 22px; height: 22px; background-color: #ffbe31; color: #1a1a1a; border-radius: 50%; text-align: center; line-height: 22px; font-weight: bold; cursor: pointer; transition: all 0.2s; }

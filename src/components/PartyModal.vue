@@ -1,124 +1,57 @@
 <script setup lang="ts">
-import { ref, watch, computed, nextTick, onBeforeUnmount } from 'vue';
+import { ref, shallowRef, watch, computed, nextTick, onBeforeUnmount } from 'vue';
 import { spells } from '@/lib/spell';
 import type { FilterTypes } from '@/lib/interface';
 import PartyGroupingWorker from '@/lib/partyGrouping.worker?worker';
 import type { PartyGroupResult } from '@/lib/partyGrouping';
-import { useSpellSync } from '@/lib/useSpellSync';
+import { fullyLearned, useSpellSync } from '@/lib/useSpellSync';
 import { spellIcon, spellIconSrcset } from '@/icon';
 
 // ==========================================
-// 1. 属性接收与事件定义 (增加了来自 App.vue 的三态状态同步)
+// 1. 配置面板属性与事件
 // ==========================================
 const props = defineProps<{
   show: boolean;
-  user1Spells: string;
-  user1Name: string;
-  partyData: string[];
-  partyNames: string[];
-  partyColors: string[];
   filterTypes: FilterTypes;
   orderByUnlearned: boolean;
-  user1VisibilityState: number;
-  partyVisibilityStates: number[];
 }>();
 
 const emit = defineEmits<{
   (e: 'close'): void;
-  (e: 'update:user1Spells', val: string): void;
-  (e: 'update:user1Name', val: string): void;
-  (e: 'update:partyData', val: string[]): void;
-  (e: 'update:partyNames', val: string[]): void;
-  (e: 'update:partyColors', val: string[]): void;
-  (e: 'update:user1VisibilityState', val: number): void;
-  (e: 'update:partyVisibilityStates', val: number[]): void;
   (e: 'resetMinUnlearned'): void;
 }>();
 
 // 主用户指针与切换动作来自全局 store（useSpellSync 单例，App.vue 已初始化监听）
-const { mainUserSlot, setMainUser } = useSpellSync();
+const {
+  mainUserSlot, editAllUsers, setMainUser,
+  user1Spells, user1Name, user1VisibilityState,
+  partyData, partyNames, partyColors, partyVisibilityStates,
+} = useSpellSync();
+
+const selectUser = (slot: number) => {
+  clearPreviewTimers();
+  previewTarget.value = null;
+  if (mainUserSlot.value === slot) editAllUsers.value = !editAllUsers.value;
+  else setMainUser(slot);
+};
+
+const scopeHint = (slot: number) => {
+  if (slot !== mainUserSlot.value) return slot === 0
+    ? '切回用户 1，主页勾选将同步所有用户'
+    : '设为主用户，主页勾选将只修改该用户';
+  return editAllUsers.value
+    ? '当前同步所有用户，点击切换为仅编辑当前用户'
+    : '当前仅编辑此用户，点击切换为同步所有用户';
+};
 
 // ==========================================
-// 2. 本地状态管理与双向数据对齐
+// 2. 面板交互状态
 // ==========================================
 const m = ref<number | "">("");
 const isAlgoExpanded = ref(false);
 
 const showCopyToast = ref(false);
 let toastTimer: ReturnType<typeof setTimeout> | null = null;
-
-const localUser1Spells = ref(props.user1Spells);
-const localUser1Name = ref(props.user1Name);
-const localPartyData = ref([...props.partyData]);
-const localPartyNames = ref([...props.partyNames]);
-const localPartyColors = ref([...props.partyColors]);
-
-// 将父组件提升的显隐三态映射为本地变量
-const localUser1VisibilityState = ref(props.user1VisibilityState);
-const localPartyVisibilityStates = ref([...props.partyVisibilityStates]);
-
-watch(localUser1Spells, (val) => {
-  if (val !== props.user1Spells) emit('update:user1Spells', val);
-});
-watch(localUser1Name, (val) => {
-  if (val !== props.user1Name) emit('update:user1Name', val);
-});
-watch(localPartyData, (val) => {
-  if (JSON.stringify(val) !== JSON.stringify(props.partyData)) {
-    emit('update:partyData', [...val]);
-  }
-}, { deep: true });
-watch(localPartyNames, (val) => {
-  if (JSON.stringify(val) !== JSON.stringify(props.partyNames)) {
-    emit('update:partyNames', [...val]);
-  }
-}, { deep: true });
-watch(localPartyColors, (val) => {
-  if (JSON.stringify(val) !== JSON.stringify(props.partyColors)) {
-    emit('update:partyColors', [...val]);
-  }
-}, { deep: true });
-
-// 双向传递：同步将内部变更派发回 App.vue
-watch(localUser1VisibilityState, (val) => {
-  if (val !== props.user1VisibilityState) emit('update:user1VisibilityState', val);
-});
-watch(localPartyVisibilityStates, (val) => {
-  if (JSON.stringify(val) !== JSON.stringify(props.partyVisibilityStates)) {
-    emit('update:partyVisibilityStates', [...val]);
-  }
-}, { deep: true });
-
-watch(() => props.user1Spells, (val) => {
-  if (localUser1Spells.value !== val) localUser1Spells.value = val;
-});
-watch(() => props.user1Name, (val) => {
-  if (localUser1Name.value !== val) localUser1Name.value = val;
-});
-watch(() => props.partyData, (val) => {
-  if (JSON.stringify(val) !== JSON.stringify(localPartyData.value)) {
-    localPartyData.value = [...val];
-  }
-}, { deep: true });
-watch(() => props.partyNames, (val) => {
-  if (JSON.stringify(val) !== JSON.stringify(localPartyNames.value)) {
-    localPartyNames.value = [...val];
-  }
-}, { deep: true });
-watch(() => props.partyColors, (val) => {
-  if (JSON.stringify(val) !== JSON.stringify(localPartyColors.value)) {
-    localPartyColors.value = [...val];
-  }
-}, { deep: true });
-
-watch(() => props.user1VisibilityState, (val) => {
-  if (localUser1VisibilityState.value !== val) localUser1VisibilityState.value = val;
-});
-watch(() => props.partyVisibilityStates, (val) => {
-  if (JSON.stringify(val) !== JSON.stringify(localPartyVisibilityStates.value)) {
-    localPartyVisibilityStates.value = [...val];
-  }
-}, { deep: true });
 
 // ==========================================
 // 3. 核心功能函数
@@ -131,11 +64,11 @@ const triggerToast = () => {
 
 const copyUser1Data = async () => {
   try {
-    await navigator.clipboard.writeText(localUser1Spells.value);
+    await navigator.clipboard.writeText(user1Spells.value);
     triggerToast();
   } catch (err) {
     const textArea = document.createElement("textarea");
-    textArea.value = localUser1Spells.value;
+    textArea.value = user1Spells.value;
     document.body.appendChild(textArea);
     textArea.select();
     document.execCommand("copy");
@@ -152,16 +85,91 @@ const DEFAULT_PARTY_COLORS = [
 ];
 const getDefaultPartyColor = (index: number) => DEFAULT_PARTY_COLORS[index % DEFAULT_PARTY_COLORS.length];
 
-const ensurePartyColor = (index: number) => {
-  if (!localPartyColors.value[index]) localPartyColors.value[index] = getDefaultPartyColor(index);
-  return localPartyColors.value[index];
+const cycleVisibility = (slot: number) => {
+  const next = (members.value[slot].visibility + 1) % 3;
+  if (slot === 0) user1VisibilityState.value = next;
+  else partyVisibilityStates.value[slot - 1] = next;
 };
-
-
 
 const setPartyColor = (index: number, event: Event) => {
   const value = (event.target as HTMLInputElement).value;
-  localPartyColors.value[index] = value;
+  partyColors.value[index] = value;
+};
+
+// 推荐结果只在面板会话内存在。用独立的成员 ID 关联结果，槽位始终表示实际序号。
+let nextMemberId = 0;
+const newMemberId = () => nextMemberId++;
+const memberIds = ref(Array.from({ length: partyData.value.length + 1 }, newMemberId));
+const members = computed(() => memberIds.value.map((id, slot) => ({
+  id,
+  name: slot === 0 ? user1Name.value : partyNames.value[slot - 1] || "",
+  text: slot === 0 ? user1Spells.value : partyData.value[slot - 1] || "",
+  visibility: slot === 0 ? user1VisibilityState.value : partyVisibilityStates.value[slot - 1] ?? 0,
+  color: partyColors.value[slot] || getDefaultPartyColor(slot),
+})));
+
+const dragSlot = ref<number | null>(null);
+const dropSlot = ref<number | null>(null);
+const endDrag = () => { dragSlot.value = null; dropSlot.value = null; };
+
+const moveMember = (from: number, to: number) => {
+  endDrag();
+  if (from === to || to < 0 || to >= members.value.length) return;
+  clearPreviewTimers();
+  previewTarget.value = null;
+  const current = memberIds.value[mainUserSlot.value];
+  const ordered = members.value.slice();
+  const [moved] = ordered.splice(from, 1);
+  ordered.splice(to, 0, moved);
+  const [first, ...rest] = ordered;
+  user1Name.value = first.name;
+  user1Spells.value = first.text === fullyLearned ? "" : first.text;
+  user1VisibilityState.value = first.visibility;
+  partyNames.value = rest.map(member => member.name);
+  // 用户 1 的空串表示全部掌握，移入队友槽后仍须保留为有效存档。
+  partyData.value = rest.map(member =>
+    member.id === memberIds.value[0] && !member.text ? fullyLearned : member.text);
+  partyVisibilityStates.value = rest.map(member => member.visibility);
+  partyColors.value = ordered.map(member => member.color);
+  memberIds.value = ordered.map(member => member.id);
+  mainUserSlot.value = memberIds.value.indexOf(current);
+};
+
+const startDrag = (slot: number, event: DragEvent) => {
+  if (!event.dataTransfer) return;
+  dragSlot.value = slot;
+  event.dataTransfer.effectAllowed = "move";
+  event.dataTransfer.setData("text/plain", String(slot + 1));
+  const card = (event.currentTarget as HTMLElement).closest(".member-card");
+  if (card) event.dataTransfer.setDragImage(card, 24, 18);
+};
+
+const hoverCard = (slot: number, event: DragEvent) => {
+  if (dragSlot.value === null) return;
+  event.preventDefault();
+  dropSlot.value = slot;
+};
+
+const dropMember = (slot: number, event?: DragEvent) => {
+  if (dragSlot.value === null) return;
+  event?.preventDefault();
+  moveMember(dragSlot.value, slot);
+};
+
+const touchTarget = (event: PointerEvent) => {
+  const card = document.elementFromPoint(event.clientX, event.clientY)?.closest<HTMLElement>(".member-card");
+  return card ? Number(card.dataset.slot) : null;
+};
+const startTouch = (slot: number, event: PointerEvent) => {
+  if (event.pointerType !== "touch") return;
+  (event.currentTarget as HTMLElement).setPointerCapture(event.pointerId);
+  dragSlot.value = slot;
+};
+const finishTouch = (event: PointerEvent) => {
+  if (event.pointerType !== "touch") return;
+  const target = touchTarget(event);
+  if (target !== null) dropMember(target);
+  endDrag();
 };
 
 const resetParty = () => {
@@ -171,27 +179,29 @@ const resetParty = () => {
   if (isConfirmed) {
     // 指针回用户 1：存档随之从槽 0 文本重建，避免停在数据被清空的队友槽位上
     mainUserSlot.value = 0;
-    // const len = localPartyData.value.length;
+    editAllUsers.value = true;
     const len = 3;
-    localPartyData.value = Array(len).fill("");
-    localPartyNames.value = Array(len).fill("");
-    localPartyColors.value = Array.from({ length: len + 1 }, (_, index) => getDefaultPartyColor(index));
-    localPartyVisibilityStates.value = Array(len).fill(0); // 重置时恢复为默认可见状态
+    memberIds.value = [memberIds.value[0], ...Array.from({ length: len }, newMemberId)];
+    partyData.value = Array(len).fill("");
+    partyNames.value = Array(len).fill("");
+    partyColors.value = Array.from({ length: len + 1 }, (_, index) => getDefaultPartyColor(index));
+    partyVisibilityStates.value = Array(len).fill(0); // 重置时恢复为默认可见状态
     emit('resetMinUnlearned');
   }
 };
 
 const addTeammate = () => {
-  if (localPartyData.value.length >= 19) {
+  if (partyData.value.length >= 19) {
     alert("为保证页面计算流畅，最多支持添加 19 名队友（含自己共 20 人）哦！");
     return;
   }
-  localPartyData.value.push("");
-  localPartyNames.value.push("");
-  const usedColors = new Set(localPartyColors.value);
-  const nextColor = DEFAULT_PARTY_COLORS.find(color => !usedColors.has(color)) || getDefaultPartyColor(localPartyColors.value.length);
-  localPartyColors.value.push(nextColor);
-  localPartyVisibilityStates.value.push(0); // 新加队友默认是可见状态（0）
+  memberIds.value.push(newMemberId());
+  partyData.value.push("");
+  partyNames.value.push("");
+  const usedColors = new Set(partyColors.value);
+  const nextColor = DEFAULT_PARTY_COLORS.find(color => !usedColors.has(color)) || getDefaultPartyColor(partyColors.value.length);
+  partyColors.value.push(nextColor);
+  partyVisibilityStates.value.push(0); // 新加队友默认是可见状态（0）
 };
 
 const removeTeammate = (index: number) => {
@@ -201,13 +211,15 @@ const removeTeammate = (index: number) => {
   // 删的是主用户上方的队友 -> 指针平移，继续指向同一个人
   if (slot === mainUserSlot.value) {
     mainUserSlot.value = 0;
+    editAllUsers.value = true;
   } else if (slot < mainUserSlot.value) {
     mainUserSlot.value -= 1;
   }
-  localPartyData.value.splice(index, 1);
-  localPartyNames.value.splice(index, 1);
-  localPartyColors.value.splice(index + 1, 1);
-  localPartyVisibilityStates.value.splice(index, 1);
+  memberIds.value.splice(slot, 1);
+  partyData.value.splice(index, 1);
+  partyNames.value.splice(index, 1);
+  partyColors.value.splice(index + 1, 1);
+  partyVisibilityStates.value.splice(index, 1);
 };
 
 // 将参数从 type: string 修改为 method: any (或具体的 SpellMethod 类型)
@@ -248,36 +260,11 @@ const validSpellNos = computed<Set<number>>(() => {
 const buildAlgoInputData = () => {
   const activeUsers: { originalIndex: number, spellSet: Set<number> }[] = [];
   let mustIncludeMask = 0;
-  let activeIndex = 0;
-
-  // 1. 处理用户1（不等于 2 隐蔽状态时加入计算池）
-  if (localUser1VisibilityState.value !== 2) {
-    // 修改后：直接匹配字符串中所有的连续数字序列
-    const u1Nums = (localUser1Spells.value.match(/\d+/g) || []).map(Number);
-
-    activeUsers.push({ originalIndex: 0, spellSet: new Set(u1Nums) });
-    if (localUser1VisibilityState.value === 1) {
-      mustIncludeMask |= (1 << activeIndex);
-    }
-    activeIndex++;
-  }
-
-  // 2. 处理队友列表
-  for (let i = 0; i < localPartyData.value.length; i++) {
-    if (localPartyVisibilityStates.value[i] !== 2) {
-      const str = localPartyData.value[i] || "";
-      if (str.trim()) {
-        const nums = (str.match(/\d+/g) || []).map(Number);
-        activeUsers.push({ originalIndex: i + 1, spellSet: new Set(nums) });
-      } else {
-        activeUsers.push({ originalIndex: i + 1, spellSet: new Set() });
-      }
-
-      if (localPartyVisibilityStates.value[i] === 1) {
-        mustIncludeMask |= (1 << activeIndex);
-      }
-      activeIndex++;
-    }
+  for (const member of members.value) {
+    if (member.visibility === 2) continue;
+    if (member.visibility === 1) mustIncludeMask |= 1 << activeUsers.length;
+    const numbers = (member.text.match(/\d+/g) || []).map(Number);
+    activeUsers.push({ originalIndex: member.id, spellSet: new Set(numbers) });
   }
 
   const spellMasks = new Map<number, number>();
@@ -295,7 +282,7 @@ const buildAlgoInputData = () => {
 // ==========================================
 // 4. 最优组队算法 (精准筛选三态组合)
 // ==========================================
-const bestParty = computed(() => {
+const calculateBestParty = () => {
   const targetM = typeof m.value === 'string' ? parseInt(m.value) : m.value;
   if (isNaN(targetM) || targetM <= 0 || targetM > 8) return null;
 
@@ -357,47 +344,22 @@ const bestParty = computed(() => {
   }
 
   return { allBestUsersIndices, maxCommonCount };
-});
-
-
-// --- 新增：应用该队伍配置，隐藏其余未被选中的人 ---
-// 主用户（指针所指槽位）的三态本地镜像读写：主用户不一定是用户 1
-const getMainUserVisibilityLocal = () =>
-  mainUserSlot.value === 0
-    ? localUser1VisibilityState.value
-    : (localPartyVisibilityStates.value[mainUserSlot.value - 1] ?? 0);
-const setMainUserVisibilityLocal = (val: number) => {
-  if (mainUserSlot.value === 0) {
-    localUser1VisibilityState.value = val;
-  } else {
-    localPartyVisibilityStates.value[mainUserSlot.value - 1] = val;
-  }
 };
 
-const applyConfiguration = (teamIndices: number[]) => {
-  // 1. 处理主用户：如果在选中的队伍中，设为可见(0)；否则设为隐藏(2)。
-  //    teamIndices 的编号体系（0 = 用户 1，i + 1 = 队友 i）与槽位编号一致，
-  //    可直接与 mainUserSlot 比较；主用户被隐藏是正常路径（见 plan.md 决策 4）
-  if (teamIndices.includes(mainUserSlot.value)) {
-    if (getMainUserVisibilityLocal() === 2) {
-      setMainUserVisibilityLocal(0);
-    }
-  } else {
-    setMainUserVisibilityLocal(2);
-  }
+// 显示、预览和应用配置使用当前槽位，算法及 Worker 返回的是稳定成员 ID。
+const slotsOf = (ids: number[]) => ids.map(id => memberIds.value.indexOf(id));
+const bestById = shallowRef<ReturnType<typeof calculateBestParty>>(null);
+const bestParty = computed(() => bestById.value && ({
+  maxCommonCount: bestById.value.maxCommonCount,
+  allBestUsersIndices: bestById.value.allBestUsersIndices.map(slotsOf),
+}));
 
-  // 2. 处理其他队员（跳过主用户槽位，已在上面处理）
-  for (let i = 0; i < localPartyData.value.length; i++) {
-    if (i + 1 === mainUserSlot.value) continue;
-    // 队员的索引是 i + 1
-    if (teamIndices.includes(i + 1)) {
-      if (localPartyVisibilityStates.value[i] === 2) {
-        localPartyVisibilityStates.value[i] = 0;
-      }
-    } else {
-      localPartyVisibilityStates.value[i] = 2; // 隐藏不在队伍中的人
-    }
-  }
+const applyConfiguration = (teamIndices: number[]) => {
+  const visibility = (slot: number, previous: number) =>
+    teamIndices.includes(slot) ? (previous === 1 ? 1 : 0) : 2;
+  user1VisibilityState.value = visibility(0, user1VisibilityState.value);
+  partyVisibilityStates.value = partyData.value.map((_, i) =>
+    visibility(i + 1, partyVisibilityStates.value[i]));
 };
 
 // ==========================================
@@ -406,8 +368,8 @@ const applyConfiguration = (teamIndices: number[]) => {
 const displayName = (originalIndex: number) => {
   // 「(我)」后缀跟随主用户指针，不再固定在用户 1
   const base = originalIndex === 0
-    ? (localUser1Name.value || '用户 1')
-    : (localPartyNames.value[originalIndex - 1] || `用户 ${originalIndex + 1}`);
+    ? (user1Name.value || '用户 1')
+    : (partyNames.value[originalIndex - 1] || `用户 ${originalIndex + 1}`);
   return originalIndex === mainUserSlot.value ? `${base} (我)` : base;
 };
 
@@ -444,7 +406,7 @@ const previewKey = (target: PreviewTarget) =>
 
 // 槽位编号与文本框一致：0 = 用户 1，i + 1 = 队友 i
 const spellSetOf = (originalIndex: number): Set<number> => {
-  const text = originalIndex === 0 ? localUser1Spells.value : (localPartyData.value[originalIndex - 1] || "");
+  const text = originalIndex === 0 ? user1Spells.value : (partyData.value[originalIndex - 1] || "");
   return new Set((text.match(/\d+/g) || []).map(Number));
 };
 
@@ -514,11 +476,11 @@ const previewData = computed<PreviewModel | null>(() => {
   if (target.kind === 'team') return buildTeamPreview(target.indices, target.label);
 
   const slot = target.slot;
-  if (slot > localPartyData.value.length) return null;
-  const text = slot === 0 ? localUser1Spells.value : (localPartyData.value[slot - 1] || "");
+  if (slot > partyData.value.length) return null;
+  const text = slot === 0 ? user1Spells.value : (partyData.value[slot - 1] || "");
   const name = slot === 0
-    ? (localUser1Name.value || "用户 1")
-    : (localPartyNames.value[slot - 1] || `用户 ${slot + 1}`);
+    ? (user1Name.value || "用户 1")
+    : (partyNames.value[slot - 1] || `用户 ${slot + 1}`);
   // 「设为我」预览展示该用户数据里的全部未掌握技能，刻意不套用分类过滤
   // （与「应用该配置」的队伍预览相反，见 docs/adr/0007-party-preview-filtering.md）。
   const list = parsePreviewList(text);
@@ -527,9 +489,7 @@ const previewData = computed<PreviewModel | null>(() => {
     subtitle: `未掌握 ${list.length} 个技能`,
     list,
     emptyText: '该用户没有未掌握的技能',
-    hint: slot === mainUserSlot.value
-      ? '该用户是当前主用户，主页勾选正在记录 TA 的存档'
-      : '点击「设为我」后，主页勾选将改为记录该用户的存档',
+    hint: scopeHint(slot),
   };
 });
 
@@ -579,7 +539,7 @@ const openPreview = (target: PreviewTarget | null, e: MouseEvent) => {
 
 const showUserPreview = (slot: number, e: MouseEvent) => {
   // 空队友槽无数据可预览（用户 1 例外：学满后也允许看「没有未掌握」的状态）
-  const hasData = slot === 0 || !!(localPartyData.value[slot - 1] || "").trim();
+  const hasData = slot === 0 || !!(partyData.value[slot - 1] || "").trim();
   openPreview(hasData ? { kind: 'user', slot } : null, e);
 };
 
@@ -631,7 +591,15 @@ type MultiTeamWorkerMessage =
   | { type: 'error'; message: string };
 
 const multiTeamStatus = ref<MultiTeamStatus>('idle');
-const multiTeamResult = ref<PartyGroupResult | null>(null);
+const multiTeamById = shallowRef<PartyGroupResult | null>(null);
+const multiTeamResult = computed(() => {
+  const result = multiTeamById.value;
+  return result && {
+    ...result,
+    teams: result.teams.map(team => ({ ...team, userIndices: slotsOf(team.userIndices) })),
+    excludedUserIndices: slotsOf(result.excludedUserIndices),
+  };
+});
 const multiTeamError = ref('');
 const multiTeamElapsed = ref(0);
 let multiTeamWorker: Worker | null = null;
@@ -647,7 +615,7 @@ const resetMultiTeam = () => {
     multiTeamTimer = null;
   }
   multiTeamStatus.value = 'idle';
-  multiTeamResult.value = null;
+  multiTeamById.value = null;
   multiTeamError.value = '';
   multiTeamElapsed.value = 0;
 };
@@ -658,14 +626,13 @@ const resetMultiTeam = () => {
 let applySignatureSnapshot: string | null = null;
 const algoSourceSignature = computed(() =>
   JSON.stringify([
-    localUser1Spells.value,
-    localUser1VisibilityState.value,
-    localPartyData.value,
-    localPartyVisibilityStates.value,
+    members.value.slice().sort((a, b) => a.id - b.id).map(member =>
+      [member.id, member.text === fullyLearned ? "" : member.text, member.visibility]),
     props.filterTypes,
     m.value,
   ]),
 );
+watch(algoSourceSignature, () => { bestById.value = calculateBestParty(); }, { immediate: true });
 watch(algoSourceSignature, (val) => {
   if (applySignatureSnapshot !== null && val === applySignatureSnapshot) {
     applySignatureSnapshot = null;
@@ -711,7 +678,7 @@ const startMultiTeamCompute = () => {
     const msg = e.data as MultiTeamWorkerMessage | undefined;
     resetMultiTeam();
     if (msg && msg.type === 'done') {
-      multiTeamResult.value = msg.result;
+      multiTeamById.value = msg.result;
       multiTeamStatus.value = 'done';
     } else {
       multiTeamStatus.value = 'error';
@@ -748,11 +715,11 @@ onBeforeUnmount(() => {
 
           <div class="help-text">
             <p style="margin-bottom: 20px;">
-              在此配置队伍成员<strong>未掌握</strong>的技能编号以开启共同学习。主用户（即“我”）默认为<strong>用户 1</strong>，主页的勾选记录的就是主用户的存档；点击各用户名右侧的「设为我」可随时切换主用户，切换后原用户的数据原地保留。<br />
+              在此配置队伍成员<strong>未掌握</strong>的技能编号以开启共同学习。主用户（即“我”）默认为<strong>用户 1</strong>，默认以红色图标显示。点击队友的人形图标可切换到 TA 的视角。橙色表示只编辑当前用户，红色表示主页勾选同步所有已配置用户。再次点击当前用户的图标即可切换两种状态。点击卡片标题可编辑昵称，拖动标题左侧的手柄可调整顺序，已有推荐会保留。<br />
               如果想指定某人<strong>必须参与</strong>最优组合计算，或顶替其隐藏，点击其名字右侧的
               <span class="eye-icon icon-visible inline-icon"></span>
               按钮切换状态。<br />
-              （默认：可见参与计算；点一次：高亮且最优推荐必带；再点一次：隐藏不计入且该用户数据不再跟随主页改动）<br />
+              （默认：可见参与计算；点一次：高亮且最优推荐必带；再点一次：隐藏不参与计算，全员同步仍会更新其存档）<br />
               当除用户1外文本框非空时，自动进入多人模式，恢复到单人模式仅需要清空其他用户文本框中的内容即可<br />
               （注：此功能尚在测试阶段，如果遇到问题可以<a href="https://docs.qq.com/sheet/DSE1BTnd5YkNJeGNk" target="_blank"
                 rel="noopener noreferrer">点此反馈</a>）
@@ -835,70 +802,53 @@ onBeforeUnmount(() => {
 
             <div class="party-grid">
 
-              <div class="party-user" :class="{ 'layer-hidden': localUser1VisibilityState === 2 }">
+              <article v-for="(member, slot) in members" :key="member.id" :data-slot="slot"
+                class="party-user member-card" :class="{ 'layer-hidden': member.visibility === 2,
+                  'drop-target': dropSlot === slot && dragSlot !== slot }"
+                @dragover="hoverCard(slot, $event)"
+                @drop="dropMember(slot, $event)">
                 <div class="name-row">
-                  <input class="name-input" v-model="localUser1Name" :style="{ color: ensurePartyColor(0) }" :placeholder="mainUserSlot === 0 ? '用户 1 (我)' : '用户 1'" />
-                  <span class="set-main-wrap" @mouseenter="showUserPreview(0, $event)" @mouseleave="schedulePreviewHide">
-                    <button class="set-main-btn" :class="{ 'is-current': mainUserSlot === 0 }" :disabled="mainUserSlot === 0"
-                      :aria-label="mainUserSlot === 0 ? '当前主用户' : '设为主用户'"
-                      @click="setMainUser(0)">
+                  <button type="button" class="drag-handle" draggable="true"
+                    :aria-label="'拖动' + displayName(slot) + ' 排序，也可使用方向键'"
+                    title="拖动排序，也可用方向键前移或后移"
+                    @dragstart="startDrag(slot, $event)" @dragend="endDrag"
+                    @pointerdown="startTouch(slot, $event)"
+                    @pointermove="$event.pointerType === 'touch' && dragSlot !== null && (dropSlot = touchTarget($event))"
+                    @pointerup="finishTouch" @pointercancel="$event.pointerType === 'touch' && endDrag()"
+                    @keydown.left.up.prevent="moveMember(slot, slot - 1)"
+                    @keydown.right.down.prevent="moveMember(slot, slot + 1)">
+                    <span aria-hidden="true">⠿</span>
+                  </button>
+                  <input v-if="slot === 0" v-model="user1Name" class="name-input" :style="{color: member.color}"
+                    :placeholder="'用户 ' + (slot + 1)" :aria-label="'用户 ' + (slot + 1) + '的昵称'" title="点击编辑昵称" />
+                  <input v-else v-model="partyNames[slot - 1]" class="name-input" :style="{color: member.color}"
+                    :placeholder="'用户 ' + (slot + 1)" :aria-label="'用户 ' + (slot + 1) + '的昵称'" title="点击编辑昵称" />
+                  <span class="set-main-wrap" @mouseenter="showUserPreview(slot, $event)" @mouseleave="schedulePreviewHide">
+                    <button class="set-main-btn" :class="{ 'is-current': mainUserSlot === slot, 'is-global': mainUserSlot === slot && editAllUsers }"
+                      :disabled="slot !== 0 && slot !== mainUserSlot && !member.text.trim()"
+                      :aria-label="scopeHint(slot)" @click="selectUser(slot)">
                       <span class="icon-user"></span>
                     </button>
                   </span>
-                  <label class="color-picker-btn" :style="{ color: ensurePartyColor(0) }" title="设置该用户名称颜色">
+                  <label class="color-picker-btn" :style="{ color: member.color }" title="设置该用户名称颜色">
                     <span class="palette-icon icon-palette"></span>
-                    <input class="color-input" type="color" :value="ensurePartyColor(0)" @input="setPartyColor(0, $event)" />
+                    <input class="color-input" type="color" :value="member.color" @input="setPartyColor(slot, $event)" />
                   </label>
-                  <button class="visibility-btn" :class="{ 'is-must-include': localUser1VisibilityState === 1 }"
-                    @click="localUser1VisibilityState = (localUser1VisibilityState + 1) % 3"
-                    :title="['该用户可见：参与计算，无限制', '该用户必须包含：最优队伍必带此人', '该用户隐藏：跳过该用户计算，主页改动不同步'][localUser1VisibilityState]">
-                    <span class="eye-icon"
-                      :class="localUser1VisibilityState === 2 ? 'icon-invisible' : 'icon-visible'"></span>
+                  <button class="visibility-btn" :class="{ 'is-must-include': member.visibility === 1 }"
+                    @click="cycleVisibility(slot)" :title="['可见，参与计算', '必须参与组队', '隐藏，不参与计算'][member.visibility]">
+                    <span class="eye-icon" :class="member.visibility === 2 ? 'icon-invisible' : 'icon-visible'"></span>
                   </button>
-                </div>
-
-                <div class="textarea-wrapper">
-                  <textarea v-model.lazy="localUser1Spells" class="slim-scrollbar-sm" title="在此编辑或复制你未掌握的技能数据"
-                    placeholder="填入未掌握技能编号..."></textarea>
-                  <button class="copy-btn" @click="copyUser1Data" title="复制文本框内容">复制</button>
-                  <Transition name="fade">
-                    <div v-if="showCopyToast" class="copy-toast">复制成功</div>
-                  </Transition>
-                </div>
-              </div>
-
-              <div class="party-user" :class="{ 'layer-hidden': localPartyVisibilityStates[index] === 2 }"
-                v-for="(data, index) in localPartyData" :key="index">
-                <div class="name-row">
-                  <input class="name-input" v-model="localPartyNames[index]" :style="{ color: ensurePartyColor(index + 1) }"
-                    :placeholder="(index + 1 === mainUserSlot ? '用户 ' + (index + 2) + ' (我)' : '用户 ' + (index + 2))" />
-                  <span class="set-main-wrap" @mouseenter="showUserPreview(index + 1, $event)" @mouseleave="schedulePreviewHide">
-                    <button class="set-main-btn" :class="{ 'is-current': index + 1 === mainUserSlot }"
-                      :disabled="index + 1 === mainUserSlot || !data.trim()"
-                      :aria-label="index + 1 === mainUserSlot ? '当前主用户' : '设为主用户'"
-                      @click="setMainUser(index + 1)"
-                      :title="!data.trim() && index + 1 !== mainUserSlot ? '该用户没有数据，无法设为主用户' : undefined">
-                      <span class="icon-user"></span>
-                    </button>
-                  </span>
-                  <label class="color-picker-btn" :style="{ color: ensurePartyColor(index + 1) }" title="设置该用户名称颜色">
-                    <span class="palette-icon icon-palette"><i></i><i></i><i></i><i></i></span>
-                    <input class="color-input" type="color" :value="ensurePartyColor(index + 1)" @input="setPartyColor(index + 1, $event)" />
-                  </label>
-                  <button class="visibility-btn" :class="{ 'is-must-include': localPartyVisibilityStates[index] === 1 }"
-                    @click="localPartyVisibilityStates[index] = (localPartyVisibilityStates[index] + 1) % 3"
-                    :title="['该用户可见：参与计算，无限制', '该用户必须包含：最优队伍必带此人', '该用户隐藏：跳过该用户计算，主页改动不同步'][localPartyVisibilityStates[index]]">
-                    <span class="eye-icon"
-                      :class="localPartyVisibilityStates[index] === 2 ? 'icon-invisible' : 'icon-visible'"></span>
-                  </button>
-
-                  <button class="visibility-btn delete-btn" @click="removeTeammate(index)" title="移除该用户">
+                  <button v-if="slot > 0" class="visibility-btn delete-btn" @click="removeTeammate(slot - 1)" title="移除该用户">
                     <span class="delete-icon">✖</span>
                   </button>
                 </div>
-
-                <textarea v-model.lazy="localPartyData[index]" class="slim-scrollbar-sm" placeholder="请粘贴其他用户分享的未掌握技能编号..."></textarea>
-              </div>
+                <div v-if="slot === 0" class="textarea-wrapper">
+                  <textarea v-model.lazy="user1Spells" class="slim-scrollbar-sm" placeholder="填入未掌握技能编号..."></textarea>
+                  <button class="copy-btn" @click="copyUser1Data" title="复制文本框内容">复制</button>
+                  <Transition name="fade"><div v-if="showCopyToast" class="copy-toast">复制成功</div></Transition>
+                </div>
+                <textarea v-else v-model.lazy="partyData[slot - 1]" class="slim-scrollbar-sm" placeholder="填入未掌握技能编号..."></textarea>
+              </article>
 
               <div class="party-user action-buttons">
                 <button class="action-btn add-btn" @click="addTeammate" title="增加一个队友位置">+ 新增用户</button>
@@ -1019,7 +969,7 @@ onBeforeUnmount(() => {
 
 .party-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 245px), 1fr));
   gap: 15px;
 }
 
@@ -1029,15 +979,41 @@ onBeforeUnmount(() => {
   transition: all 0.3s ease;
 }
 
+.member-card {
+  min-width: 0;
+  padding: 10px;
+  gap: 6px;
+  border: 1px solid #515151;
+  border-radius: 8px;
+  background: #292929;
+}
+.member-card.drop-target { border-color: #ffbe31; box-shadow: inset 0 0 0 1px #ffbe31; }
+.drag-handle {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 0 0 24px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #c6c6c6;
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: grab;
+  touch-action: none;
+}
+.drag-handle:active { cursor: grabbing; }
+.drag-handle:focus-visible { outline: 2px solid #ffbe31; }
 .name-row {
   display: flex;
   align-items: center;
-  margin-bottom: 5px;
-  gap: 5px;
+  gap: 3px;
 }
 
 .name-input {
   flex: 1;
+  min-width: 0;
   background: transparent;
   border: 1px dashed transparent;
   color: #ffbe31;
@@ -1201,9 +1177,15 @@ onBeforeUnmount(() => {
   transform: scale(1.1);
 }
 
-.set-main-btn.is-current {
-  color: #ffbe31;
+.set-main-btn.is-current, .set-main-btn.is-current:hover {
+  color: #ffa541;
 }
+
+.set-main-btn.is-global, .set-main-btn.is-global:hover {
+  color: #ff6969;
+}
+
+.set-main-btn:focus-visible { outline: 2px solid currentColor; }
 
 .set-main-btn:disabled {
   opacity: 0.45;
