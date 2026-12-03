@@ -248,6 +248,17 @@ body { background: #2b2b2b; color: #fff; margin: 0; }
 input { padding: 0 10px; border: 0; outline: 0; line-height: 32px; background: #333; color: #fff; border-radius: 16px; box-sizing: border-box; }
 input:focus { box-shadow: 0 0 2px #ffbe31; }
 input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; }
+.settings-card {
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid #515151;
+  border-radius: 8px;
+  background: #323232;
+}
+.settings-card > h4 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
 .search { width: 100%; margin-bottom: 20px; }
 .sponsor-banner { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; padding: 8px 12px; background: rgba(255, 190, 49, 0.1); border-left: 4px solid #ffbe31; border-radius: 4px; font-size: 0.9rem; }
 /* 主用户横幅：视觉上比帮助横幅更醒目一档，提示当前不是自己的存档 */
