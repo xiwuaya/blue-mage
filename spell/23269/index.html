@@ -70,6 +70,11 @@ sup { white-space: nowrap; }
 .history ol { list-style: none; padding: 0; }
 .history li { border-left: 2px solid #666; padding-inline: 12px; margin-block: 18px; }
 .history p { margin: 4px 0; }
+.history-comparison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 12px;
+}
 .sources { font-size: .85rem; }
 .wording { white-space: pre-wrap; background: #202020; padding: 8px 12px; }
 .wording mark { color: #efffd9; background: #355138; }
@@ -102,7 +107,7 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
 <div class="overview">
 <div class="spell-info">
 <section class="panel effect"><h2>效果</h2><p>对自身周围的敌人发动无属性范围魔法攻击　<span style="color:rgba(0,204,34,1);">威力：</span>140<br>自身处于<span style="color:rgba(255,123,26,1);">以太复制：治疗</span>状态时效果变为<br>恢复自身及周围队员的体力　<span style="color:rgba(0,204,34,1);">恢复力：</span>300</p></section>
-<section class="panel spellbook"><h2>青魔法书描述</h2><p>吉祥天女的绝招。
+<section class="panel spellbook"><h2>背景与风味描述</h2><p>吉祥天女的绝招。
 这是爱的赞歌。不知爱为何物之人唱出此歌，会将周围燃烧殆尽。心怀慈爱之人唱出此歌，会绽放治愈之光。此曲完美展现了爱为何物。</p></section>
 </div>
 <section class="panel">
@@ -128,12 +133,14 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
     <ol><li><strong>最早见于 7.2</strong> · 描述文本变更
       <p>明确范围以自身为中心</p>
       <details><summary>查看改动前后</summary>
-      <p>改动前 · 7.15</p><div class="old wording">对周围的敌人发动无属性范围魔法攻击　威力：140
+      <div class="history-comparison">
+        <div><p>改动前 · 7.15</p><div class="old wording">对周围的敌人发动无属性范围魔法攻击　威力：140
 自身处于以太复制：治疗状态时效果变为
-恢复自身及周围队员的体力　恢复力：300</div>
-      <p>改动后 · 7.2</p><div class="wording">对<mark>自身</mark>周围的敌人发动无属性范围魔法攻击　威力：140
+恢复自身及周围队员的体力　恢复力：300</div></div>
+        <div><p>改动后 · 7.2</p><div class="wording">对<mark>自身</mark>周围的敌人发动无属性范围魔法攻击　威力：140
 自身处于以太复制：治疗状态时效果变为
-恢复自身及周围队员的体力　恢复力：300</div>
+恢复自身及周围队员的体力　恢复力：300</div></div>
+      </div>
       </details><p class="sources"><a href="https://github.com/thewakingsands/ffxiv-datamining-cn/blob/c6514b3ea015e33b9a0df9b038ee0e86427c9c86/ActionTransient.csv">国服 7.15 快照</a> · <a href="https://github.com/thewakingsands/ffxiv-datamining-cn/blob/ef291b6b9e7c9d610bd9b1ff23a2f198ed8a82fa/ActionTransient.csv">国服 7.2 快照</a></p></li></ol></details>
 
     <nav class="pager" aria-label="相邻技能">

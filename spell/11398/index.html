@@ -70,6 +70,11 @@ sup { white-space: nowrap; }
 .history ol { list-style: none; padding: 0; }
 .history li { border-left: 2px solid #666; padding-inline: 12px; margin-block: 18px; }
 .history p { margin: 4px 0; }
+.history-comparison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 12px;
+}
 .sources { font-size: .85rem; }
 .wording { white-space: pre-wrap; background: #202020; padding: 8px 12px; }
 .wording mark { color: #efffd9; background: #355138; }
@@ -102,7 +107,7 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
 <div class="overview">
 <div class="spell-info">
 <section class="panel effect"><h2>效果</h2><p>向目标所在方向发出无属性直线范围物理攻击　<span style="color:rgba(0,204,34,1);">威力：</span>200<br>攻击复数敌人时，对第一个之外的敌人威力降低50%<br>目标处于<span style="color:rgba(255,123,26,1);">石化</span>状态时威力提高<br><span style="color:rgba(0,204,34,1);">目标处于石化状态时威力：</span>600<br><span style="color:rgba(0,204,34,1);">追加效果：</span>解除敌对目标身上的<span style="color:rgba(255,123,26,1);">石化</span>状态</p></section>
-<section class="panel spellbook"><h2>青魔法书描述</h2><p>模仿魔导兵器攻击方式的青魔法。
+<section class="panel spellbook"><h2>背景与风味描述</h2><p>模仿魔导兵器攻击方式的青魔法。
 让奔涌的魔力旋转起来，以此获得惊人的贯穿力。由于魔导兵器的这种攻击手段本身是从凿石机上得到的灵感，所以这个青魔法对被石化的敌人也有更加显著的效果。</p></section>
 </div>
 <section class="panel">
@@ -158,15 +163,17 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
     <ol><li><strong>最早见于 5.1</strong> · 描述文本变更
       <p>威力 120 → 200，调整多目标威力</p>
       <details><summary>查看改动前后</summary>
-      <p>改动前 · 5.05</p><div class="old wording">向目标所在方向发出无属性直线范围物理攻击　威力：<mark>120</mark>
+      <div class="history-comparison">
+        <div><p>改动前 · 5.05</p><div class="old wording">向目标所在方向发出无属性直线范围物理攻击　威力：<mark>120</mark>
 目标处于石化状态时威力提高
 目标处于石化状态时威力：<mark>420</mark>
-追加效果：解除敌对目标身上的石化状态</div>
-      <p>改动后 · 5.1</p><div class="wording">向目标所在方向发出无属性直线范围物理攻击　威力：<mark>200
+追加效果：解除敌对目标身上的石化状态</div></div>
+        <div><p>改动后 · 5.1</p><div class="wording">向目标所在方向发出无属性直线范围物理攻击　威力：<mark>200
 攻击复数敌人时，对第一个之外的敌人威力降低50%</mark>
 目标处于石化状态时威力提高
 目标处于石化状态时威力：<mark>600</mark>
-追加效果：解除敌对目标身上的石化状态</div>
+追加效果：解除敌对目标身上的石化状态</div></div>
+      </div>
       </details><p class="sources"><a href="https://github.com/thewakingsands/ffxiv-datamining-cn/blob/41d419b4060adc8e1f721692852022d5b2890caa/ActionTransient.csv">国服 5.05 快照</a> · <a href="https://github.com/thewakingsands/ffxiv-datamining-cn/blob/7a1c5c7c940c4c6e106dd3eabb1eae64d8c17e5d/ActionTransient.csv">国服 5.1 快照</a></p></li></ol></details>
 
     <nav class="pager" aria-label="相邻技能">

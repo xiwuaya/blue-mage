@@ -70,6 +70,11 @@ sup { white-space: nowrap; }
 .history ol { list-style: none; padding: 0; }
 .history li { border-left: 2px solid #666; padding-inline: 12px; margin-block: 18px; }
 .history p { margin: 4px 0; }
+.history-comparison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 12px;
+}
 .sources { font-size: .85rem; }
 .wording { white-space: pre-wrap; background: #202020; padding: 8px 12px; }
 .wording mark { color: #efffd9; background: #355138; }
@@ -102,7 +107,7 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
 <div class="overview">
 <div class="spell-info">
 <section class="panel effect"><h2>效果</h2><p>向自身前方发动火属性扇形范围魔法攻击<br><span style="color:rgba(0,204,34,1);">威力：</span>220<br>攻击复数敌人时，对第一个之外的敌人威力降低50%</p></section>
-<section class="panel spellbook"><h2>青魔法书描述</h2><p>向自身前方放出火焰的青魔法。
+<section class="panel spellbook"><h2>背景与风味描述</h2><p>向自身前方放出火焰的青魔法。
 与咒术中的火炎原理相似，通过放出火属性以太来引起火焰燃烧的现象。也有兵器可以通过喷射可燃液体加以点燃来产生相似效果。</p></section>
 </div>
 <section class="panel">
@@ -140,11 +145,13 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
     <ol><li><strong>最早见于 5.1</strong> · 描述文本变更
       <p>威力 130 → 220，调整多目标威力</p>
       <details><summary>查看改动前后</summary>
-      <p>改动前 · 5.05</p><div class="old wording">向自身前方发动火属性扇形范围魔法攻击
-威力：<mark>130</mark></div>
-      <p>改动后 · 5.1</p><div class="wording">向自身前方发动火属性扇形范围魔法攻击
+      <div class="history-comparison">
+        <div><p>改动前 · 5.05</p><div class="old wording">向自身前方发动火属性扇形范围魔法攻击
+威力：<mark>130</mark></div></div>
+        <div><p>改动后 · 5.1</p><div class="wording">向自身前方发动火属性扇形范围魔法攻击
 威力：<mark>220
-攻击复数敌人时，对第一个之外的敌人威力降低50%</mark></div>
+攻击复数敌人时，对第一个之外的敌人威力降低50%</mark></div></div>
+      </div>
       </details><p class="sources"><a href="https://github.com/thewakingsands/ffxiv-datamining-cn/blob/41d419b4060adc8e1f721692852022d5b2890caa/ActionTransient.csv">国服 5.05 快照</a> · <a href="https://github.com/thewakingsands/ffxiv-datamining-cn/blob/7a1c5c7c940c4c6e106dd3eabb1eae64d8c17e5d/ActionTransient.csv">国服 5.1 快照</a></p></li></ol></details>
 
     <nav class="pager" aria-label="相邻技能">

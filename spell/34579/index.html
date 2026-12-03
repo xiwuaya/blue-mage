@@ -70,6 +70,11 @@ sup { white-space: nowrap; }
 .history ol { list-style: none; padding: 0; }
 .history li { border-left: 2px solid #666; padding-inline: 12px; margin-block: 18px; }
 .history p { margin: 4px 0; }
+.history-comparison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 12px;
+}
 .sources { font-size: .85rem; }
 .wording { white-space: pre-wrap; background: #202020; padding: 8px 12px; }
 .wording mark { color: #efffd9; background: #355138; }
@@ -102,7 +107,7 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
 <div class="overview">
 <div class="spell-info">
 <section class="panel effect"><h2>效果</h2><p>对目标附加火属性持续伤害状态<br><span style="color:rgba(0,204,34,1);">威力：</span>40　<span style="color:rgba(0,204,34,1);">持续时间：</span>永久<br>该技能的效果只能同时附加1个<br>目标处于非战斗状态时无效<br>目标脱离战斗状态后解除<span style="color:rgba(255,123,26,1);">必灭之炎</span>状态</p></section>
-<section class="panel spellbook"><h2>青魔法书描述</h2><p>卢格斯的必杀技。
+<section class="panel spellbook"><h2>背景与风味描述</h2><p>卢格斯的必杀技。
 释放在对方燃尽之前绝对不会熄灭的火炎。在通过青魔法进行再现的时候，有人指出该技能可能存在稍有失误便会毁灭一个城市的危险，为此青魔法师行会对该技能进行了调整。现在该技能的威力得到了控制，可以用小火将敌人慢慢烤至两面焦黄。</p></section>
 </div>
 <section class="panel">

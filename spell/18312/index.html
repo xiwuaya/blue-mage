@@ -70,6 +70,11 @@ sup { white-space: nowrap; }
 .history ol { list-style: none; padding: 0; }
 .history li { border-left: 2px solid #666; padding-inline: 12px; margin-block: 18px; }
 .history p { margin: 4px 0; }
+.history-comparison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 12px;
+}
 .sources { font-size: .85rem; }
 .wording { white-space: pre-wrap; background: #202020; padding: 8px 12px; }
 .wording mark { color: #efffd9; background: #355138; }
@@ -102,7 +107,7 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
 <div class="overview">
 <div class="spell-info">
 <section class="panel effect"><h2>效果</h2><p>令自身周围等级为5的倍数的敌人陷入无法战斗状态<br>命中率较低<br>目标等级高于自身等级时无效<br>该魔法有单独计算的复唱时间，并与<span style="color:rgba(255,123,26,1);">超振动</span>共享复唱时间</p></section>
-<section class="panel spellbook"><h2>青魔法书描述</h2><p>部分妖异使用的青魔法。
+<section class="panel spellbook"><h2>背景与风味描述</h2><p>部分妖异使用的青魔法。
 侵蚀成长到特定阶段的对象，对他们的心灵与精神进行污染，强制停止肉体的自净作用，夺取他们的性命。宛如死神般的招式。</p></section>
 </div>
 <section class="panel">
@@ -122,25 +127,29 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
     <ol><li><strong>最早见于 6.45</strong> · 描述文本变更
       <p>明确与超振动共享复唱时间</p>
       <details><summary>查看改动前后</summary>
-      <p>改动前 · 6.4</p><div class="old wording">令自身周围等级为5的倍数的敌人陷入无法战斗状态
+      <div class="history-comparison">
+        <div><p>改动前 · 6.4</p><div class="old wording">令自身周围等级为5的倍数的敌人陷入无法战斗状态
 命中率较低
 目标等级高于自身等级时无效
-该魔法有单独计算的复唱时间，并与<mark>部分青魔法</mark>共享复唱时间</div>
-      <p>改动后 · 6.45</p><div class="wording">令自身周围等级为5的倍数的敌人陷入无法战斗状态
+该魔法有单独计算的复唱时间，并与<mark>部分青魔法</mark>共享复唱时间</div></div>
+        <div><p>改动后 · 6.45</p><div class="wording">令自身周围等级为5的倍数的敌人陷入无法战斗状态
 命中率较低
 目标等级高于自身等级时无效
-该魔法有单独计算的复唱时间，并与<mark>超振动</mark>共享复唱时间</div>
+该魔法有单独计算的复唱时间，并与<mark>超振动</mark>共享复唱时间</div></div>
+      </div>
       </details><p class="sources"><a href="https://github.com/thewakingsands/ffxiv-datamining-cn/blob/53270db5987173682cc8c26310dff74b01e40ef3/ActionTransient.csv">国服 6.4 快照</a> · <a href="https://github.com/thewakingsands/ffxiv-datamining-cn/blob/deedee85ffecc063e16266e5b436de6814f56234/ActionTransient.csv">国服 6.45 快照</a></p></li><li><strong>最早见于 5.5</strong> · 描述文本变更
       <p>补充共享复唱时间</p>
       <details><summary>查看改动前后</summary>
-      <p>改动前 · 5.45</p><div class="old wording">令自身周围等级为5的倍数的敌人陷入无法战斗状态
+      <div class="history-comparison">
+        <div><p>改动前 · 5.45</p><div class="old wording">令自身周围等级为5的倍数的敌人陷入无法战斗状态
 命中率较低
 目标等级高于自身等级时无效
-该魔法有单独计算的复唱时间</div>
-      <p>改动后 · 5.5</p><div class="wording">令自身周围等级为5的倍数的敌人陷入无法战斗状态
+该魔法有单独计算的复唱时间</div></div>
+        <div><p>改动后 · 5.5</p><div class="wording">令自身周围等级为5的倍数的敌人陷入无法战斗状态
 命中率较低
 目标等级高于自身等级时无效
-该魔法有单独计算的复唱时间<mark>，并与部分青魔法共享复唱时间</mark></div>
+该魔法有单独计算的复唱时间<mark>，并与部分青魔法共享复唱时间</mark></div></div>
+      </div>
       </details><p class="sources"><a href="https://github.com/thewakingsands/ffxiv-datamining-cn/blob/dcf228d4550bf849c976f076343a3c13bb7d4cfd/ActionTransient.csv">国服 5.45 快照</a> · <a href="https://github.com/thewakingsands/ffxiv-datamining-cn/blob/5aa2afd1eb073f128be578f1b78e2b717f81a5be/ActionTransient.csv">国服 5.5 快照</a></p></li></ol></details>
 
     <nav class="pager" aria-label="相邻技能">

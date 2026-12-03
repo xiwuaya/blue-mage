@@ -70,6 +70,11 @@ sup { white-space: nowrap; }
 .history ol { list-style: none; padding: 0; }
 .history li { border-left: 2px solid #666; padding-inline: 12px; margin-block: 18px; }
 .history p { margin: 4px 0; }
+.history-comparison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 12px;
+}
 .sources { font-size: .85rem; }
 .wording { white-space: pre-wrap; background: #202020; padding: 8px 12px; }
 .wording mark { color: #efffd9; background: #355138; }
@@ -102,7 +107,7 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
 <div class="overview">
 <div class="spell-info">
 <section class="panel effect"><h2>效果</h2><p>对自身周围的敌人发动无属性范围魔法攻击　<span style="color:rgba(0,204,34,1);">威力：</span>400<br>攻击复数敌人时，对第一个之外的敌人威力降低50%<br><span style="color:rgba(0,204,34,1);">追加效果：</span>对目标附加无属性持续伤害状态<br><span style="color:rgba(0,204,34,1);">威力：</span>75　<span style="color:rgba(0,204,34,1);">持续时间：</span>60秒<br>与<span style="color:rgba(255,123,26,1);">如意大旋风</span>共享复唱时间</p></section>
-<section class="panel spellbook"><h2>青魔法书描述</h2><p>月读的绝招。
+<section class="panel spellbook"><h2>背景与风味描述</h2><p>月读的绝招。
 让混有恶意的魔力聚为花束，再使其爆炸。将一年只开花一次的月下美人，喻为亲手葬送自己的彼岸花，这种决意正是此魔法的力量之源。</p></section>
 </div>
 <section class="panel">
@@ -128,29 +133,33 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
     <ol><li><strong>最早见于 7.2</strong> · 描述文本变更
       <p>明确范围以自身为中心</p>
       <details><summary>查看改动前后</summary>
-      <p>改动前 · 7.15</p><div class="old wording">对周围的敌人发动无属性范围魔法攻击　威力：400
+      <div class="history-comparison">
+        <div><p>改动前 · 7.15</p><div class="old wording">对周围的敌人发动无属性范围魔法攻击　威力：400
 攻击复数敌人时，对第一个之外的敌人威力降低50%
 追加效果：对目标附加无属性持续伤害状态
 威力：75　持续时间：60秒
-与如意大旋风共享复唱时间</div>
-      <p>改动后 · 7.2</p><div class="wording">对<mark>自身</mark>周围的敌人发动无属性范围魔法攻击　威力：400
+与如意大旋风共享复唱时间</div></div>
+        <div><p>改动后 · 7.2</p><div class="wording">对<mark>自身</mark>周围的敌人发动无属性范围魔法攻击　威力：400
 攻击复数敌人时，对第一个之外的敌人威力降低50%
 追加效果：对目标附加无属性持续伤害状态
 威力：75　持续时间：60秒
-与如意大旋风共享复唱时间</div>
+与如意大旋风共享复唱时间</div></div>
+      </div>
       </details><p class="sources"><a href="https://github.com/thewakingsands/ffxiv-datamining-cn/blob/c6514b3ea015e33b9a0df9b038ee0e86427c9c86/ActionTransient.csv">国服 7.15 快照</a> · <a href="https://github.com/thewakingsands/ffxiv-datamining-cn/blob/ef291b6b9e7c9d610bd9b1ff23a2f198ed8a82fa/ActionTransient.csv">国服 7.2 快照</a></p></li><li><strong>最早见于 6.45</strong> · 描述文本变更
       <p>明确与如意大旋风共享复唱时间</p>
       <details><summary>查看改动前后</summary>
-      <p>改动前 · 6.4</p><div class="old wording">对周围的敌人发动无属性范围魔法攻击　威力：400
+      <div class="history-comparison">
+        <div><p>改动前 · 6.4</p><div class="old wording">对周围的敌人发动无属性范围魔法攻击　威力：400
 攻击复数敌人时，对第一个之外的敌人威力降低50%
 追加效果：对目标附加无属性持续伤害状态
 威力：75　持续时间：60秒
-与<mark>部分青魔法</mark>共享复唱时间</div>
-      <p>改动后 · 6.45</p><div class="wording">对周围的敌人发动无属性范围魔法攻击　威力：400
+与<mark>部分青魔法</mark>共享复唱时间</div></div>
+        <div><p>改动后 · 6.45</p><div class="wording">对周围的敌人发动无属性范围魔法攻击　威力：400
 攻击复数敌人时，对第一个之外的敌人威力降低50%
 追加效果：对目标附加无属性持续伤害状态
 威力：75　持续时间：60秒
-与<mark>如意大旋风</mark>共享复唱时间</div>
+与<mark>如意大旋风</mark>共享复唱时间</div></div>
+      </div>
       </details><p class="sources"><a href="https://github.com/thewakingsands/ffxiv-datamining-cn/blob/53270db5987173682cc8c26310dff74b01e40ef3/ActionTransient.csv">国服 6.4 快照</a> · <a href="https://github.com/thewakingsands/ffxiv-datamining-cn/blob/deedee85ffecc063e16266e5b436de6814f56234/ActionTransient.csv">国服 6.45 快照</a></p></li></ol></details>
 
     <nav class="pager" aria-label="相邻技能">

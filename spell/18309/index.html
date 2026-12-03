@@ -70,6 +70,11 @@ sup { white-space: nowrap; }
 .history ol { list-style: none; padding: 0; }
 .history li { border-left: 2px solid #666; padding-inline: 12px; margin-block: 18px; }
 .history p { margin: 4px 0; }
+.history-comparison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 12px;
+}
 .sources { font-size: .85rem; }
 .wording { white-space: pre-wrap; background: #202020; padding: 8px 12px; }
 .wording mark { color: #efffd9; background: #355138; }
@@ -102,7 +107,7 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
 <div class="overview">
 <div class="spell-info">
 <section class="panel effect"><h2>效果</h2><p>效果时间内自身发动的1次魔法为物理攻击时，威力提升80%<br><span style="color:rgba(0,204,34,1);">持续时间：</span>30秒<br>无法与<span style="color:rgba(255,123,26,1);">蓄力</span>效果共存</p></section>
-<section class="panel spellbook"><h2>青魔法书描述</h2><p>长颈驼使用的青魔法。
+<section class="panel spellbook"><h2>背景与风味描述</h2><p>长颈驼使用的青魔法。
 通过自我暗示提升力量，是一种强化魔法。繁殖期的长颈驼会一边发出口笛的声音，一边用该魔法强化自己，以向异性展示自己。</p></section>
 </div>
 <section class="panel">

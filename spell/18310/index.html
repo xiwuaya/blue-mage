@@ -70,6 +70,11 @@ sup { white-space: nowrap; }
 .history ol { list-style: none; padding: 0; }
 .history li { border-left: 2px solid #666; padding-inline: 12px; margin-block: 18px; }
 .history p { margin: 4px 0; }
+.history-comparison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 12px;
+}
 .sources { font-size: .85rem; }
 .wording { white-space: pre-wrap; background: #202020; padding: 8px 12px; }
 .wording mark { color: #efffd9; background: #355138; }
@@ -102,7 +107,7 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
 <div class="overview">
 <div class="spell-info">
 <section class="panel effect"><h2>效果</h2><p>向目标所在方向发出无属性直线范围魔法攻击　<span style="color:rgba(0,204,34,1);">威力：</span>200<br>敌人处于<span style="color:rgba(255,123,26,1);">止步</span>状态时解除该状态，同时提升威力<br><span style="color:rgba(0,204,34,1);">敌人处于止步状态时威力：</span>400<br>攻击复数敌人时，对第一个之外的敌人威力降低50%<br><span style="color:rgba(0,204,34,1);">追加效果：</span>减速20%　<span style="color:rgba(0,204,34,1);">持续时间：</span>20秒</p></section>
-<section class="panel spellbook"><h2>青魔法书描述</h2><p>捕获异端者用人偶骑士的特殊攻击。
+<section class="panel spellbook"><h2>背景与风味描述</h2><p>捕获异端者用人偶骑士的特殊攻击。
 通过照射特定波长的以太，可以侵蚀对方的肉体，使其动作变得迟缓。如果对方精神也被侵蚀，那么威力会更加强大。</p></section>
 </div>
 <section class="panel">

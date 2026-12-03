@@ -70,6 +70,11 @@ sup { white-space: nowrap; }
 .history ol { list-style: none; padding: 0; }
 .history li { border-left: 2px solid #666; padding-inline: 12px; margin-block: 18px; }
 .history p { margin: 4px 0; }
+.history-comparison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 12px;
+}
 .sources { font-size: .85rem; }
 .wording { white-space: pre-wrap; background: #202020; padding: 8px 12px; }
 .wording mark { color: #efffd9; background: #355138; }
@@ -102,7 +107,7 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
 <div class="overview">
 <div class="spell-info">
 <section class="panel effect"><h2>效果</h2><p>向自身前方发出无属性扇形范围魔法攻击　<span style="color:rgba(0,204,34,1);">威力：</span>100<br><span style="color:rgba(0,204,34,1);">追加效果：</span>恢复自身魔力</p></section>
-<section class="panel spellbook"><h2>青魔法书描述</h2><p>缇坦妮雅的爱用符文。
+<section class="panel spellbook"><h2>背景与风味描述</h2><p>缇坦妮雅的爱用符文。
 使用妖灵语中蕴含咒文要素的“符文”放射以太波动，受到以太波动的对象将会因为共振现象而吸收“符文”放射出的以太。</p></section>
 </div>
 <section class="panel">

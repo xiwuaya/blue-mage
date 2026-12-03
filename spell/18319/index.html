@@ -70,6 +70,11 @@ sup { white-space: nowrap; }
 .history ol { list-style: none; padding: 0; }
 .history li { border-left: 2px solid #666; padding-inline: 12px; margin-block: 18px; }
 .history p { margin: 4px 0; }
+.history-comparison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 12px;
+}
 .sources { font-size: .85rem; }
 .wording { white-space: pre-wrap; background: #202020; padding: 8px 12px; }
 .wording mark { color: #efffd9; background: #355138; }
@@ -102,7 +107,7 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
 <div class="overview">
 <div class="spell-info">
 <section class="panel effect"><h2>效果</h2><p>对目标发动雷属性魔法攻击　<span style="color:rgba(0,204,34,1);">威力：</span>220<br><span style="color:rgba(0,204,34,1);">追加效果：</span>40%加重　<span style="color:rgba(0,204,34,1);">持续时间：</span>10秒<br>该技能的加重效果不受其他加重影响</p></section>
-<section class="panel spellbook"><h2>青魔法书描述</h2><p>古老双足飞龙使用的青魔法。
+<section class="panel spellbook"><h2>背景与风味描述</h2><p>古老双足飞龙使用的青魔法。
 将云中飞行时积攒的雷电逆流放出。被击中的人会一时间有如重物压身般，无法正常行动。</p></section>
 </div>
 <section class="panel">

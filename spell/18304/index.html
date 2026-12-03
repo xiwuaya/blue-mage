@@ -70,6 +70,11 @@ sup { white-space: nowrap; }
 .history ol { list-style: none; padding: 0; }
 .history li { border-left: 2px solid #666; padding-inline: 12px; margin-block: 18px; }
 .history p { margin: 4px 0; }
+.history-comparison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 12px;
+}
 .sources { font-size: .85rem; }
 .wording { white-space: pre-wrap; background: #202020; padding: 8px 12px; }
 .wording mark { color: #efffd9; background: #355138; }
@@ -102,7 +107,7 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
 <div class="overview">
 <div class="spell-info">
 <section class="panel effect"><h2>效果</h2><p>为自身及周围队员附加能够抵御一定伤害的防护罩<br>该防护罩能够抵消相当于恢复力100的伤害量<br><span style="color:rgba(0,204,34,1);">持续时间：</span>30秒<br>自身处于<span style="color:rgba(255,123,26,1);">以太复制：治疗</span>状态时<br>该防护罩能够抵消相当于恢复力250的伤害量<br>无法与学者的鼓舞和贤者的均衡诊断及均衡预后效果共存</p></section>
-<section class="panel spellbook"><h2>青魔法书描述</h2><p>部分哥布林使用的青魔法。
+<section class="panel spellbook"><h2>背景与风味描述</h2><p>部分哥布林使用的青魔法。
 科学家集团青蓝之手在用科学原理研究分析魔法的过程中创造出的新魔法，通过在身体表面展开如皮肤般轻薄的魔法障壁，可以吸收外界带来的冲击。</p></section>
 </div>
 <section class="panel">
@@ -128,33 +133,37 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
     <ol><li><strong>最早见于 7.2</strong> · 描述文本变更
       <p>调整护盾说明措辞</p>
       <details><summary>查看改动前后</summary>
-      <p>改动前 · 7.15</p><div class="old wording">为自身<mark>和</mark>周围队员附加能够抵御一定伤害的防护罩
+      <div class="history-comparison">
+        <div><p>改动前 · 7.15</p><div class="old wording">为自身<mark>和</mark>周围队员附加能够抵御一定伤害的防护罩
 该防护罩能够抵消相当于恢复力100的伤害量
 持续时间：30秒
 自身处于以太复制：治疗状态时
 该防护罩能够抵消相当于恢复力250的伤害量
-无法与学者的鼓舞和贤者的均衡诊断及均衡预后效果共存</div>
-      <p>改动后 · 7.2</p><div class="wording">为自身<mark>及</mark>周围队员附加能够抵御一定伤害的防护罩
+无法与学者的鼓舞和贤者的均衡诊断及均衡预后效果共存</div></div>
+        <div><p>改动后 · 7.2</p><div class="wording">为自身<mark>及</mark>周围队员附加能够抵御一定伤害的防护罩
 该防护罩能够抵消相当于恢复力100的伤害量
 持续时间：30秒
 自身处于以太复制：治疗状态时
 该防护罩能够抵消相当于恢复力250的伤害量
-无法与学者的鼓舞和贤者的均衡诊断及均衡预后效果共存</div>
+无法与学者的鼓舞和贤者的均衡诊断及均衡预后效果共存</div></div>
+      </div>
       </details><p class="sources"><a href="https://github.com/thewakingsands/ffxiv-datamining-cn/blob/c6514b3ea015e33b9a0df9b038ee0e86427c9c86/ActionTransient.csv">国服 7.15 快照</a> · <a href="https://github.com/thewakingsands/ffxiv-datamining-cn/blob/ef291b6b9e7c9d610bd9b1ff23a2f198ed8a82fa/ActionTransient.csv">国服 7.2 快照</a></p></li><li><strong>最早见于 6.0</strong> · 描述文本变更
       <p>更新护盾共存说明</p>
       <details><summary>查看改动前后</summary>
-      <p>改动前 · 5.58</p><div class="old wording">为自身和周围队员附加能够抵御一定伤害的防护罩
+      <div class="history-comparison">
+        <div><p>改动前 · 5.58</p><div class="old wording">为自身和周围队员附加能够抵御一定伤害的防护罩
 该防护罩能够抵消相当于恢复力100的伤害量
 持续时间：30秒
 自身处于以太复制：治疗状态时
 该防护罩能够抵消相当于恢复力250的伤害量
-无法与学者的鼓舞和<mark>占星术士</mark>的<mark>黑夜领域</mark>效果共存</div>
-      <p>改动后 · 6.0</p><div class="wording">为自身和周围队员附加能够抵御一定伤害的防护罩
+无法与学者的鼓舞和<mark>占星术士</mark>的<mark>黑夜领域</mark>效果共存</div></div>
+        <div><p>改动后 · 6.0</p><div class="wording">为自身和周围队员附加能够抵御一定伤害的防护罩
 该防护罩能够抵消相当于恢复力100的伤害量
 持续时间：30秒
 自身处于以太复制：治疗状态时
 该防护罩能够抵消相当于恢复力250的伤害量
-无法与学者的鼓舞和<mark>贤者</mark>的<mark>均衡诊断及均衡预后</mark>效果共存</div>
+无法与学者的鼓舞和<mark>贤者</mark>的<mark>均衡诊断及均衡预后</mark>效果共存</div></div>
+      </div>
       </details><p class="sources"><a href="https://github.com/thewakingsands/ffxiv-datamining-cn/blob/bfde0dd23cc333e906cce53eed8bb817253a6cd7/ActionTransient.csv">国服 5.58 快照</a> · <a href="https://github.com/thewakingsands/ffxiv-datamining-cn/blob/df01054ec9ee330144ff0cfca42291010f09b3b2/ActionTransient.csv">国服 6.0 快照</a></p></li></ol></details>
 
     <nav class="pager" aria-label="相邻技能">

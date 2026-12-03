@@ -70,6 +70,11 @@ sup { white-space: nowrap; }
 .history ol { list-style: none; padding: 0; }
 .history li { border-left: 2px solid #666; padding-inline: 12px; margin-block: 18px; }
 .history p { margin: 4px 0; }
+.history-comparison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 12px;
+}
 .sources { font-size: .85rem; }
 .wording { white-space: pre-wrap; background: #202020; padding: 8px 12px; }
 .wording mark { color: #efffd9; background: #355138; }
@@ -102,7 +107,7 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
 <div class="overview">
 <div class="spell-info">
 <section class="panel effect"><h2>效果</h2><p>在自身周围产生超声波，令<span style="color:rgba(255,123,26,1);">冻结</span>或<span style="color:rgba(255,123,26,1);">石化</span>状态中的敌人必定陷入无法战斗状态<br>对部分敌人无效<br>目标等级高于自身等级时无效<br>该魔法有单独计算的复唱时间，并与<span style="color:rgba(255,123,26,1);">5级即死</span>共享复唱时间</p></section>
-<section class="panel spellbook"><h2>青魔法书描述</h2><p>模仿恐甲蚂蜓特技的青魔法。
+<section class="panel spellbook"><h2>背景与风味描述</h2><p>模仿恐甲蚂蜓特技的青魔法。
 将身体的一部分视为翅膀，通过细微的震动产生超声波。如果震动传到了被冻结或被石化的敌人那里，则会将敌人震成细小的碎片。</p></section>
 </div>
 <section class="panel">
@@ -140,25 +145,29 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
     <ol><li><strong>最早见于 7.0</strong> · 描述文本变更
       <p>「超音波」改为「超声波」</p>
       <details><summary>查看改动前后</summary>
-      <p>改动前 · 6.58</p><div class="old wording">在自身周围产生超<mark>音</mark>波，令冻结或石化状态中的敌人必定陷入无法战斗状态
+      <div class="history-comparison">
+        <div><p>改动前 · 6.58</p><div class="old wording">在自身周围产生超<mark>音</mark>波，令冻结或石化状态中的敌人必定陷入无法战斗状态
 对部分敌人无效
 目标等级高于自身等级时无效
-该魔法有单独计算的复唱时间，并与5级即死共享复唱时间</div>
-      <p>改动后 · 7.0</p><div class="wording">在自身周围产生超<mark>声</mark>波，令冻结或石化状态中的敌人必定陷入无法战斗状态
+该魔法有单独计算的复唱时间，并与5级即死共享复唱时间</div></div>
+        <div><p>改动后 · 7.0</p><div class="wording">在自身周围产生超<mark>声</mark>波，令冻结或石化状态中的敌人必定陷入无法战斗状态
 对部分敌人无效
 目标等级高于自身等级时无效
-该魔法有单独计算的复唱时间，并与5级即死共享复唱时间</div>
+该魔法有单独计算的复唱时间，并与5级即死共享复唱时间</div></div>
+      </div>
       </details><p class="sources"><a href="https://github.com/thewakingsands/ffxiv-datamining-cn/blob/39663c3dd533a9167f3f446f6bf6a0af6bdfdbd2/ActionTransient.csv">国服 6.58 快照</a> · <a href="https://github.com/thewakingsands/ffxiv-datamining-cn/blob/3ce0d0f03c0eb0a32cd862f11470fbbf0b8be8c2/ActionTransient.csv">国服 7.0 快照</a></p></li><li><strong>最早见于 6.45</strong> · 描述文本变更
       <p>明确与5级即死共享复唱时间</p>
       <details><summary>查看改动前后</summary>
-      <p>改动前 · 6.4</p><div class="old wording">在自身周围产生超音波，令冻结或石化状态中的敌人必定陷入无法战斗状态
+      <div class="history-comparison">
+        <div><p>改动前 · 6.4</p><div class="old wording">在自身周围产生超音波，令冻结或石化状态中的敌人必定陷入无法战斗状态
 对部分敌人无效
 目标等级高于自身等级时无效
-该魔法有单独计算的复唱时间，并与<mark>部分青魔法</mark>共享复唱时间</div>
-      <p>改动后 · 6.45</p><div class="wording">在自身周围产生超音波，令冻结或石化状态中的敌人必定陷入无法战斗状态
+该魔法有单独计算的复唱时间，并与<mark>部分青魔法</mark>共享复唱时间</div></div>
+        <div><p>改动后 · 6.45</p><div class="wording">在自身周围产生超音波，令冻结或石化状态中的敌人必定陷入无法战斗状态
 对部分敌人无效
 目标等级高于自身等级时无效
-该魔法有单独计算的复唱时间，并与<mark>5级即死</mark>共享复唱时间</div>
+该魔法有单独计算的复唱时间，并与<mark>5级即死</mark>共享复唱时间</div></div>
+      </div>
       </details><p class="sources"><a href="https://github.com/thewakingsands/ffxiv-datamining-cn/blob/53270db5987173682cc8c26310dff74b01e40ef3/ActionTransient.csv">国服 6.4 快照</a> · <a href="https://github.com/thewakingsands/ffxiv-datamining-cn/blob/deedee85ffecc063e16266e5b436de6814f56234/ActionTransient.csv">国服 6.45 快照</a></p></li></ol></details>
 
     <nav class="pager" aria-label="相邻技能">

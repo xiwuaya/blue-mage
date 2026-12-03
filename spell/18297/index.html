@@ -70,6 +70,11 @@ sup { white-space: nowrap; }
 .history ol { list-style: none; padding: 0; }
 .history li { border-left: 2px solid #666; padding-inline: 12px; margin-block: 18px; }
 .history p { margin: 4px 0; }
+.history-comparison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 12px;
+}
 .sources { font-size: .85rem; }
 .wording { white-space: pre-wrap; background: #202020; padding: 8px 12px; }
 .wording mark { color: #efffd9; background: #355138; }
@@ -102,7 +107,7 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
 <div class="overview">
 <div class="spell-info">
 <section class="panel effect"><h2>效果</h2><p>向自身前方发动冰属性扇形范围魔法攻击　<span style="color:rgba(0,204,34,1);">威力：</span>220<br>攻击复数敌人时，对第一个之外的敌人威力降低50%<br><span style="color:rgba(0,204,34,1);">追加效果：</span>敌人处于<span style="color:rgba(255,123,26,1);">水毒</span>状态时解除该状态，同时附加<span style="color:rgba(255,123,26,1);">冻结</span>状态<br><span style="color:rgba(0,204,34,1);">持续时间：</span>20秒</p></section>
-<section class="panel spellbook"><h2>青魔法书描述</h2><p>大脚雪人使用的青魔法。
+<section class="panel spellbook"><h2>背景与风味描述</h2><p>大脚雪人使用的青魔法。
 将体内生成的冰冷媒介融入吐息之中，就可以产生有如狂风暴雪般的冷风。如果吹向被水毒侵蚀的敌人，则可以使其从体内开始全身冰冻。</p></section>
 </div>
 <section class="panel">

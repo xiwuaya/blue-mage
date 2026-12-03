@@ -70,6 +70,11 @@ sup { white-space: nowrap; }
 .history ol { list-style: none; padding: 0; }
 .history li { border-left: 2px solid #666; padding-inline: 12px; margin-block: 18px; }
 .history p { margin: 4px 0; }
+.history-comparison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 12px;
+}
 .sources { font-size: .85rem; }
 .wording { white-space: pre-wrap; background: #202020; padding: 8px 12px; }
 .wording mark { color: #efffd9; background: #355138; }
@@ -102,7 +107,7 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
 <div class="overview">
 <div class="spell-info">
 <section class="panel effect"><h2>效果</h2><p>向自身前方发出土属性扇形范围魔法攻击　<span style="color:rgba(0,204,34,1);">威力：</span>200<br>攻击复数敌人时，对第一个之外的敌人威力降低50%<br><span style="color:rgba(0,204,34,1);">积蓄次数：</span>4<br><span style="color:rgba(0,204,34,1);">追加效果：</span>穿甲散弹的威力提高50%<br><span style="color:rgba(0,204,34,1);">最大档数：</span>3档　<span style="color:rgba(0,204,34,1);">持续时间：</span>3秒<br>若在持续时间中发动穿甲散弹之外的技能，会立即解除该状态</p></section>
-<section class="panel spellbook"><h2>青魔法书描述</h2><p>罗波那的绝招。
+<section class="panel spellbook"><h2>背景与风味描述</h2><p>罗波那的绝招。
 操纵土属性以太，从周围的矿物中吸取所需物质，生成无数的金属颗粒。释放该金属颗粒，可以将前方的敌人一网打尽。</p></section>
 </div>
 <section class="panel">
