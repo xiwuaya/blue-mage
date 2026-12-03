@@ -168,7 +168,7 @@ const finishTouch = (event: PointerEvent) => {
 
 const resetParty = () => {
   // 唤起浏览器原生确认框
-  const isConfirmed = window.confirm("确定要重置所有队友数据吗？此操作无法撤销。");
+  const isConfirmed = window.confirm(`确定要重置除${user1Name.value.trim() || "用户1"}外的所有数据吗？此操作无法撤销。`);
   // 只有用户点击了“确定”，才向父组件发送修改指令
   if (isConfirmed) {
     // 指针回用户 1：存档随之从槽 0 文本重建，避免停在数据被清空的队友槽位上
