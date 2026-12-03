@@ -55,9 +55,9 @@ const handleOrder = (order: boolean) => {
 
 <template>
   <div class="wrap">
-    <div class="collapse-content">
-      <div class="large-title">角色等级</div>
-      <div class="level row-spacing">
+    <section class="settings-card">
+      <h4>角色等级</h4>
+      <div class="level">
         <input
           type="number"
           max="80"
@@ -76,10 +76,12 @@ const handleOrder = (order: boolean) => {
         </div>
       </div>
 
-      <div class="large-title">
+    </section>
+    <section class="settings-card">
+      <h4>
         多人模式
         <button class="config-btn" @click.stop="emit('openConfig')" title="配置组队成员">配置</button>
-      </div>
+      </h4>
       <div class="level">
         <span class="label">至少</span>
         <input
@@ -111,50 +113,16 @@ const handleOrder = (order: boolean) => {
           显示未掌握该技能的用户
         </div>
       </div>
-
-    </div>
+    </section>
   </div>
 </template>
 
 <style scoped>
 .wrap {
+  display: grid;
+  gap: 10px;
   user-select: none;
   margin-bottom: 20px;
-}
-
-.wrap input {
-  padding: 0 10px;
-  line-height: 32px;
-  background: #333;
-  color: #fff;
-  border: 1px solid #333;
-  border-radius: 16px;
-}
-
-.collapse-icon {
-  display: inline-block;
-  width: 16px;
-  font-size: 0.8rem;
-  color: #ffbe31;
-}
-
-/* --- 新增：大字体标题的样式 --- */
-.large-title {
-  font-size: 1.1rem;
-  font-weight: bold;
-  color: #ffffff;
-  margin-bottom: 8px;
-  display: flex;
-  align-items: center;
-}
-
-.collapse-content {
-  margin-bottom: 15px; 
-}
-
-/* --- 新增：角色等级与多人模式两行输入框之间的垂直间距 --- */
-.row-spacing {
-  margin-bottom: 15px; 
 }
 
 /* --- 新增：配置按钮的样式 --- */
@@ -175,8 +143,13 @@ const handleOrder = (order: boolean) => {
   opacity: 0.8;
 }
 
+.level + .level {
+  margin-top: 8px;
+}
+
 .level {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 5px;
 }
@@ -191,12 +164,16 @@ const handleOrder = (order: boolean) => {
 .num-input {
   width: 50px;
   text-align: center;
-  padding: 0 5px;
+  padding: 0 10px;
   line-height: 32px;
-  background: #333;
+  background: #1c1c1c;
   color: #fff;
-  border: 1px solid #333;
+  border: 1px solid #777;
   border-radius: 16px;
+}
+
+.num-input:focus {
+  border-color: #ffbe31;
 }
 
 /* 正常大小字体 */

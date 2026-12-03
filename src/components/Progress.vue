@@ -90,28 +90,31 @@ const width = (learned: number, total: number) => {
       <span class="collapse-icon">{{ isExpanded ? '▼' : '▶' }}</span> 更多设置
     </Title>
 
-    <div 
-      v-for="(counter, patch) in progress" 
-      :key="patch" 
-      class="item"
-      v-show="isExpanded" 
-    >
-      <span>
-        <patch-version v-if="patch !== 'all'" :version="patch" />
-        <template v-else>总体</template>
-      </span>
-      <div class="detail">
-        <button class="button" @click="batchSetSpell(false, patch)">
-          清空
-        </button>
-        <div class="progress" :title="`${counter.learned}/${counter.total}`">
-          <div :style="{ width: width(counter.learned, counter.total) }"></div>
+    <section v-show="isExpanded" class="settings-card">
+      <h4>技能进度</h4>
+      <div
+        v-for="(counter, patch) in progress"
+        :key="patch"
+        class="item"
+      >
+        <span>
+          <patch-version v-if="patch !== 'all'" :version="patch" />
+          <template v-else>总体</template>
+        </span>
+        <div class="detail">
+          <button class="button" @click="batchSetSpell(false, patch)">
+            清空
+          </button>
+          <div class="progress" :title="`${counter.learned}/${counter.total}`">
+            <div :style="{ width: width(counter.learned, counter.total) }"></div>
+          </div>
+          <button class="button" @click="batchSetSpell(true, patch)">全选</button>
         </div>
-        <button class="button" @click="batchSetSpell(true, patch)">全选</button>
       </div>
-    </div>
+    </section>
 
-    <div class="extra-setting" v-show="isExpanded">
+    <section v-show="isExpanded" class="settings-card extra-setting">
+      <h4>显示选项</h4>
       <div 
         class="order" 
         :class="{ checked: props.showPatchVersion }"
@@ -127,23 +130,23 @@ const width = (learned: number, total: number) => {
         <Indicator :checked="props.showMainScenarioUnlocks" bordered />
         显示主线副本的解锁途径
       </button>
-    </div>
+    </section>
   </div>
 </template>
 
 <style scoped>
 .wrap {
   user-select: none;
-  display: flex;
-  flex-wrap: wrap;
-  width: 320px;
-  margin-bottom: 20px;
-  flex-shrink: 0;
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  margin-bottom: 10px;
   background: #2b2b2b;
 }
 
 /* --- 新增：折叠标题和箭头的专属样式 --- */
 .collapsible-title {
+  margin-bottom: 0;
   cursor: pointer;
   transition: opacity 0.2s;
   width: 100%; /* 确保标题占满整行 */
@@ -161,7 +164,10 @@ const width = (learned: number, total: number) => {
 .item {
   width: 100%;
   display: flex;
-  margin-bottom: 5px;
+}
+
+.item + .item {
+  margin-top: 5px;
 }
 
 .item > span {
@@ -197,10 +203,6 @@ const width = (learned: number, total: number) => {
 }
 
 /* --- 新增：底部选项的样式 --- */
-.extra-setting {
-  width: 100%;
-  margin-top: 15px;
-}
 .extra-setting .order {
   display: flex;
   align-items: center;
