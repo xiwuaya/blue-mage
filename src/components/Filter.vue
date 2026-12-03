@@ -125,15 +125,6 @@ const handleOrder = (order: boolean) => {
   margin-bottom: 20px;
 }
 
-.wrap input {
-  padding: 0 10px;
-  line-height: 32px;
-  background: #333;
-  color: #fff;
-  border: 1px solid #333;
-  border-radius: 16px;
-}
-
 /* --- 新增：配置按钮的样式 --- */
 .config-btn {
   margin-left: 8px;
@@ -173,12 +164,16 @@ const handleOrder = (order: boolean) => {
 .num-input {
   width: 50px;
   text-align: center;
-  padding: 0 5px;
+  padding: 0 10px;
   line-height: 32px;
-  background: #333;
+  background: #1c1c1c;
   color: #fff;
-  border: 1px solid #333;
+  border: 1px solid #777;
   border-radius: 16px;
+}
+
+.num-input:focus {
+  border-color: #ffbe31;
 }
 
 /* 正常大小字体 */
