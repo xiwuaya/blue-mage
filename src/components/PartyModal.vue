@@ -23,7 +23,7 @@ const emit = defineEmits<{
 
 // 主用户指针与切换动作来自全局 store（useSpellSync 单例，App.vue 已初始化监听）
 const {
-  mainUserSlot, editAllUsers, setMainUser,
+  mainUserSlot, focusedSlot,
   user1Spells, user1Name, user1VisibilityState,
   partyData, partyNames, partyColors, partyVisibilityStates,
 } = useSpellSync();
@@ -31,18 +31,12 @@ const {
 const selectUser = (slot: number) => {
   clearPreviewTimers();
   previewTarget.value = null;
-  if (mainUserSlot.value === slot) editAllUsers.value = !editAllUsers.value;
-  else setMainUser(slot);
+  focusedSlot.value = focusedSlot.value === slot ? null : slot;
 };
 
-const scopeHint = (slot: number) => {
-  if (slot !== mainUserSlot.value) return slot === 0
-    ? '切回用户 1，主页勾选将同步所有用户'
-    : '设为主用户，主页勾选将只修改该用户';
-  return editAllUsers.value
-    ? '当前同步所有用户，点击切换为仅编辑当前用户'
-    : '当前仅编辑此用户，点击切换为同步所有用户';
-};
+const scopeHint = (slot: number) => focusedSlot.value === slot
+  ? '取消单独查看，回到多人视图'
+  : '单独查看和编辑该用户的存档';
 
 // ==========================================
 // 2. 面板交互状态
@@ -132,7 +126,7 @@ const moveMember = (from: number, to: number) => {
   partyVisibilityStates.value = rest.map(member => member.visibility);
   partyColors.value = ordered.map(member => member.color);
   memberIds.value = ordered.map(member => member.id);
-  mainUserSlot.value = memberIds.value.indexOf(current);
+  if (focusedSlot.value !== null) focusedSlot.value = memberIds.value.indexOf(current);
 };
 
 const startDrag = (slot: number, event: DragEvent) => {
@@ -178,8 +172,7 @@ const resetParty = () => {
   // 只有用户点击了“确定”，才向父组件发送修改指令
   if (isConfirmed) {
     // 指针回用户 1：存档随之从槽 0 文本重建，避免停在数据被清空的队友槽位上
-    mainUserSlot.value = 0;
-    editAllUsers.value = true;
+    focusedSlot.value = null;
     const len = 3;
     memberIds.value = [memberIds.value[0], ...Array.from({ length: len }, newMemberId)];
     partyData.value = Array(len).fill("");
@@ -210,10 +203,9 @@ const removeTeammate = (index: number) => {
   // 的会话勾选随删除丢弃，与「删除即丢弃队友数据」的既有语义一致）；
   // 删的是主用户上方的队友 -> 指针平移，继续指向同一个人
   if (slot === mainUserSlot.value) {
-    mainUserSlot.value = 0;
-    editAllUsers.value = true;
-  } else if (slot < mainUserSlot.value) {
-    mainUserSlot.value -= 1;
+    focusedSlot.value = null;
+  } else if (focusedSlot.value !== null && slot < focusedSlot.value) {
+    focusedSlot.value -= 1;
   }
   memberIds.value.splice(slot, 1);
   partyData.value.splice(index, 1);
@@ -715,11 +707,11 @@ onBeforeUnmount(() => {
 
           <div class="help-text">
             <p style="margin-bottom: 20px;">
-              在此配置队伍成员<strong>未掌握</strong>的技能编号以开启共同学习。主用户（即“我”）默认为<strong>用户 1</strong>，默认以红色图标显示。点击队友的人形图标可切换到 TA 的视角。橙色表示只编辑当前用户，红色表示主页勾选同步所有已配置用户。再次点击当前用户的图标即可切换两种状态。点击卡片标题可编辑昵称，拖动标题左侧的手柄可调整顺序，已有推荐会保留。<br />
+              在此配置队伍成员<strong>未掌握</strong>的技能编号以开启共同学习。无人高亮时，左侧显示用户1的存档，右侧按参与统计的成员显示技能，主页勾选同步到这些成员。点击人形图标可单独查看和编辑该用户，图标会变为橙色。再次点击即可返回多人视图。点击卡片标题可编辑昵称，拖动标题左侧的手柄可调整顺序，已有推荐会保留。<br />
               如果想指定某人<strong>必须参与</strong>最优组合计算，或顶替其隐藏，点击其名字右侧的
               <span class="eye-icon icon-visible inline-icon"></span>
               按钮切换状态。<br />
-              （默认：可见参与计算；点一次：高亮且最优推荐必带；再点一次：隐藏不参与计算，全员同步仍会更新其存档）<br />
+              （默认：可见参与计算；点一次：高亮且最优推荐必带；再点一次：隐藏，不参与统计和多人勾选同步）<br />
               当除用户1外文本框非空时，自动进入多人模式，恢复到单人模式仅需要清空其他用户文本框中的内容即可<br />
               （注：此功能尚在测试阶段，如果遇到问题可以<a href="https://docs.qq.com/sheet/DSE1BTnd5YkNJeGNk" target="_blank"
                 rel="noopener noreferrer">点此反馈</a>）
@@ -824,9 +816,9 @@ onBeforeUnmount(() => {
                   <input v-else v-model="partyNames[slot - 1]" class="name-input" :style="{color: member.color}"
                     :placeholder="'用户 ' + (slot + 1)" :aria-label="'用户 ' + (slot + 1) + '的昵称'" title="点击编辑昵称" />
                   <span class="set-main-wrap" @mouseenter="showUserPreview(slot, $event)" @mouseleave="schedulePreviewHide">
-                    <button class="set-main-btn" :class="{ 'is-current': mainUserSlot === slot, 'is-global': mainUserSlot === slot && editAllUsers }"
+                    <button class="set-main-btn" :class="{ 'is-current': focusedSlot === slot }"
                       :disabled="slot !== 0 && slot !== mainUserSlot && !member.text.trim()"
-                      :aria-label="scopeHint(slot)" @click="selectUser(slot)">
+                      :aria-pressed="focusedSlot === slot" :aria-label="scopeHint(slot)" @click="selectUser(slot)">
                       <span class="icon-user"></span>
                     </button>
                   </span>
@@ -1179,10 +1171,6 @@ onBeforeUnmount(() => {
 
 .set-main-btn.is-current, .set-main-btn.is-current:hover {
   color: #ffa541;
-}
-
-.set-main-btn.is-global, .set-main-btn.is-global:hover {
-  color: #ff6969;
 }
 
 .set-main-btn:focus-visible { outline: 2px solid currentColor; }
