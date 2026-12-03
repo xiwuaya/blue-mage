@@ -146,8 +146,10 @@ function renderHistory(action) {
     const html = `<li><strong>${esc(version)}</strong> · ${type}
       <p>${esc(summary)}</p>
       <details><summary>查看改动前后</summary>
-      <p>改动前 · ${esc(from)}</p><div class="old wording">${compare(0)}</div>
-      <p>改动后 · ${esc(to)}</p><div class="wording">${compare(1)}</div>
+      <div class="history-comparison">
+        <div><p>改动前 · ${esc(from)}</p><div class="old wording">${compare(0)}</div></div>
+        <div><p>改动后 · ${esc(to)}</p><div class="wording">${compare(1)}</div></div>
+      </div>
       </details><p class="sources">${snapshot(from)} · ${snapshot(to)}${confirmed ? ` · <a href="${notes51}">官方更新笔记</a>` : ""}</p></li>`;
     return {html, version, summary};
   });
@@ -208,6 +210,11 @@ sup { white-space: nowrap; }
 .history ol { list-style: none; padding: 0; }
 .history li { border-left: 2px solid #666; padding-inline: 12px; margin-block: 18px; }
 .history p { margin: 4px 0; }
+.history-comparison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 12px;
+}
 .sources { font-size: .85rem; }
 .wording { white-space: pre-wrap; background: #202020; padding: 8px 12px; }
 .wording mark { color: #efffd9; background: #355138; }
@@ -373,7 +380,7 @@ function renderSpellPage({
 <div class="overview">
 <div class="spell-info">
 ${descHtml}
-<section class="panel spellbook"><h2>青魔法书描述</h2><p>${esc(bookText)}</p></section>
+<section class="panel spellbook"><h2>背景与风味描述</h2><p>${esc(bookText)}</p></section>
 </div>
 <section class="panel">
 <h2>获取途径（${spell.method.length} 条）</h2>
