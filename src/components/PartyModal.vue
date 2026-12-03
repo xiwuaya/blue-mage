@@ -709,7 +709,7 @@ onBeforeUnmount(() => {
           <div class="help-text">
             <p style="margin-bottom: 20px;">
               在此填写队伍成员<strong>未掌握</strong>的技能编号，以便一起学习。未单独查看成员时，只要有一名可见队友填了编号，主页就会进入多人模式。<br />
-              要恢复单人模式，请点击右下角的“一键重置队友数据”并确认。其他队友的记录将被清空，所有成员恢复默认可见，已高亮的人形图标也会取消高亮。<br />
+              点击右下角的“一键重置队友数据”来恢复到单人模式。<br />
               点击队友的人形图标可单独管理 TA 的记录，再点一次退出。拖动卡片标题左侧的手柄可调整顺序。<br />
               （注：此功能尚在测试阶段，如果遇到问题可以<a href="https://docs.qq.com/sheet/DSE1BTnd5YkNJeGNk" target="_blank"
                 rel="noopener noreferrer">点此反馈</a>）
