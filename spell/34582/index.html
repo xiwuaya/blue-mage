@@ -70,11 +70,6 @@ sup { white-space: nowrap; }
 .history ol { list-style: none; padding: 0; }
 .history li { border-left: 2px solid #666; padding-inline: 12px; margin-block: 18px; }
 .history p { margin: 4px 0; }
-.history-comparison {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-  gap: 12px;
-}
 .sources { font-size: .85rem; }
 .wording { white-space: pre-wrap; background: #202020; padding: 8px 12px; }
 .wording mark { color: #efffd9; background: #355138; }
@@ -107,7 +102,7 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
 <div class="overview">
 <div class="spell-info">
 <section class="panel effect"><h2>效果</h2><p>对自身周围的敌人发动无属性范围魔法攻击　<span style="color:rgba(0,204,34,1);">威力：</span>800<br>攻击复数敌人时，对第一个之外的敌人威力降低50%<br>与<span style="color:rgba(255,123,26,1);">启示录</span>共享复唱时间</p></section>
-<section class="panel spellbook"><h2>背景与风味描述</h2><p>缇坦妮雅的必杀技。
+<section class="panel spellbook"><h2>青魔法书描述</h2><p>缇坦妮雅的必杀技。
 运用多个符文构筑出魔力的漩涡。此外，在妖灵语中“终有一死”一词不光是对有命数之人的藐视，同时也含有对其感到悲哀和同情的意思，是一个非常复杂的词语。</p></section>
 </div>
 <section class="panel">
@@ -133,14 +128,12 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
     <ol><li><strong>最早见于 7.2</strong> · 描述文本变更
       <p>明确范围以自身为中心</p>
       <details><summary>查看改动前后</summary>
-      <div class="history-comparison">
-        <div><p>改动前 · 7.15</p><div class="old wording">对周围的敌人发动无属性范围魔法攻击　威力：800
+      <p>改动前 · 7.15</p><div class="old wording">对周围的敌人发动无属性范围魔法攻击　威力：800
 攻击复数敌人时，对第一个之外的敌人威力降低50%
-与启示录共享复唱时间</div></div>
-        <div><p>改动后 · 7.2</p><div class="wording">对<mark>自身</mark>周围的敌人发动无属性范围魔法攻击　威力：800
+与启示录共享复唱时间</div>
+      <p>改动后 · 7.2</p><div class="wording">对<mark>自身</mark>周围的敌人发动无属性范围魔法攻击　威力：800
 攻击复数敌人时，对第一个之外的敌人威力降低50%
-与启示录共享复唱时间</div></div>
-      </div>
+与启示录共享复唱时间</div>
       </details><p class="sources"><a href="https://github.com/thewakingsands/ffxiv-datamining-cn/blob/c6514b3ea015e33b9a0df9b038ee0e86427c9c86/ActionTransient.csv">国服 7.15 快照</a> · <a href="https://github.com/thewakingsands/ffxiv-datamining-cn/blob/ef291b6b9e7c9d610bd9b1ff23a2f198ed8a82fa/ActionTransient.csv">国服 7.2 快照</a></p></li></ol></details>
 
     <nav class="pager" aria-label="相邻技能">
@@ -149,7 +142,7 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
     </nav>
 <footer>
 <p><a href="/blue-mage/?search=%E7%BB%88%E6%9C%89%E4%B8%80%E6%AD%BB">在查询工具中打开「终有一死」</a>（可按副本 / 地图筛选，标记学习进度）</p>
-<p class="meta">青魔法来源查询 · 构建于 2026-12-03 · 游戏数据来源：最终幻想14</p>
+<p class="meta">青魔法来源查询 · 构建于 2026-12-04 · 游戏数据来源：最终幻想14</p>
 </footer>
 </main>
 </body>

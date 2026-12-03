@@ -70,11 +70,6 @@ sup { white-space: nowrap; }
 .history ol { list-style: none; padding: 0; }
 .history li { border-left: 2px solid #666; padding-inline: 12px; margin-block: 18px; }
 .history p { margin: 4px 0; }
-.history-comparison {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-  gap: 12px;
-}
 .sources { font-size: .85rem; }
 .wording { white-space: pre-wrap; background: #202020; padding: 8px 12px; }
 .wording mark { color: #efffd9; background: #355138; }
@@ -107,7 +102,7 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
 <div class="overview">
 <div class="spell-info">
 <section class="panel effect"><h2>效果</h2><p>令自身周围的敌人所受到的魔法伤害提高5%<br><span style="color:rgba(0,204,34,1);">持续时间：</span>15秒<br>该魔法有单独计算的复唱时间，不受其他魔法复唱时间的影响<br>与<span style="color:rgba(255,123,26,1);">破防</span>共享复唱时间</p></section>
-<section class="panel spellbook"><h2>背景与风味描述</h2><p>蝾螈擅长的青魔法。
+<section class="panel spellbook"><h2>青魔法书描述</h2><p>蝾螈擅长的青魔法。
 利用放出魔力时的发光现象来暂时夺取敌人的视力。将融入恶意的光线进行漫反射，致使敌人陷入魔力过敏状态。</p></section>
 </div>
 <section class="panel">
@@ -139,15 +134,13 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
     <ol><li><strong>最早见于 5.1</strong> · 描述文本变更
       <p>调整魔法易伤、持续时间和共享复唱</p>
       <details><summary>查看改动前后</summary>
-      <div class="history-comparison">
-        <div><p>改动前 · 5.05</p><div class="old wording">令自身周围的敌人所受到的魔法伤害提高<mark>30</mark>%
+      <p>改动前 · 5.05</p><div class="old wording">令自身周围的敌人所受到的魔法伤害提高<mark>30</mark>%
 持续时间：<mark>10</mark>秒
-该魔法有单独计算的复唱时间</div></div>
-        <div><p>改动后 · 5.1</p><div class="wording">令自身周围的敌人所受到的魔法伤害提高<mark>5</mark>%
+该魔法有单独计算的复唱时间</div>
+      <p>改动后 · 5.1</p><div class="wording">令自身周围的敌人所受到的魔法伤害提高<mark>5</mark>%
 持续时间：<mark>15</mark>秒
 该魔法有单独计算的复唱时间<mark>，不受其他魔法复唱时间的影响
-与破防共享复唱时间</mark></div></div>
-      </div>
+与破防共享复唱时间</mark></div>
       </details><p class="sources"><a href="https://github.com/thewakingsands/ffxiv-datamining-cn/blob/41d419b4060adc8e1f721692852022d5b2890caa/ActionTransient.csv">国服 5.05 快照</a> · <a href="https://github.com/thewakingsands/ffxiv-datamining-cn/blob/7a1c5c7c940c4c6e106dd3eabb1eae64d8c17e5d/ActionTransient.csv">国服 5.1 快照</a></p></li></ol></details>
 
     <nav class="pager" aria-label="相邻技能">
@@ -156,7 +149,7 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
     </nav>
 <footer>
 <p><a href="/blue-mage/?search=%E6%83%8A%E5%A5%87%E5%85%89">在查询工具中打开「惊奇光」</a>（可按副本 / 地图筛选，标记学习进度）</p>
-<p class="meta">青魔法来源查询 · 构建于 2026-12-03 · 游戏数据来源：最终幻想14</p>
+<p class="meta">青魔法来源查询 · 构建于 2026-12-04 · 游戏数据来源：最终幻想14</p>
 </footer>
 </main>
 </body>

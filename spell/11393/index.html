@@ -70,11 +70,6 @@ sup { white-space: nowrap; }
 .history ol { list-style: none; padding: 0; }
 .history li { border-left: 2px solid #666; padding-inline: 12px; margin-block: 18px; }
 .history p { margin: 4px 0; }
-.history-comparison {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-  gap: 12px;
-}
 .sources { font-size: .85rem; }
 .wording { white-space: pre-wrap; background: #202020; padding: 8px 12px; }
 .wording mark { color: #efffd9; background: #355138; }
@@ -107,7 +102,7 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
 <div class="overview">
 <div class="spell-info">
 <section class="panel effect"><h2>效果</h2><p>效果时间内，自身发动的1次魔法威力提升50%<br><span style="color:rgba(0,204,34,1);">持续时间：</span>30秒<br>无法与<span style="color:rgba(255,123,26,1);">攻击准备</span>效果共存</p></section>
-<section class="panel spellbook"><h2>背景与风味描述</h2><p>野生生物的斗争本能。
+<section class="panel spellbook"><h2>青魔法书描述</h2><p>野生生物的斗争本能。
 通过愤怒来增幅魔力，提高自身的战斗能力。青魔法师拿来用的话也许能提高魔法攻击的威力。</p></section>
 </div>
 <section class="panel">
@@ -133,13 +128,11 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
     <ol><li><strong>最早见于 5.15</strong> · 描述文本变更
       <p>补充与攻击准备的共存限制</p>
       <details><summary>查看改动前后</summary>
-      <div class="history-comparison">
-        <div><p>改动前 · 5.11</p><div class="old wording">效果时间内，自身发动的1次魔法威力提升50%
-持续时间：30秒</div></div>
-        <div><p>改动后 · 5.15</p><div class="wording">效果时间内，自身发动的1次魔法威力提升50%
+      <p>改动前 · 5.11</p><div class="old wording">效果时间内，自身发动的1次魔法威力提升50%
+持续时间：30秒</div>
+      <p>改动后 · 5.15</p><div class="wording">效果时间内，自身发动的1次魔法威力提升50%
 持续时间：30秒<mark>
-无法与攻击准备效果共存</mark></div></div>
-      </div>
+无法与攻击准备效果共存</mark></div>
       </details><p class="sources"><a href="https://github.com/thewakingsands/ffxiv-datamining-cn/blob/54847f98c0e89a4755e5f73193e6278870077905/ActionTransient.csv">国服 5.11 快照</a> · <a href="https://github.com/thewakingsands/ffxiv-datamining-cn/blob/b71f17479e71c3acd3fc419858863bd6f451aa96/ActionTransient.csv">国服 5.15 快照</a></p></li></ol></details>
 
     <nav class="pager" aria-label="相邻技能">
@@ -148,7 +141,7 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
     </nav>
 <footer>
 <p><a href="/blue-mage/?search=%E6%80%92%E5%8F%91%E5%86%B2%E5%86%A0">在查询工具中打开「怒发冲冠」</a>（可按副本 / 地图筛选，标记学习进度）</p>
-<p class="meta">青魔法来源查询 · 构建于 2026-12-03 · 游戏数据来源：最终幻想14</p>
+<p class="meta">青魔法来源查询 · 构建于 2026-12-04 · 游戏数据来源：最终幻想14</p>
 </footer>
 </main>
 </body>
