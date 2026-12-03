@@ -70,6 +70,11 @@ sup { white-space: nowrap; }
 .history ol { list-style: none; padding: 0; }
 .history li { border-left: 2px solid #666; padding-inline: 12px; margin-block: 18px; }
 .history p { margin: 4px 0; }
+.history-comparison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 12px;
+}
 .sources { font-size: .85rem; }
 .wording { white-space: pre-wrap; background: #202020; padding: 8px 12px; }
 .wording mark { color: #efffd9; background: #355138; }
@@ -102,7 +107,7 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
 <div class="overview">
 <div class="spell-info">
 <section class="panel effect"><h2>效果</h2><p>向自身前方扇形范围内喷吐臭气<br>令范围内的敌人陷入中毒、伤害降低10%、加重40%、减速20%、失明、麻痹状态<br><span style="color:rgba(0,204,34,1);">中毒威力：</span>20　<span style="color:rgba(0,204,34,1);">持续时间：</span>15秒<br>同时中断目标的技能咏唱</p></section>
-<section class="panel spellbook"><h2>青魔法书描述</h2><p>魔界花使用的青魔法。
+<section class="panel spellbook"><h2>背景与风味描述</h2><p>魔界花使用的青魔法。
 操纵风土两种属性的以太，使以太转向灵极性，由此向口中吐出的气息中加入毒素大范围喷射。被称为是最臭的青魔法。</p></section>
 </div>
 <section class="panel">
@@ -212,25 +217,29 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
     <ol><li><strong>最早见于 5.1</strong> · 描述文本变更
       <p>中毒威力 10 → 20</p>
       <details><summary>查看改动前后</summary>
-      <p>改动前 · 5.05</p><div class="old wording">向自身前方扇形范围内喷吐臭气
+      <div class="history-comparison">
+        <div><p>改动前 · 5.05</p><div class="old wording">向自身前方扇形范围内喷吐臭气
 令范围内的敌人陷入中毒、伤害降低10%、加重40%、减速20%、失明、麻痹状态
 中毒威力：<mark>10</mark>　持续时间：15秒
-同时中断目标的技能咏唱</div>
-      <p>改动后 · 5.1</p><div class="wording">向自身前方扇形范围内喷吐臭气
+同时中断目标的技能咏唱</div></div>
+        <div><p>改动后 · 5.1</p><div class="wording">向自身前方扇形范围内喷吐臭气
 令范围内的敌人陷入中毒、伤害降低10%、加重40%、减速20%、失明、麻痹状态
 中毒威力：<mark>20</mark>　持续时间：15秒
-同时中断目标的技能咏唱</div>
+同时中断目标的技能咏唱</div></div>
+      </div>
       </details><p class="sources"><a href="https://github.com/thewakingsands/ffxiv-datamining-cn/blob/41d419b4060adc8e1f721692852022d5b2890caa/ActionTransient.csv">国服 5.05 快照</a> · <a href="https://github.com/thewakingsands/ffxiv-datamining-cn/blob/7a1c5c7c940c4c6e106dd3eabb1eae64d8c17e5d/ActionTransient.csv">国服 5.1 快照</a></p></li><li><strong>最早见于 5.0</strong> · 描述文本变更
       <p>沉默调整为中断目标咏唱</p>
       <details><summary>查看改动前后</summary>
-      <p>改动前 · 4.57</p><div class="old wording">向自身前方扇形范围内喷吐臭气
+      <div class="history-comparison">
+        <div><p>改动前 · 4.57</p><div class="old wording">向自身前方扇形范围内喷吐臭气
 令范围内的敌人陷入中毒、伤害降低10%、<mark>麻痹、</mark>加重40%、减速20%、失明状态
 中毒威力：10　持续时间：15秒
-<mark>并且使敌人沉默　持续</mark>时<mark>间：1秒</mark></div>
-      <p>改动后 · 5.0</p><div class="wording">向自身前方扇形范围内喷吐臭气
+<mark>并且使敌人沉默　持续</mark>时<mark>间：1秒</mark></div></div>
+        <div><p>改动后 · 5.0</p><div class="wording">向自身前方扇形范围内喷吐臭气
 令范围内的敌人陷入中毒、伤害降低10%、加重40%、减速20%、失明<mark>、麻痹</mark>状态
 中毒威力：10　持续时间：15秒
-<mark>同</mark>时<mark>中断目标的技能咏唱</mark></div>
+<mark>同</mark>时<mark>中断目标的技能咏唱</mark></div></div>
+      </div>
       </details><p class="sources"><a href="https://github.com/thewakingsands/ffxiv-datamining-cn/blob/e925ec798a8c801d8c0c8d4248309362244505dc/ActionTransient.csv">国服 4.57 快照</a> · <a href="https://github.com/thewakingsands/ffxiv-datamining-cn/blob/bb7e87942a55ea074b7f64eafd69f87161921c30/ActionTransient.csv">国服 5.0 快照</a></p></li></ol></details>
 
     <nav class="pager" aria-label="相邻技能">

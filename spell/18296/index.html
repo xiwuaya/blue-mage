@@ -70,6 +70,11 @@ sup { white-space: nowrap; }
 .history ol { list-style: none; padding: 0; }
 .history li { border-left: 2px solid #666; padding-inline: 12px; margin-block: 18px; }
 .history p { margin: 4px 0; }
+.history-comparison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 12px;
+}
 .sources { font-size: .85rem; }
 .wording { white-space: pre-wrap; background: #202020; padding: 8px 12px; }
 .wording mark { color: #efffd9; background: #355138; }
@@ -102,7 +107,7 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
 <div class="overview">
 <div class="spell-info">
 <section class="panel effect"><h2>效果</h2><p>向自身前方发动水属性扇形范围魔法攻击　<span style="color:rgba(0,204,34,1);">威力：</span>220<br>攻击复数敌人时，对第一个之外的敌人威力降低50%<br><span style="color:rgba(0,204,34,1);">追加效果：</span>将范围内的敌人击退15米</p></section>
-<section class="panel spellbook"><h2>青魔法书描述</h2><p>有生命活水的特殊攻击。
+<section class="panel spellbook"><h2>背景与风味描述</h2><p>有生命活水的特殊攻击。
 机械装置“水合核心”通过操控流体创造了激流。如果能用魔法进行再现，就算再巨大的敌人也都可以冲走了。</p></section>
 </div>
 <section class="panel">

@@ -70,6 +70,11 @@ sup { white-space: nowrap; }
 .history ol { list-style: none; padding: 0; }
 .history li { border-left: 2px solid #666; padding-inline: 12px; margin-block: 18px; }
 .history p { margin: 4px 0; }
+.history-comparison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 12px;
+}
 .sources { font-size: .85rem; }
 .wording { white-space: pre-wrap; background: #202020; padding: 8px 12px; }
 .wording mark { color: #efffd9; background: #355138; }
@@ -102,7 +107,7 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
 <div class="overview">
 <div class="spell-info">
 <section class="panel effect"><h2>效果</h2><p>对目标及其周围的敌人发动雷属性范围魔法攻击　<span style="color:rgba(0,204,34,1);">威力：</span>400<br>攻击复数敌人时，对目标之外的敌人威力降低50%<br>与<span style="color:rgba(255,123,26,1);">山崩</span>共享复唱时间</p></section>
-<section class="panel spellbook"><h2>青魔法书描述</h2><p>拉姆的绝招。
+<section class="panel spellbook"><h2>背景与风味描述</h2><p>拉姆的绝招。
 从空中放出强有力的落雷。其电压远高于自然现象所产生的雷电，其轨迹仿佛是巨大的战锤落下般贯穿敌人。</p></section>
 </div>
 <section class="panel">
@@ -134,21 +139,25 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
     <ol><li><strong>最早见于 6.45</strong> · 描述文本变更
       <p>明确与山崩共享复唱时间</p>
       <details><summary>查看改动前后</summary>
-      <p>改动前 · 6.4</p><div class="old wording">对目标及其周围的敌人发动雷属性范围魔法攻击　威力：400
+      <div class="history-comparison">
+        <div><p>改动前 · 6.4</p><div class="old wording">对目标及其周围的敌人发动雷属性范围魔法攻击　威力：400
 攻击复数敌人时，对目标之外的敌人威力降低50%
-与<mark>部分青魔法</mark>共享复唱时间</div>
-      <p>改动后 · 6.45</p><div class="wording">对目标及其周围的敌人发动雷属性范围魔法攻击　威力：400
+与<mark>部分青魔法</mark>共享复唱时间</div></div>
+        <div><p>改动后 · 6.45</p><div class="wording">对目标及其周围的敌人发动雷属性范围魔法攻击　威力：400
 攻击复数敌人时，对目标之外的敌人威力降低50%
-与<mark>山崩</mark>共享复唱时间</div>
+与<mark>山崩</mark>共享复唱时间</div></div>
+      </div>
       </details><p class="sources"><a href="https://github.com/thewakingsands/ffxiv-datamining-cn/blob/53270db5987173682cc8c26310dff74b01e40ef3/ActionTransient.csv">国服 6.4 快照</a> · <a href="https://github.com/thewakingsands/ffxiv-datamining-cn/blob/deedee85ffecc063e16266e5b436de6814f56234/ActionTransient.csv">国服 6.45 快照</a></p></li><li><strong>最早见于 5.1</strong> · 描述文本变更
       <p>威力 310 → 400，调整多目标威力</p>
       <details><summary>查看改动前后</summary>
-      <p>改动前 · 5.05</p><div class="old wording">对目标及其周围的敌人发动雷属性范围魔法攻击　威力：<mark>310</mark>
+      <div class="history-comparison">
+        <div><p>改动前 · 5.05</p><div class="old wording">对目标及其周围的敌人发动雷属性范围魔法攻击　威力：<mark>310</mark>
 攻击复数目标<mark>时，每多1目标，对该目标</mark>威力降低<mark>30%，最低降为30</mark>%
-与部分青魔法共享复唱时间</div>
-      <p>改动后 · 5.1</p><div class="wording">对目标及其周围的敌人发动雷属性范围魔法攻击　威力：<mark>400</mark>
+与部分青魔法共享复唱时间</div></div>
+        <div><p>改动后 · 5.1</p><div class="wording">对目标及其周围的敌人发动雷属性范围魔法攻击　威力：<mark>400</mark>
 攻击复数<mark>敌人时，对</mark>目标<mark>之外的敌人</mark>威力降低<mark>50</mark>%
-与部分青魔法共享复唱时间</div>
+与部分青魔法共享复唱时间</div></div>
+      </div>
       </details><p class="sources"><a href="https://github.com/thewakingsands/ffxiv-datamining-cn/blob/41d419b4060adc8e1f721692852022d5b2890caa/ActionTransient.csv">国服 5.05 快照</a> · <a href="https://github.com/thewakingsands/ffxiv-datamining-cn/blob/7a1c5c7c940c4c6e106dd3eabb1eae64d8c17e5d/ActionTransient.csv">国服 5.1 快照</a></p></li></ol></details>
 
     <nav class="pager" aria-label="相邻技能">

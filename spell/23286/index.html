@@ -70,6 +70,11 @@ sup { white-space: nowrap; }
 .history ol { list-style: none; padding: 0; }
 .history li { border-left: 2px solid #666; padding-inline: 12px; margin-block: 18px; }
 .history p { margin: 4px 0; }
+.history-comparison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 12px;
+}
 .sources { font-size: .85rem; }
 .wording { white-space: pre-wrap; background: #202020; padding: 8px 12px; }
 .wording mark { color: #efffd9; background: #355138; }
@@ -102,7 +107,7 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
 <div class="overview">
 <div class="spell-info">
 <section class="panel effect"><h2>效果</h2><p>向目标所在方向发出无属性直线范围物理攻击　<span style="color:rgba(0,204,34,1);">威力：</span>220<br><span style="color:rgba(0,204,34,1);">追加效果：</span>附加<span style="color:rgba(255,123,26,1);">头晕</span>　<span style="color:rgba(0,204,34,1);">持续时间：</span>5秒<br>短时间内对同一目标重复使用时，每次可令目标头晕的时间都会减少，直至完全无效<br>令目标陷入头晕状态时威力上升<br><span style="color:rgba(0,204,34,1);">令目标陷入头晕状态时威力：</span>400<br>攻击复数敌人时，对目标之外的敌人威力降低50%</p></section>
-<section class="panel spellbook"><h2>青魔法书描述</h2><p>模仿欧米茄使用技术的青魔法。
+<section class="panel spellbook"><h2>背景与风味描述</h2><p>模仿欧米茄使用技术的青魔法。
 完全掌握了时空狭缝的欧米茄，可以用数据创造出任意的东西。现在将此技术用魔法再现，创造出铁拳的幻影，攻击敌人。</p></section>
 </div>
 <section class="panel">
@@ -128,19 +133,21 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
     <ol><li><strong>最早见于 5.5</strong> · 描述文本变更
       <p>细化重复施放时的头晕说明</p>
       <details><summary>查看改动前后</summary>
-      <p>改动前 · 5.45</p><div class="old wording">向目标所在方向发出无属性直线范围物理攻击　威力：220
+      <div class="history-comparison">
+        <div><p>改动前 · 5.45</p><div class="old wording">向目标所在方向发出无属性直线范围物理攻击　威力：220
 追加效果：附加头晕<mark>
 </mark>持续时间：5秒
 <mark>在</mark>短时间内对同一<mark>对象</mark>重复<mark>附加</mark>头晕<mark>状态会造成持续</mark>时间减少，<mark>最终导致</mark>无效
 目标<mark>处于</mark>头晕状态时<mark>，</mark>威力上升
 目标<mark>处于</mark>头晕状态时威力：400
-攻击复数敌人时，对目标之外的敌人威力降低50%</div>
-      <p>改动后 · 5.5</p><div class="wording">向目标所在方向发出无属性直线范围物理攻击　威力：220
+攻击复数敌人时，对目标之外的敌人威力降低50%</div></div>
+        <div><p>改动后 · 5.5</p><div class="wording">向目标所在方向发出无属性直线范围物理攻击　威力：220
 追加效果：附加头晕<mark>　</mark>持续时间：5秒
 短时间内对同一<mark>目标</mark>重复<mark>使用时，每次可令目标</mark>头晕<mark>的</mark>时间<mark>都会</mark>减少，<mark>直至完全</mark>无效
 <mark>令</mark>目标<mark>陷入</mark>头晕状态时威力上升
 <mark>令</mark>目标<mark>陷入</mark>头晕状态时威力：400
-攻击复数敌人时，对目标之外的敌人威力降低50%</div>
+攻击复数敌人时，对目标之外的敌人威力降低50%</div></div>
+      </div>
       </details><p class="sources"><a href="https://github.com/thewakingsands/ffxiv-datamining-cn/blob/dcf228d4550bf849c976f076343a3c13bb7d4cfd/ActionTransient.csv">国服 5.45 快照</a> · <a href="https://github.com/thewakingsands/ffxiv-datamining-cn/blob/5aa2afd1eb073f128be578f1b78e2b717f81a5be/ActionTransient.csv">国服 5.5 快照</a></p></li></ol></details>
 
     <nav class="pager" aria-label="相邻技能">

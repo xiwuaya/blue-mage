@@ -70,6 +70,11 @@ sup { white-space: nowrap; }
 .history ol { list-style: none; padding: 0; }
 .history li { border-left: 2px solid #666; padding-inline: 12px; margin-block: 18px; }
 .history p { margin: 4px 0; }
+.history-comparison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 12px;
+}
 .sources { font-size: .85rem; }
 .wording { white-space: pre-wrap; background: #202020; padding: 8px 12px; }
 .wording mark { color: #efffd9; background: #355138; }
@@ -102,7 +107,7 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
 <div class="overview">
 <div class="spell-info">
 <section class="panel effect"><h2>效果</h2><p>对目标及其周围的敌人发动无属性范围魔法攻击　<span style="color:rgba(0,204,34,1);">威力：</span>200<br>如果小队中存在自己的<span style="color:rgba(255,123,26,1);">专属陆行鸟</span>，则技能威力上升<br><span style="color:rgba(0,204,34,1);">专属陆行鸟在小队时威力：</span>300<br>攻击复数敌人时，对目标之外的敌人威力降低50%</p></section>
-<section class="panel spellbook"><h2>青魔法书描述</h2><p>一种名为红陆行鸟的追猎种的绝招。
+<section class="panel spellbook"><h2>背景与风味描述</h2><p>一种名为红陆行鸟的追猎种的绝招。
 用周围环境中的沙尘制作岩块，再将其烧至通红后坠落地面。正是因为此技能，所以红陆行鸟才会被世界各地的人们惧怕。</p></section>
 </div>
 <section class="panel">

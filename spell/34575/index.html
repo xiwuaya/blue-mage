@@ -70,6 +70,11 @@ sup { white-space: nowrap; }
 .history ol { list-style: none; padding: 0; }
 .history li { border-left: 2px solid #666; padding-inline: 12px; margin-block: 18px; }
 .history p { margin: 4px 0; }
+.history-comparison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 12px;
+}
 .sources { font-size: .85rem; }
 .wording { white-space: pre-wrap; background: #202020; padding: 8px 12px; }
 .wording mark { color: #efffd9; background: #355138; }
@@ -102,7 +107,7 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
 <div class="overview">
 <div class="spell-info">
 <section class="panel effect"><h2>效果</h2><p>对自身随机附加<span style="color:rgba(255,123,26,1);">物理受伤减轻</span>或<span style="color:rgba(255,123,26,1);">魔法受伤减轻</span>状态<br><span style="color:rgba(0,204,34,1);">持续时间：</span>10秒<br><span style="color:rgba(0,204,34,1);">物理受伤减轻效果：</span>受到的物理伤害减少50%<br><span style="color:rgba(0,204,34,1);">魔法受伤减轻效果：</span>受到的魔法伤害减少50%<br>该魔法有单独计算的复唱时间</p></section>
-<section class="panel spellbook"><h2>青魔法书描述</h2><p>萨菲洛特的绝招。
+<section class="panel spellbook"><h2>背景与风味描述</h2><p>萨菲洛特的绝招。
 原本是包围在敌人身上，为敌人带来负面影响的力场，现在通过反向思维将其转为防护用的技能。不过该力场并不稳定，只能随机发挥出物理现象或是魔法现象中的一种。</p></section>
 </div>
 <section class="panel">

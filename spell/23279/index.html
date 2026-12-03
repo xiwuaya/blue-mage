@@ -70,6 +70,11 @@ sup { white-space: nowrap; }
 .history ol { list-style: none; padding: 0; }
 .history li { border-left: 2px solid #666; padding-inline: 12px; margin-block: 18px; }
 .history p { margin: 4px 0; }
+.history-comparison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 12px;
+}
 .sources { font-size: .85rem; }
 .wording { white-space: pre-wrap; background: #202020; padding: 8px 12px; }
 .wording mark { color: #efffd9; background: #355138; }
@@ -102,7 +107,7 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
 <div class="overview">
 <div class="spell-info">
 <section class="panel effect"><h2>效果</h2><p>对目标及其周围的敌人发动火属性范围魔法攻击　<span style="color:rgba(0,204,34,1);">威力：</span>220<br>攻击复数敌人时，对目标之外的敌人威力降低50%<br><span style="color:rgba(0,204,34,1);">追加效果：</span>如果目标处于<span style="color:rgba(255,123,26,1);">头晕</span>状态中，则附加火属性持续伤害　<span style="color:rgba(0,204,34,1);">威力：</span>50<br><span style="color:rgba(0,204,34,1);">持续时间：</span>15秒</p></section>
-<section class="panel spellbook"><h2>青魔法书描述</h2><p>模仿欧米茄使用的化学兵器的青魔法。
+<section class="panel spellbook"><h2>背景与风味描述</h2><p>模仿欧米茄使用的化学兵器的青魔法。
 用魔法合成有害成分，再通过爆炸将其散播出去。本来是无味的毒素，但因混入了不纯物，有了类似芥末的味道，从而得名。</p></section>
 </div>
 <section class="panel">

@@ -70,6 +70,11 @@ sup { white-space: nowrap; }
 .history ol { list-style: none; padding: 0; }
 .history li { border-left: 2px solid #666; padding-inline: 12px; margin-block: 18px; }
 .history p { margin: 4px 0; }
+.history-comparison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 12px;
+}
 .sources { font-size: .85rem; }
 .wording { white-space: pre-wrap; background: #202020; padding: 8px 12px; }
 .wording mark { color: #efffd9; background: #355138; }
@@ -102,7 +107,7 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
 <div class="overview">
 <div class="spell-info">
 <section class="panel effect"><h2>效果</h2><p>对目标及其周围的敌人发动无属性范围魔法攻击　<span style="color:rgba(0,204,34,1);">威力：</span>220<br>攻击复数敌人时，对第一个之外的敌人威力降低50%<br><span style="color:rgba(0,204,34,1);">追加效果：</span>将目标周围8米以内的敌人击退5米</p></section>
-<section class="panel spellbook"><h2>青魔法书描述</h2><p>伊甸之约的绝招。
+<section class="panel spellbook"><h2>背景与风味描述</h2><p>伊甸之约的绝招。
 将眼球当做魔法阵的原理与怪光线等技能相同，不过由于该技能集中了大量以太，所以在命中时甚至会产生气浪。该魔法的缺点就是使用后会使眼睛干涩。</p></section>
 </div>
 <section class="panel">

@@ -70,6 +70,11 @@ sup { white-space: nowrap; }
 .history ol { list-style: none; padding: 0; }
 .history li { border-left: 2px solid #666; padding-inline: 12px; margin-block: 18px; }
 .history p { margin: 4px 0; }
+.history-comparison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 12px;
+}
 .sources { font-size: .85rem; }
 .wording { white-space: pre-wrap; background: #202020; padding: 8px 12px; }
 .wording mark { color: #efffd9; background: #355138; }
@@ -102,7 +107,7 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
 <div class="overview">
 <div class="spell-info">
 <section class="panel effect"><h2>效果</h2><p>对自身周围的敌人发动无属性范围物理攻击<br><span style="color:rgba(0,204,34,1);">固定伤害：</span>1000<br>伤害由范围内的敌人分摊</p></section>
-<section class="panel spellbook"><h2>青魔法书描述</h2><p>仙人刺擅长的射出针刺的攻击。
+<section class="panel spellbook"><h2>背景与风味描述</h2><p>仙人刺擅长的射出针刺的攻击。
 不过实际上并不会真的射出针刺，而是将细长的魔力块快速射出，使敌人受到如同针扎般的痛楚。</p></section>
 </div>
 <section class="panel">

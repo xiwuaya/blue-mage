@@ -70,6 +70,11 @@ sup { white-space: nowrap; }
 .history ol { list-style: none; padding: 0; }
 .history li { border-left: 2px solid #666; padding-inline: 12px; margin-block: 18px; }
 .history p { margin: 4px 0; }
+.history-comparison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 12px;
+}
 .sources { font-size: .85rem; }
 .wording { white-space: pre-wrap; background: #202020; padding: 8px 12px; }
 .wording mark { color: #efffd9; background: #355138; }
@@ -102,7 +107,7 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
 <div class="overview">
 <div class="spell-info">
 <section class="panel effect"><h2>效果</h2><p>给予自身周围敌人等同其当前体力50%或30%或20%或10%的伤害<br>目标等级高于自身等级时无效</p></section>
-<section class="panel spellbook"><h2>青魔法书描述</h2><p>模仿魔导兵器攻击方式的青魔法。
+<section class="panel spellbook"><h2>背景与风味描述</h2><p>模仿魔导兵器攻击方式的青魔法。
 发射用魔力创造出的幻影导弹，让敌人产生错觉以为自己被攻击了。错觉越是强烈，实际受到的伤害就越大。</p></section>
 </div>
 <section class="panel">

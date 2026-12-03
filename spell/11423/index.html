@@ -70,6 +70,11 @@ sup { white-space: nowrap; }
 .history ol { list-style: none; padding: 0; }
 .history li { border-left: 2px solid #666; padding-inline: 12px; margin-block: 18px; }
 .history p { margin: 4px 0; }
+.history-comparison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 12px;
+}
 .sources { font-size: .85rem; }
 .wording { white-space: pre-wrap; background: #202020; padding: 8px 12px; }
 .wording mark { color: #efffd9; background: #355138; }
@@ -102,7 +107,7 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
 <div class="overview">
 <div class="spell-info">
 <section class="panel effect"><h2>效果</h2><p>对目标发动无属性物理攻击　<span style="color:rgba(0,204,34,1);">威力：</span>10<br><span style="color:rgba(0,204,34,1);">追加效果：</span>中断目标的技能咏唱</p></section>
-<section class="panel spellbook"><h2>青魔法书描述</h2><p>碧企鹅擅长的青魔法。
+<section class="panel spellbook"><h2>背景与风味描述</h2><p>碧企鹅擅长的青魔法。
 把捕食时吞下的鱼一口气喷射出来，以此来惊吓敌人。用青魔法再现这个过程则是喷射出魔力制造的鱼，在施加冲击的同时来使对方动摇。</p></section>
 </div>
 <section class="panel">
@@ -128,24 +133,30 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
     <ol><li><strong>最早见于 5.21</strong> · 描述文本变更
       <p>修正「击」字写法</p>
       <details><summary>查看改动前后</summary>
-      <p>改动前 · 5.2</p><div class="old wording">对目标发动无属性物理攻<mark>撃</mark>　威力：10
-追加效果：中断目标的技能咏唱</div>
-      <p>改动后 · 5.21</p><div class="wording">对目标发动无属性物理攻<mark>击</mark>　威力：10
-追加效果：中断目标的技能咏唱</div>
+      <div class="history-comparison">
+        <div><p>改动前 · 5.2</p><div class="old wording">对目标发动无属性物理攻<mark>撃</mark>　威力：10
+追加效果：中断目标的技能咏唱</div></div>
+        <div><p>改动后 · 5.21</p><div class="wording">对目标发动无属性物理攻<mark>击</mark>　威力：10
+追加效果：中断目标的技能咏唱</div></div>
+      </div>
       </details><p class="sources"><a href="https://github.com/thewakingsands/ffxiv-datamining-cn/blob/1d59c23124f2282f8c08384887ded7289c4dc75b/ActionTransient.csv">国服 5.2 快照</a> · <a href="https://github.com/thewakingsands/ffxiv-datamining-cn/blob/498fc8e1be96b12a7d9346286e811cfca35c0d4e/ActionTransient.csv">国服 5.21 快照</a></p></li><li><strong>最早见于 5.0</strong> · 描述文本变更
       <p>沉默调整为中断目标咏唱</p>
       <details><summary>查看改动前后</summary>
-      <p>改动前 · 4.57</p><div class="old wording">对目标发动无属性物理攻<mark>击</mark>　威力：10
-追加效果：<mark>沉默　持续时间：1秒</mark></div>
-      <p>改动后 · 5.0</p><div class="wording">对目标发动无属性物理攻<mark>撃</mark>　威力：10
-追加效果：<mark>中断目标的技能咏唱</mark></div>
+      <div class="history-comparison">
+        <div><p>改动前 · 4.57</p><div class="old wording">对目标发动无属性物理攻<mark>击</mark>　威力：10
+追加效果：<mark>沉默　持续时间：1秒</mark></div></div>
+        <div><p>改动后 · 5.0</p><div class="wording">对目标发动无属性物理攻<mark>撃</mark>　威力：10
+追加效果：<mark>中断目标的技能咏唱</mark></div></div>
+      </div>
       </details><p class="sources"><a href="https://github.com/thewakingsands/ffxiv-datamining-cn/blob/e925ec798a8c801d8c0c8d4248309362244505dc/ActionTransient.csv">国服 4.57 快照</a> · <a href="https://github.com/thewakingsands/ffxiv-datamining-cn/blob/bb7e87942a55ea074b7f64eafd69f87161921c30/ActionTransient.csv">国服 5.0 快照</a></p></li><li><strong>最早见于 4.55</strong> · 描述文本变更
       <p>修正「击」字写法</p>
       <details><summary>查看改动前后</summary>
-      <p>改动前 · 4.5</p><div class="old wording">对目标发动无属性物理攻<mark>撃</mark>　威力：10
-追加效果：沉默　持续时间：1秒</div>
-      <p>改动后 · 4.55</p><div class="wording">对目标发动无属性物理攻<mark>击</mark>　威力：10
-追加效果：沉默　持续时间：1秒</div>
+      <div class="history-comparison">
+        <div><p>改动前 · 4.5</p><div class="old wording">对目标发动无属性物理攻<mark>撃</mark>　威力：10
+追加效果：沉默　持续时间：1秒</div></div>
+        <div><p>改动后 · 4.55</p><div class="wording">对目标发动无属性物理攻<mark>击</mark>　威力：10
+追加效果：沉默　持续时间：1秒</div></div>
+      </div>
       </details><p class="sources"><a href="https://github.com/thewakingsands/ffxiv-datamining-cn/blob/b15ab76897d0bd397dfdcfc772639cf64e070185/ActionTransient.csv">国服 4.5 快照</a> · <a href="https://github.com/thewakingsands/ffxiv-datamining-cn/blob/3a06ecf19da6a773d8a8709fd904fb12ba78b2b3/ActionTransient.csv">国服 4.55 快照</a></p></li></ol></details>
 
     <nav class="pager" aria-label="相邻技能">
