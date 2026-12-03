@@ -238,7 +238,7 @@ const handleTypeChange = (type: string, checked: boolean) => {
 html { font-size: 16px; }
 body { background: #2b2b2b; color: #fff; margin: 0; }
 #app { font-family: "Avenir", Helvetica, Arial, sans-serif; padding: 20px; }
-#app aside { width: 320px; }
+#app aside { width: 320px; max-width: 100%; }
 @media (min-width: 1000px) {
   #app { padding-left: 360px; }
   #app aside { position: fixed; top: 20px; left: 20px; max-height: calc(100vh - 40px); overflow-y: auto; }
