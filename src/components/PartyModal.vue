@@ -168,16 +168,17 @@ const finishTouch = (event: PointerEvent) => {
 
 const resetParty = () => {
   // 唤起浏览器原生确认框
-  const isConfirmed = window.confirm("确定要重置所有队友数据吗？此操作无法撤销。");
+  const isConfirmed = window.confirm(`确定要重置除${user1Name.value.trim() || "用户1"}外的所有数据吗？此操作无法撤销。`);
   // 只有用户点击了“确定”，才向父组件发送修改指令
   if (isConfirmed) {
     // 指针回用户 1：存档随之从槽 0 文本重建，避免停在数据被清空的队友槽位上
     focusedSlot.value = null;
+    user1VisibilityState.value = 0;
     const len = 3;
     memberIds.value = [memberIds.value[0], ...Array.from({ length: len }, newMemberId)];
     partyData.value = Array(len).fill("");
     partyNames.value = Array(len).fill("");
-    partyColors.value = Array.from({ length: len + 1 }, (_, index) => getDefaultPartyColor(index));
+    partyColors.value = [members.value[0].color, ...Array.from({ length: len }, (_, i) => getDefaultPartyColor(i + 1))];
     partyVisibilityStates.value = Array(len).fill(0); // 重置时恢复为默认可见状态
     emit('resetMinUnlearned');
   }
@@ -707,12 +708,9 @@ onBeforeUnmount(() => {
 
           <div class="help-text">
             <p style="margin-bottom: 20px;">
-              在此配置队伍成员<strong>未掌握</strong>的技能编号以开启共同学习。无人高亮时，左侧显示用户1的存档，右侧按参与统计的成员显示技能，主页勾选同步到这些成员。点击人形图标可单独查看和编辑该用户，图标会变为橙色。再次点击即可返回多人视图。点击卡片标题可编辑昵称，拖动标题左侧的手柄可调整顺序，已有推荐会保留。<br />
-              如果想指定某人<strong>必须参与</strong>最优组合计算，或顶替其隐藏，点击其名字右侧的
-              <span class="eye-icon icon-visible inline-icon"></span>
-              按钮切换状态。<br />
-              （默认：可见参与计算；点一次：高亮且最优推荐必带；再点一次：隐藏，不参与统计和多人勾选同步）<br />
-              当除用户1外文本框非空时，自动进入多人模式，恢复到单人模式仅需要清空其他用户文本框中的内容即可<br />
+              在此填写队伍成员<strong>未掌握</strong>的技能编号，以便一起学习。未单独查看成员时，只要有一名可见队友填了编号，主页就会进入多人模式。<br />
+              点击右下角的“一键重置队友数据”来恢复到单人模式。<br />
+              点击队友的人形图标可单独管理 TA 的记录，再点一次退出。拖动卡片标题左侧的手柄可调整顺序。<br />
               （注：此功能尚在测试阶段，如果遇到问题可以<a href="https://docs.qq.com/sheet/DSE1BTnd5YkNJeGNk" target="_blank"
                 rel="noopener noreferrer">点此反馈</a>）
             </p>
@@ -722,7 +720,8 @@ onBeforeUnmount(() => {
             </div>
 
             <div v-show="isAlgoExpanded" class="algo-content">
-              <p>注：本功能用于连续学多人副本技能时，仅部分队员缺失的技能有重合的情况。会推荐重合范围最大的队员组合。</p>
+              <p>想连续刷副本学技能时，先填入队伍人数。系统会在当前选中的学习途径内，推荐全队共同未掌握技能最多的队员组合。</p>
+              <p>点击成员名字右侧的眼睛按钮 <span class="eye-icon icon-visible inline-icon" aria-hidden="true"></span> 可切换组队状态。默认可见，参与计算；点一次标记为必带；再点一次隐藏；第三次恢复可见。隐藏成员不参与推荐、未掌握人数统计或主页的多人勾选同步。</p>
               <div class="m-input-row">
                 <label>队伍人数：</label>
                 <input class="name-input m-input" type="number" v-model="m" min="1" max="8" placeholder="填入组队人数" />
@@ -756,7 +755,7 @@ onBeforeUnmount(() => {
               <div class="multi-team-section">
                 <div class="multi-team-title">多队伍组合推荐</div>
                 <p class="multi-team-desc">
-                  将全部参与用户一次性划分为尽可能多的满员队伍（人数不能整除时排除部分普通用户），按各队共同未学技能数查表计分，优先选择总分最高的方案，同分时优先选择各队得分更均衡的方案。人数较多时计算较慢，点击按钮开始。
+                  按上方填写的人数，将可见成员分成尽可能多的满队。各队按共同未学的技能数计分，优先推荐总分最高的分组，同分时选各队得分更均衡的方案。人数不能整除时，只从未标记为必带的成员中挑选轮空者。
                 </p>
                 <div class="multi-team-toolbar">
                   <button class="multi-team-btn" @click="startMultiTeamCompute" :disabled="m === ''">
@@ -848,7 +847,7 @@ onBeforeUnmount(() => {
             </div>
 
             <div class="reset-wrap">
-              <button class="reset-btn" @click="resetParty" title="清空用户2至20的所有名称和数据，恢复所有人默认可见，并切回用户 1">一键重置队友数据</button>
+              <button class="reset-btn" @click="resetParty" title="清空其他队友的昵称和技能记录，恢复全员可见并取消单独查看">一键重置队友数据</button>
             </div>
 
           </div>
