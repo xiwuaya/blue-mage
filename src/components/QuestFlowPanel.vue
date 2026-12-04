@@ -43,12 +43,12 @@ function role(id: number) {
         <button type="button" autofocus @click="back">关闭</button></header>
       <ol><li v-for="id in steps" :key="id">
         <small>{{ role(id) }}</small>
-        <strong>{{ quests[id].name }}</strong>
+        <strong>任务名称：{{ quests[id].name }}</strong>
         <p v-if="steps.length === 1">无前置任务</p>
         <p v-if="quests[id].parents.length > 1">
           {{ quests[id].join === 'any' ? '完成其一' : '均需完成' }}：{{ quests[id].parents.map(p => '第' + (steps.indexOf(p) + 1) + '步「' + quests[p].name + '」').join('、') }}
         </p>
-        <p>{{ quests[id].npc || '接取人资料待补充' }}
+        <p>开始NPC：{{ quests[id].npc || '资料待补充' }}
           <button v-if="quests[id].position" type="button" @click="openMap(id, $event)">{{ quests[id].map }} · 地图</button>
         </p>
       </li></ol>

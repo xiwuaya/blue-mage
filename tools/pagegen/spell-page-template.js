@@ -111,7 +111,7 @@ function questFlowDetails(pickup, url) {
       alternatives.has(id) ? "备选前置" : q.parents.length ? "支线任务" : "从这里开始";
     const condition = q.parents.length > 1 ? `<div>${q.join === "any" ? "完成其一" : "均需完成"}：${q.parents.map(p => `第${steps.indexOf(p) + 1}步「${esc(nodes[p].name)}」`).join("、")}</div>` : "";
     const map = q.position ? `<a href="${esc(url)}&amp;questStep=${id}">${esc(q.map)} · 地图</a>` : "";
-    return `<li><small>${role}</small> ${esc(q.name)}${steps.length === 1 ? "<div>无前置任务</div>" : ""}${condition}<div>${esc(q.npc || "接取人资料待补充")}${map}</div></li>`;
+    return `<li><small>${role}</small> 任务名称：${esc(q.name)}${steps.length === 1 ? "<div>无前置任务</div>" : ""}${condition}<div>开始NPC：${esc(q.npc || "资料待补充")}${map}</div></li>`;
   });
   return `<details class="quest-flow"><summary>解锁流程</summary><ol>${items.join("")}</ol></details>`;
 }
