@@ -58,6 +58,12 @@ h2 { margin: 0 0 12px; font-size: 1.1rem; }
 .spell-info { min-width: 0; align-content: start; }
 .spell-info p { margin: 0; }
 .spellbook p { white-space: pre-line; }
+#detail-map-dialog { width: min(900px, calc(100% - 24px)); max-height: calc(100% - 24px); padding: 0; border: 1px solid var(--edge); border-radius: 8px; background: var(--panel); color: inherit; }
+#detail-map-dialog::backdrop { background: rgb(0 0 0 / 65%); }
+html:has(#detail-map-dialog[open]) { overflow: hidden; }
+#detail-map-dialog .map-modal { width: 100%; position: relative; }
+#detail-map-dialog .close-btn { position: absolute; top: 6px; right: 8px; cursor: pointer; font-size: 1.25rem; }
+.map-status { padding: 1rem; }
 .quest-flow summary { cursor: pointer; color: #ffce77; padding-block: 6px; }
 .quest-flow ol { padding-left: 1.5rem; }
 .quest-flow li { margin-block: .7rem; }
@@ -119,13 +125,13 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
       <li class="method">
         <span class="badge">迷宫</span>
         <span style="color:#ffffff">秘本宝库迦巴勒幻想图书馆 - 阿班达 <sup>Lv.60</sup></span>
-        <a href="/blue-mage/?search=%E9%AD%94%E6%B3%95%E9%94%A4&amp;action=18305&amp;method=0&amp;map=quest">任务接取 · 秘本宝库迦巴勒幻想图书馆 · 米德奈特·迪尤 · 田园郡 (X:5.6, Y:6.7)</a><details class="quest-flow"><summary>解锁流程</summary><ol><li><small>主线进度要求</small> 任务名称：苍穹之禁城<div>开始NPC：导航系统<a href="/blue-mage/?search=%E9%AD%94%E6%B3%95%E9%94%A4&amp;action=18305&amp;method=0&amp;questStep=67205">魔大陆阿济兹拉 · 地图</a></div></li><li><small>副本解锁任务</small> 任务名称：秘本宝库迦巴勒幻想图书馆<div>开始NPC：米德奈特·迪尤<a href="/blue-mage/?search=%E9%AD%94%E6%B3%95%E9%94%A4&amp;action=18305&amp;method=0&amp;questStep=67922">田园郡 · 地图</a></div></li></ol></details>
+        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E9%AD%94%E6%B3%95%E9%94%A4&amp;action=18305&amp;method=0&amp;map=quest">任务接取 · 秘本宝库迦巴勒幻想图书馆 · 米德奈特·迪尤 · 田园郡 (X:5.6, Y:6.7)</a><details class="quest-flow"><summary>解锁流程</summary><ol><li><small>主线进度要求</small> 任务名称：苍穹之禁城<div>开始NPC：导航系统<a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E9%AD%94%E6%B3%95%E9%94%A4&amp;action=18305&amp;method=0&amp;questStep=67205">魔大陆阿济兹拉 · 地图</a></div></li><li><small>副本解锁任务</small> 任务名称：秘本宝库迦巴勒幻想图书馆<div>开始NPC：米德奈特·迪尤<a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E9%AD%94%E6%B3%95%E9%94%A4&amp;action=18305&amp;method=0&amp;questStep=67922">田园郡 · 地图</a></div></li></ol></details>
         <p class="note">BOSS#3前精英怪。即死效果与比例伤害有效</p>
       </li>
       <li class="method">
         <span class="badge">假面狂欢</span>
         <span style="color:#ffffff">假面狂欢24 - 艾匹罗基 <sup>Lv.50</sup></span>
-        <a href="/blue-mage/?search=%E9%AD%94%E6%B3%95%E9%94%A4&amp;action=18305&amp;method=1&amp;map=quest">任务接取 · 第二代蓝色假面 · 泪男子拉图加 · 乌尔达哈来生回廊 · 来生回廊 (X:12.5, Y:13)</a><details class="quest-flow"><summary>解锁流程</summary><ol><li><small>主线进度要求</small> 任务名称：超越幻想，究极神兵<div>开始NPC：劳班<a href="/blue-mage/?search=%E9%AD%94%E6%B3%95%E9%94%A4&amp;action=18305&amp;method=1&amp;questStep=70058">北萨纳兰 · 地图</a></div></li><li><small>支线任务</small> 任务名称：自称青魔法师的男人<div>开始NPC：认真的警备兵<a href="/blue-mage/?search=%E9%AD%94%E6%B3%95%E9%94%A4&amp;action=18305&amp;method=1&amp;questStep=68728">利姆萨·罗敏萨下层甲板 · 地图</a></div></li><li><small>支线任务</small> 任务名称：蓝色假面诞生<div>开始NPC：马丁<a href="/blue-mage/?search=%E9%AD%94%E6%B3%95%E9%94%A4&amp;action=18305&amp;method=1&amp;questStep=68729">拉诺西亚低地 · 地图</a></div></li><li><small>支线任务</small> 任务名称：青出于蓝<div>开始NPC：马丁<a href="/blue-mage/?search=%E9%AD%94%E6%B3%95%E9%94%A4&amp;action=18305&amp;method=1&amp;questStep=68730">乌尔达哈来生回廊 · 地图</a></div></li><li><small>支线任务</small> 任务名称：青色吐息<div>开始NPC：马丁<a href="/blue-mage/?search=%E9%AD%94%E6%B3%95%E9%94%A4&amp;action=18305&amp;method=1&amp;questStep=68731">乌尔达哈来生回廊 · 地图</a></div></li><li><small>支线任务</small> 任务名称：青云之志<div>开始NPC：马丁<a href="/blue-mage/?search=%E9%AD%94%E6%B3%95%E9%94%A4&amp;action=18305&amp;method=1&amp;questStep=68732">乌尔达哈来生回廊 · 地图</a></div></li><li><small>支线任务</small> 任务名称：青天霹雳<div>开始NPC：泪男子拉图加<a href="/blue-mage/?search=%E9%AD%94%E6%B3%95%E9%94%A4&amp;action=18305&amp;method=1&amp;questStep=68733">乌尔达哈来生回廊 · 地图</a></div></li><li><small>副本解锁任务</small> 任务名称：第二代蓝色假面<div>开始NPC：泪男子拉图加<a href="/blue-mage/?search=%E9%AD%94%E6%B3%95%E9%94%A4&amp;action=18305&amp;method=1&amp;questStep=68734">乌尔达哈来生回廊 · 地图</a></div></li></ol></details>
+        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E9%AD%94%E6%B3%95%E9%94%A4&amp;action=18305&amp;method=1&amp;map=quest">任务接取 · 第二代蓝色假面 · 泪男子拉图加 · 乌尔达哈来生回廊 · 来生回廊 (X:12.5, Y:13)</a><details class="quest-flow"><summary>解锁流程</summary><ol><li><small>主线进度要求</small> 任务名称：超越幻想，究极神兵<div>开始NPC：劳班<a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E9%AD%94%E6%B3%95%E9%94%A4&amp;action=18305&amp;method=1&amp;questStep=70058">北萨纳兰 · 地图</a></div></li><li><small>支线任务</small> 任务名称：自称青魔法师的男人<div>开始NPC：认真的警备兵<a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E9%AD%94%E6%B3%95%E9%94%A4&amp;action=18305&amp;method=1&amp;questStep=68728">利姆萨·罗敏萨下层甲板 · 地图</a></div></li><li><small>支线任务</small> 任务名称：蓝色假面诞生<div>开始NPC：马丁<a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E9%AD%94%E6%B3%95%E9%94%A4&amp;action=18305&amp;method=1&amp;questStep=68729">拉诺西亚低地 · 地图</a></div></li><li><small>支线任务</small> 任务名称：青出于蓝<div>开始NPC：马丁<a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E9%AD%94%E6%B3%95%E9%94%A4&amp;action=18305&amp;method=1&amp;questStep=68730">乌尔达哈来生回廊 · 地图</a></div></li><li><small>支线任务</small> 任务名称：青色吐息<div>开始NPC：马丁<a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E9%AD%94%E6%B3%95%E9%94%A4&amp;action=18305&amp;method=1&amp;questStep=68731">乌尔达哈来生回廊 · 地图</a></div></li><li><small>支线任务</small> 任务名称：青云之志<div>开始NPC：马丁<a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E9%AD%94%E6%B3%95%E9%94%A4&amp;action=18305&amp;method=1&amp;questStep=68732">乌尔达哈来生回廊 · 地图</a></div></li><li><small>支线任务</small> 任务名称：青天霹雳<div>开始NPC：泪男子拉图加<a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E9%AD%94%E6%B3%95%E9%94%A4&amp;action=18305&amp;method=1&amp;questStep=68733">乌尔达哈来生回廊 · 地图</a></div></li><li><small>副本解锁任务</small> 任务名称：第二代蓝色假面<div>开始NPC：泪男子拉图加<a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E9%AD%94%E6%B3%95%E9%94%A4&amp;action=18305&amp;method=1&amp;questStep=68734">乌尔达哈来生回廊 · 地图</a></div></li></ol></details>
         
       </li>
       <li class="method">
@@ -164,8 +170,13 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
     </nav>
 <footer>
 <p><a href="/blue-mage/?search=%E9%AD%94%E6%B3%95%E9%94%A4">在查询工具中打开「魔法锤」</a>（可按副本 / 地图筛选，标记学习进度）</p>
-<p class="meta">青魔法来源查询 · 构建于 2026-12-04 · 游戏数据来源：最终幻想14</p>
+<p class="meta">青魔法来源查询 · 构建于 2026-12-05 · 游戏数据来源：最终幻想14</p>
 </footer>
 </main>
+<dialog id="detail-map-dialog" aria-label="技能获取地点地图">
+  <div class="map-status"><span role="status">地图加载中…</span> <button type="button" autofocus>关闭</button></div>
+  <div class="map-host"></div>
+</dialog>
+<script type="module" src="/blue-mage/assets/detail-map.5b1a0010.js"></script>
 </body>
 </html>

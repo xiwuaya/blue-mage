@@ -58,6 +58,12 @@ h2 { margin: 0 0 12px; font-size: 1.1rem; }
 .spell-info { min-width: 0; align-content: start; }
 .spell-info p { margin: 0; }
 .spellbook p { white-space: pre-line; }
+#detail-map-dialog { width: min(900px, calc(100% - 24px)); max-height: calc(100% - 24px); padding: 0; border: 1px solid var(--edge); border-radius: 8px; background: var(--panel); color: inherit; }
+#detail-map-dialog::backdrop { background: rgb(0 0 0 / 65%); }
+html:has(#detail-map-dialog[open]) { overflow: hidden; }
+#detail-map-dialog .map-modal { width: 100%; position: relative; }
+#detail-map-dialog .close-btn { position: absolute; top: 6px; right: 8px; cursor: pointer; font-size: 1.25rem; }
+.map-status { padding: 1rem; }
 .quest-flow summary { cursor: pointer; color: #ffce77; padding-block: 6px; }
 .quest-flow ol { padding-left: 1.5rem; }
 .quest-flow li { margin-block: .7rem; }
@@ -119,55 +125,55 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
       <li class="method">
         <span class="badge">迷宫</span>
         <span style="color:#ffffff">腐坏遗迹无限城市街古迹 - 腐坏贪吃鬼 <sup>Lv.50</sup></span>
-        <a href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=0&amp;map=quest">任务接取 · 腐朽魔都 · 艾·斯密·雅恩 · 格里达尼亚旧街 (X:6.1, Y:10.7)</a><details class="quest-flow"><summary>解锁流程</summary><ol><li><small>主线进度要求</small> 任务名称：超越幻想，究极神兵<div>开始NPC：劳班<a href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=0&amp;questStep=70058">北萨纳兰 · 地图</a></div></li><li><small>副本解锁任务</small> 任务名称：腐朽魔都<div>开始NPC：艾·斯密·雅恩<a href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=0&amp;questStep=66925">格里达尼亚旧街 · 地图</a></div></li></ol></details>
+        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=0&amp;map=quest">任务接取 · 腐朽魔都 · 艾·斯密·雅恩 · 格里达尼亚旧街 (X:6.1, Y:10.7)</a><details class="quest-flow"><summary>解锁流程</summary><ol><li><small>主线进度要求</small> 任务名称：超越幻想，究极神兵<div>开始NPC：劳班<a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=0&amp;questStep=70058">北萨纳兰 · 地图</a></div></li><li><small>副本解锁任务</small> 任务名称：腐朽魔都<div>开始NPC：艾·斯密·雅恩<a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=0&amp;questStep=66925">格里达尼亚旧街 · 地图</a></div></li></ol></details>
         <p class="note">BOSS #1</p>
       </li>
       <li class="method">
         <span class="badge">大型任务</span>
         <span style="color:#ffffff">巴哈姆特大迷宫 邂逅之章1 - 神杖巨蛇 <sup>Lv.50</sup></span>
-        <a href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=1&amp;map=quest">任务接取 · 蛮神苏醒 · 于里昂热 · 沙之家 (X:6.1, Y:5)</a><details class="quest-flow"><summary>解锁流程</summary><ol><li><small>主线进度要求</small> 任务名称：超越幻想，究极神兵<div>开始NPC：劳班<a href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=1&amp;questStep=70058">北萨纳兰 · 地图</a></div></li><li><small>支线任务</small> 任务名称：蛮神的真正力量<div>开始NPC：敏菲利亚<a href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=1&amp;questStep=66583">沙之家 · 地图</a></div></li><li><small>支线任务</small> 任务名称：火神伊弗利特重现世间<div>开始NPC：桑克瑞德<a href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=1&amp;questStep=66584">沙之家 · 地图</a></div></li><li><small>支线任务</small> 任务名称：风神迦楼罗重现世间<div>开始NPC：帕帕力莫<a href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=1&amp;questStep=66693">沙之家 · 地图</a></div></li><li><small>支线任务</small> 任务名称：土神泰坦重现世间<div>开始NPC：雅·修特拉<a href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=1&amp;questStep=66694">沙之家 · 地图</a></div></li><li><small>副本解锁任务</small> 任务名称：蛮神苏醒<div>开始NPC：于里昂热<a href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=1&amp;questStep=66695">沙之家 · 地图</a></div></li></ol></details>
+        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=1&amp;map=quest">任务接取 · 蛮神苏醒 · 于里昂热 · 沙之家 (X:6.1, Y:5)</a><details class="quest-flow"><summary>解锁流程</summary><ol><li><small>主线进度要求</small> 任务名称：超越幻想，究极神兵<div>开始NPC：劳班<a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=1&amp;questStep=70058">北萨纳兰 · 地图</a></div></li><li><small>支线任务</small> 任务名称：蛮神的真正力量<div>开始NPC：敏菲利亚<a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=1&amp;questStep=66583">沙之家 · 地图</a></div></li><li><small>支线任务</small> 任务名称：火神伊弗利特重现世间<div>开始NPC：桑克瑞德<a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=1&amp;questStep=66584">沙之家 · 地图</a></div></li><li><small>支线任务</small> 任务名称：风神迦楼罗重现世间<div>开始NPC：帕帕力莫<a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=1&amp;questStep=66693">沙之家 · 地图</a></div></li><li><small>支线任务</small> 任务名称：土神泰坦重现世间<div>开始NPC：雅·修特拉<a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=1&amp;questStep=66694">沙之家 · 地图</a></div></li><li><small>副本解锁任务</small> 任务名称：蛮神苏醒<div>开始NPC：于里昂热<a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=1&amp;questStep=66695">沙之家 · 地图</a></div></li></ol></details>
         <p class="note">最终BOSS。场地闪烁蓝光时，里面有人会产生暗物质粘液怪，神杖巨蛇与暗物质粘液怪接触后发动。</p>
       </li>
       <li class="method">
         <span class="badge">大型任务</span>
         <span style="color:#ffffff">巴哈姆特大迷宫 入侵之章1 - 大王花 <sup>Lv.50</sup></span>
-        <a href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=2&amp;map=quest">任务接取 · 向深渊再次启程 · 于里昂热 · 沙之家 (X:6.1, Y:5)</a><details class="quest-flow"><summary>解锁流程</summary><ol><li><small>主线进度要求</small> 任务名称：超越幻想，究极神兵<div>开始NPC：劳班<a href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=2&amp;questStep=70058">北萨纳兰 · 地图</a></div></li><li><small>支线任务</small> 任务名称：蛮神的真正力量<div>开始NPC：敏菲利亚<a href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=2&amp;questStep=66583">沙之家 · 地图</a></div></li><li><small>支线任务</small> 任务名称：火神伊弗利特重现世间<div>开始NPC：桑克瑞德<a href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=2&amp;questStep=66584">沙之家 · 地图</a></div></li><li><small>支线任务</small> 任务名称：风神迦楼罗重现世间<div>开始NPC：帕帕力莫<a href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=2&amp;questStep=66693">沙之家 · 地图</a></div></li><li><small>支线任务</small> 任务名称：土神泰坦重现世间<div>开始NPC：雅·修特拉<a href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=2&amp;questStep=66694">沙之家 · 地图</a></div></li><li><small>支线任务</small> 任务名称：蛮神苏醒<div>开始NPC：于里昂热<a href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=2&amp;questStep=66695">沙之家 · 地图</a></div></li><li><small>支线任务</small> 任务名称：第七灵灾的真相<div>开始NPC：于里昂热<a href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=2&amp;questStep=66696">沙之家 · 地图</a></div></li><li><small>副本解锁任务</small> 任务名称：向深渊再次启程<div>开始NPC：于里昂热<a href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=2&amp;questStep=66849">沙之家 · 地图</a></div></li></ol></details>
+        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=2&amp;map=quest">任务接取 · 向深渊再次启程 · 于里昂热 · 沙之家 (X:6.1, Y:5)</a><details class="quest-flow"><summary>解锁流程</summary><ol><li><small>主线进度要求</small> 任务名称：超越幻想，究极神兵<div>开始NPC：劳班<a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=2&amp;questStep=70058">北萨纳兰 · 地图</a></div></li><li><small>支线任务</small> 任务名称：蛮神的真正力量<div>开始NPC：敏菲利亚<a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=2&amp;questStep=66583">沙之家 · 地图</a></div></li><li><small>支线任务</small> 任务名称：火神伊弗利特重现世间<div>开始NPC：桑克瑞德<a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=2&amp;questStep=66584">沙之家 · 地图</a></div></li><li><small>支线任务</small> 任务名称：风神迦楼罗重现世间<div>开始NPC：帕帕力莫<a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=2&amp;questStep=66693">沙之家 · 地图</a></div></li><li><small>支线任务</small> 任务名称：土神泰坦重现世间<div>开始NPC：雅·修特拉<a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=2&amp;questStep=66694">沙之家 · 地图</a></div></li><li><small>支线任务</small> 任务名称：蛮神苏醒<div>开始NPC：于里昂热<a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=2&amp;questStep=66695">沙之家 · 地图</a></div></li><li><small>支线任务</small> 任务名称：第七灵灾的真相<div>开始NPC：于里昂热<a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=2&amp;questStep=66696">沙之家 · 地图</a></div></li><li><small>副本解锁任务</small> 任务名称：向深渊再次启程<div>开始NPC：于里昂热<a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=2&amp;questStep=66849">沙之家 · 地图</a></div></li></ol></details>
         <p class="note">最终BOSS</p>
       </li>
       <li class="method">
         <span class="badge">大型任务</span>
         <span style="color:#ca3a3a">水晶塔 暗之世界 - 刻耳柏洛斯 <sup>Lv.50</sup></span>
-        <a href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=3&amp;map=quest">任务接取 · 暗之世界 · 拉姆布鲁斯 · 摩杜纳 (X:30.4, Y:12.2)</a><details class="quest-flow"><summary>解锁流程</summary><ol><li><small>主线进度要求</small> 任务名称：超越幻想，究极神兵<div>开始NPC：劳班<a href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=3&amp;questStep=70058">北萨纳兰 · 地图</a></div></li><li><small>备选前置</small> 任务名称：古代亚拉戈文明的遗产<div>开始NPC：资料待补充</div></li><li><small>备选前置</small> 任务名称：古代亚拉戈文明的遗产<div>开始NPC：异国装扮的男人<a href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=3&amp;questStep=67245">摩杜纳 · 地图</a></div></li><li><small>支线任务</small> 任务名称：灵砂与未来的创造者<div>完成其一：第2步「古代亚拉戈文明的遗产」、第3步「古代亚拉戈文明的遗产」</div><div>开始NPC：拉姆布鲁斯<a href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=3&amp;questStep=66736">摩杜纳 · 地图</a></div></li><li><small>支线任务</small> 任务名称：灵砂与过去的记录者<div>开始NPC：拉姆布鲁斯<a href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=3&amp;questStep=66737">摩杜纳 · 地图</a></div></li><li><small>支线任务</small> 任务名称：古代人迷宫<div>开始NPC：古·拉哈·提亚<a href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=3&amp;questStep=66738">摩杜纳 · 地图</a></div></li><li><small>支线任务</small> 任务名称：诺亚的调查记录<div>开始NPC：古·拉哈·提亚<a href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=3&amp;questStep=66739">摩杜纳 · 地图</a></div></li><li><small>支线任务</small> 任务名称：希尔科斯塔<div>开始NPC：拉姆布鲁斯<a href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=3&amp;questStep=67010">摩杜纳 · 地图</a></div></li><li><small>副本解锁任务</small> 任务名称：暗之世界<div>开始NPC：拉姆布鲁斯<a href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=3&amp;questStep=66030">摩杜纳 · 地图</a></div></li></ol></details>
+        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=3&amp;map=quest">任务接取 · 暗之世界 · 拉姆布鲁斯 · 摩杜纳 (X:30.4, Y:12.2)</a><details class="quest-flow"><summary>解锁流程</summary><ol><li><small>主线进度要求</small> 任务名称：超越幻想，究极神兵<div>开始NPC：劳班<a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=3&amp;questStep=70058">北萨纳兰 · 地图</a></div></li><li><small>备选前置</small> 任务名称：古代亚拉戈文明的遗产<div>开始NPC：资料待补充</div></li><li><small>备选前置</small> 任务名称：古代亚拉戈文明的遗产<div>开始NPC：异国装扮的男人<a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=3&amp;questStep=67245">摩杜纳 · 地图</a></div></li><li><small>支线任务</small> 任务名称：灵砂与未来的创造者<div>完成其一：第2步「古代亚拉戈文明的遗产」、第3步「古代亚拉戈文明的遗产」</div><div>开始NPC：拉姆布鲁斯<a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=3&amp;questStep=66736">摩杜纳 · 地图</a></div></li><li><small>支线任务</small> 任务名称：灵砂与过去的记录者<div>开始NPC：拉姆布鲁斯<a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=3&amp;questStep=66737">摩杜纳 · 地图</a></div></li><li><small>支线任务</small> 任务名称：古代人迷宫<div>开始NPC：古·拉哈·提亚<a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=3&amp;questStep=66738">摩杜纳 · 地图</a></div></li><li><small>支线任务</small> 任务名称：诺亚的调查记录<div>开始NPC：古·拉哈·提亚<a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=3&amp;questStep=66739">摩杜纳 · 地图</a></div></li><li><small>支线任务</small> 任务名称：希尔科斯塔<div>开始NPC：拉姆布鲁斯<a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=3&amp;questStep=67010">摩杜纳 · 地图</a></div></li><li><small>副本解锁任务</small> 任务名称：暗之世界<div>开始NPC：拉姆布鲁斯<a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=3&amp;questStep=66030">摩杜纳 · 地图</a></div></li></ol></details>
         
       </li>
       <li class="method">
         <span class="badge">迷宫</span>
         <span style="color:#ffff00">污染庭园圣茉夏娜植物园 - 泥口花 <sup>Lv.70</sup></span>
-        <a href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=4&amp;map=quest">任务接取 · 污染庭园圣茉夏娜植物园 · 梭尼 · 神拳痕 (X:11.8, Y:12)</a><details class="quest-flow"><summary>解锁流程</summary><ol><li><small>主线进度要求</small> 任务名称：红莲之狂潮<div>开始NPC：皮平<a href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=4&amp;questStep=68089">基拉巴尼亚湖区 · 地图</a></div></li><li><small>主线进度要求</small> 任务名称：苍穹之禁城<div>开始NPC：导航系统<a href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=4&amp;questStep=67205">魔大陆阿济兹拉 · 地图</a></div></li><li><small>支线任务</small> 任务名称：草木庭园圣茉夏娜植物园<div>开始NPC：疲惫的寻宝猎人<a href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=4&amp;questStep=67738">龙堡内陆低地 · 地图</a></div></li><li><small>副本解锁任务</small> 任务名称：污染庭园圣茉夏娜植物园<div>均需完成：第1步「红莲之狂潮」、第3步「草木庭园圣茉夏娜植物园」</div><div>开始NPC：梭尼<a href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=4&amp;questStep=68678">神拳痕 · 地图</a></div></li></ol></details>
+        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=4&amp;map=quest">任务接取 · 污染庭园圣茉夏娜植物园 · 梭尼 · 神拳痕 (X:11.8, Y:12)</a><details class="quest-flow"><summary>解锁流程</summary><ol><li><small>主线进度要求</small> 任务名称：红莲之狂潮<div>开始NPC：皮平<a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=4&amp;questStep=68089">基拉巴尼亚湖区 · 地图</a></div></li><li><small>主线进度要求</small> 任务名称：苍穹之禁城<div>开始NPC：导航系统<a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=4&amp;questStep=67205">魔大陆阿济兹拉 · 地图</a></div></li><li><small>支线任务</small> 任务名称：草木庭园圣茉夏娜植物园<div>开始NPC：疲惫的寻宝猎人<a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=4&amp;questStep=67738">龙堡内陆低地 · 地图</a></div></li><li><small>副本解锁任务</small> 任务名称：污染庭园圣茉夏娜植物园<div>均需完成：第1步「红莲之狂潮」、第3步「草木庭园圣茉夏娜植物园」</div><div>开始NPC：梭尼<a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=4&amp;questStep=68678">神拳痕 · 地图</a></div></li></ol></details>
         <p class="note">BOSS#1 同一副本还有专属技能 87污泥泼洒</p>
       </li>
       <li class="method">
         <span class="badge">怪物狩猎</span>
         <span style="color:#ca3a3a">基拉巴尼亚湖区 [A] - 马希沙 <sup>Lv.70</sup></span>
-        <a href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=5&amp;map=encounter">查看刷新点（9）</a>
+        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=5&amp;map=encounter">查看刷新点（9）</a>
         
       </li>
       <li class="method">
         <span class="badge">怪物狩猎</span>
         <span style="color:#ca3a3a">萨维奈岛 [A] - 尤兰 <sup>Lv.90</sup></span>
-        <a href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=6&amp;map=encounter">查看刷新点（9）</a>
+        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=6&amp;map=encounter">查看刷新点（9）</a>
         <p class="note">未确定可习得</p>
       </li>
       <li class="method">
         <span class="badge">大型任务</span>
         <span style="color:#666">零式万魔殿 炼净之狱1 - 原型宝石兽 <sup>Lv.90</sup></span>
-        <a href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=7&amp;map=quest">对话解锁 · 尼姆吉吉 · 迷津 (X:8.4, Y:27.4)</a>
+        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=7&amp;map=quest">对话解锁 · 尼姆吉吉 · 迷津 (X:8.4, Y:27.4)</a>
         <p class="note">无法挑战</p>
       </li>
       <li class="method">
         <span class="badge">危命任务</span>
         <span style="color:#ca3a3a">夏劳尼荒野 - 蛇王得酷热涅：荒野的死斗 - 得酷热涅 <sup>Lv.100</sup></span>
-        <a href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=8&amp;map=encounter">查看刷新点（1）</a>
+        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%8D%95%E9%A3%9F&amp;action=18320&amp;method=8&amp;map=encounter">查看刷新点（1）</a>
         <p class="note">成就fate，未确定可习得</p>
       </li>
 </ol>
@@ -199,8 +205,13 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
     </nav>
 <footer>
 <p><a href="/blue-mage/?search=%E6%8D%95%E9%A3%9F">在查询工具中打开「捕食」</a>（可按副本 / 地图筛选，标记学习进度）</p>
-<p class="meta">青魔法来源查询 · 构建于 2026-12-04 · 游戏数据来源：最终幻想14</p>
+<p class="meta">青魔法来源查询 · 构建于 2026-12-05 · 游戏数据来源：最终幻想14</p>
 </footer>
 </main>
+<dialog id="detail-map-dialog" aria-label="技能获取地点地图">
+  <div class="map-status"><span role="status">地图加载中…</span> <button type="button" autofocus>关闭</button></div>
+  <div class="map-host"></div>
+</dialog>
+<script type="module" src="/blue-mage/assets/detail-map.5b1a0010.js"></script>
 </body>
 </html>

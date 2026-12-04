@@ -58,6 +58,12 @@ h2 { margin: 0 0 12px; font-size: 1.1rem; }
 .spell-info { min-width: 0; align-content: start; }
 .spell-info p { margin: 0; }
 .spellbook p { white-space: pre-line; }
+#detail-map-dialog { width: min(900px, calc(100% - 24px)); max-height: calc(100% - 24px); padding: 0; border: 1px solid var(--edge); border-radius: 8px; background: var(--panel); color: inherit; }
+#detail-map-dialog::backdrop { background: rgb(0 0 0 / 65%); }
+html:has(#detail-map-dialog[open]) { overflow: hidden; }
+#detail-map-dialog .map-modal { width: 100%; position: relative; }
+#detail-map-dialog .close-btn { position: absolute; top: 6px; right: 8px; cursor: pointer; font-size: 1.25rem; }
+.map-status { padding: 1rem; }
 .quest-flow summary { cursor: pointer; color: #ffce77; padding-block: 6px; }
 .quest-flow ol { padding-left: 1.5rem; }
 .quest-flow li { margin-block: .7rem; }
@@ -119,13 +125,13 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
       <li class="method">
         <span class="badge">讨伐战</span>
         <span style="color:#ffff00">莫古力贤王歼灭战 - 茸茸之愈 库普洛·奇普 <sup>Lv.50</sup></span>
-        <a href="/blue-mage/?search=%E7%BB%92%E7%BB%92%E6%B2%BB%E7%96%97&amp;action=18303&amp;method=0&amp;map=quest">任务接取 · 大逆不道 · 艾·斯密·雅恩 · 格里达尼亚旧街 (X:6.1, Y:10.7)</a>
+        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E7%BB%92%E7%BB%92%E6%B2%BB%E7%96%97&amp;action=18303&amp;method=0&amp;map=quest">任务接取 · 大逆不道 · 艾·斯密·雅恩 · 格里达尼亚旧街 (X:6.1, Y:10.7)</a>
         <p class="note">若咏唱过程中治疗目标被击杀，咏唱会被打断</p>
       </li>
       <li class="method">
         <span class="badge">讨伐战</span>
         <span style="color:#ffffff">莫古力贤王歼殛战 - 茸茸之愈 库普洛·奇普 <sup>Lv.50</sup></span>
-        <a href="/blue-mage/?search=%E7%BB%92%E7%BB%92%E6%B2%BB%E7%96%97&amp;action=18303&amp;method=1&amp;map=quest">任务接取 · 登峰造极的贤王莫古尔·莫古十二世 · 于里昂热 · 沙之家 (X:6.1, Y:5)</a><details class="quest-flow"><summary>解锁流程</summary><ol><li><small>主线进度要求</small> 任务名称：邪恶的引路人<div>开始NPC：拉雅·奥·神纳<a href="/blue-mage/?search=%E7%BB%92%E7%BB%92%E6%B2%BB%E7%96%97&amp;action=18303&amp;method=1&amp;questStep=66727">黑衣森林南部林区 · 地图</a></div></li><li><small>副本解锁任务</small> 任务名称：登峰造极的贤王莫古尔·莫古十二世<div>开始NPC：于里昂热<a href="/blue-mage/?search=%E7%BB%92%E7%BB%92%E6%B2%BB%E7%96%97&amp;action=18303&amp;method=1&amp;questStep=66948">沙之家 · 地图</a></div></li></ol></details>
+        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E7%BB%92%E7%BB%92%E6%B2%BB%E7%96%97&amp;action=18303&amp;method=1&amp;map=quest">任务接取 · 登峰造极的贤王莫古尔·莫古十二世 · 于里昂热 · 沙之家 (X:6.1, Y:5)</a><details class="quest-flow"><summary>解锁流程</summary><ol><li><small>主线进度要求</small> 任务名称：邪恶的引路人<div>开始NPC：拉雅·奥·神纳<a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E7%BB%92%E7%BB%92%E6%B2%BB%E7%96%97&amp;action=18303&amp;method=1&amp;questStep=66727">黑衣森林南部林区 · 地图</a></div></li><li><small>副本解锁任务</small> 任务名称：登峰造极的贤王莫古尔·莫古十二世<div>开始NPC：于里昂热<a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E7%BB%92%E7%BB%92%E6%B2%BB%E7%96%97&amp;action=18303&amp;method=1&amp;questStep=66948">沙之家 · 地图</a></div></li></ol></details>
         <p class="note">若咏唱过程中治疗目标被击杀，咏唱会被打断</p>
       </li>
 </ol>
@@ -139,8 +145,13 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
     </nav>
 <footer>
 <p><a href="/blue-mage/?search=%E7%BB%92%E7%BB%92%E6%B2%BB%E7%96%97">在查询工具中打开「绒绒治疗」</a>（可按副本 / 地图筛选，标记学习进度）</p>
-<p class="meta">青魔法来源查询 · 构建于 2026-12-04 · 游戏数据来源：最终幻想14</p>
+<p class="meta">青魔法来源查询 · 构建于 2026-12-05 · 游戏数据来源：最终幻想14</p>
 </footer>
 </main>
+<dialog id="detail-map-dialog" aria-label="技能获取地点地图">
+  <div class="map-status"><span role="status">地图加载中…</span> <button type="button" autofocus>关闭</button></div>
+  <div class="map-host"></div>
+</dialog>
+<script type="module" src="/blue-mage/assets/detail-map.5b1a0010.js"></script>
 </body>
 </html>

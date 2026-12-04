@@ -58,6 +58,12 @@ h2 { margin: 0 0 12px; font-size: 1.1rem; }
 .spell-info { min-width: 0; align-content: start; }
 .spell-info p { margin: 0; }
 .spellbook p { white-space: pre-line; }
+#detail-map-dialog { width: min(900px, calc(100% - 24px)); max-height: calc(100% - 24px); padding: 0; border: 1px solid var(--edge); border-radius: 8px; background: var(--panel); color: inherit; }
+#detail-map-dialog::backdrop { background: rgb(0 0 0 / 65%); }
+html:has(#detail-map-dialog[open]) { overflow: hidden; }
+#detail-map-dialog .map-modal { width: 100%; position: relative; }
+#detail-map-dialog .close-btn { position: absolute; top: 6px; right: 8px; cursor: pointer; font-size: 1.25rem; }
+.map-status { padding: 1rem; }
 .quest-flow summary { cursor: pointer; color: #ffce77; padding-block: 6px; }
 .quest-flow ol { padding-left: 1.5rem; }
 .quest-flow li { margin-block: .7rem; }
@@ -119,13 +125,13 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
       <li class="method">
         <span class="badge">迷宫</span>
         <span style="color:#ffff00">名门府邸静语庄园 - 庄园的守卫 <sup>Lv.28</sup></span>
-        <a href="/blue-mage/?search=5%E7%BA%A7%E7%9F%B3%E5%8C%96&amp;action=11414&amp;method=0&amp;map=quest">任务接取 · 达尔坦库尔家的悲剧 · 于尔桑代尔 · 格里达尼亚旧街 (X:12, Y:4.6)</a>
+        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=5%E7%BA%A7%E7%9F%B3%E5%8C%96&amp;action=11414&amp;method=0&amp;map=quest">任务接取 · 达尔坦库尔家的悲剧 · 于尔桑代尔 · 格里达尼亚旧街 (X:12, Y:4.6)</a>
         <p class="note">BOSS #1门前小怪</p>
       </li>
       <li class="method">
         <span class="badge">大型任务</span>
         <span style="color:#ffffff">水晶塔 古代人迷宫 - 诅咒之眼、腐朽之眼 <sup>Lv.50</sup></span>
-        <a href="/blue-mage/?search=5%E7%BA%A7%E7%9F%B3%E5%8C%96&amp;action=11414&amp;method=1&amp;map=quest">任务接取 · 古代人迷宫 · 古·拉哈·提亚 · 摩杜纳 (X:30.5, Y:12.1)</a><details class="quest-flow"><summary>解锁流程</summary><ol><li><small>主线进度要求</small> 任务名称：超越幻想，究极神兵<div>开始NPC：劳班<a href="/blue-mage/?search=5%E7%BA%A7%E7%9F%B3%E5%8C%96&amp;action=11414&amp;method=1&amp;questStep=70058">北萨纳兰 · 地图</a></div></li><li><small>备选前置</small> 任务名称：古代亚拉戈文明的遗产<div>开始NPC：资料待补充</div></li><li><small>备选前置</small> 任务名称：古代亚拉戈文明的遗产<div>开始NPC：异国装扮的男人<a href="/blue-mage/?search=5%E7%BA%A7%E7%9F%B3%E5%8C%96&amp;action=11414&amp;method=1&amp;questStep=67245">摩杜纳 · 地图</a></div></li><li><small>支线任务</small> 任务名称：灵砂与未来的创造者<div>完成其一：第2步「古代亚拉戈文明的遗产」、第3步「古代亚拉戈文明的遗产」</div><div>开始NPC：拉姆布鲁斯<a href="/blue-mage/?search=5%E7%BA%A7%E7%9F%B3%E5%8C%96&amp;action=11414&amp;method=1&amp;questStep=66736">摩杜纳 · 地图</a></div></li><li><small>支线任务</small> 任务名称：灵砂与过去的记录者<div>开始NPC：拉姆布鲁斯<a href="/blue-mage/?search=5%E7%BA%A7%E7%9F%B3%E5%8C%96&amp;action=11414&amp;method=1&amp;questStep=66737">摩杜纳 · 地图</a></div></li><li><small>副本解锁任务</small> 任务名称：古代人迷宫<div>开始NPC：古·拉哈·提亚<a href="/blue-mage/?search=5%E7%BA%A7%E7%9F%B3%E5%8C%96&amp;action=11414&amp;method=1&amp;questStep=66738">摩杜纳 · 地图</a></div></li></ol></details>
+        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=5%E7%BA%A7%E7%9F%B3%E5%8C%96&amp;action=11414&amp;method=1&amp;map=quest">任务接取 · 古代人迷宫 · 古·拉哈·提亚 · 摩杜纳 (X:30.5, Y:12.1)</a><details class="quest-flow"><summary>解锁流程</summary><ol><li><small>主线进度要求</small> 任务名称：超越幻想，究极神兵<div>开始NPC：劳班<a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=5%E7%BA%A7%E7%9F%B3%E5%8C%96&amp;action=11414&amp;method=1&amp;questStep=70058">北萨纳兰 · 地图</a></div></li><li><small>备选前置</small> 任务名称：古代亚拉戈文明的遗产<div>开始NPC：资料待补充</div></li><li><small>备选前置</small> 任务名称：古代亚拉戈文明的遗产<div>开始NPC：异国装扮的男人<a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=5%E7%BA%A7%E7%9F%B3%E5%8C%96&amp;action=11414&amp;method=1&amp;questStep=67245">摩杜纳 · 地图</a></div></li><li><small>支线任务</small> 任务名称：灵砂与未来的创造者<div>完成其一：第2步「古代亚拉戈文明的遗产」、第3步「古代亚拉戈文明的遗产」</div><div>开始NPC：拉姆布鲁斯<a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=5%E7%BA%A7%E7%9F%B3%E5%8C%96&amp;action=11414&amp;method=1&amp;questStep=66736">摩杜纳 · 地图</a></div></li><li><small>支线任务</small> 任务名称：灵砂与过去的记录者<div>开始NPC：拉姆布鲁斯<a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=5%E7%BA%A7%E7%9F%B3%E5%8C%96&amp;action=11414&amp;method=1&amp;questStep=66737">摩杜纳 · 地图</a></div></li><li><small>副本解锁任务</small> 任务名称：古代人迷宫<div>开始NPC：古·拉哈·提亚<a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=5%E7%BA%A7%E7%9F%B3%E5%8C%96&amp;action=11414&amp;method=1&amp;questStep=66738">摩杜纳 · 地图</a></div></li></ol></details>
         
       </li>
 </ol>
@@ -139,8 +145,13 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
     </nav>
 <footer>
 <p><a href="/blue-mage/?search=5%E7%BA%A7%E7%9F%B3%E5%8C%96">在查询工具中打开「5级石化」</a>（可按副本 / 地图筛选，标记学习进度）</p>
-<p class="meta">青魔法来源查询 · 构建于 2026-12-04 · 游戏数据来源：最终幻想14</p>
+<p class="meta">青魔法来源查询 · 构建于 2026-12-05 · 游戏数据来源：最终幻想14</p>
 </footer>
 </main>
+<dialog id="detail-map-dialog" aria-label="技能获取地点地图">
+  <div class="map-status"><span role="status">地图加载中…</span> <button type="button" autofocus>关闭</button></div>
+  <div class="map-host"></div>
+</dialog>
+<script type="module" src="/blue-mage/assets/detail-map.5b1a0010.js"></script>
 </body>
 </html>

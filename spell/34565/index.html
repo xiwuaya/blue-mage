@@ -58,6 +58,12 @@ h2 { margin: 0 0 12px; font-size: 1.1rem; }
 .spell-info { min-width: 0; align-content: start; }
 .spell-info p { margin: 0; }
 .spellbook p { white-space: pre-line; }
+#detail-map-dialog { width: min(900px, calc(100% - 24px)); max-height: calc(100% - 24px); padding: 0; border: 1px solid var(--edge); border-radius: 8px; background: var(--panel); color: inherit; }
+#detail-map-dialog::backdrop { background: rgb(0 0 0 / 65%); }
+html:has(#detail-map-dialog[open]) { overflow: hidden; }
+#detail-map-dialog .map-modal { width: 100%; position: relative; }
+#detail-map-dialog .close-btn { position: absolute; top: 6px; right: 8px; cursor: pointer; font-size: 1.25rem; }
+.map-status { padding: 1rem; }
 .quest-flow summary { cursor: pointer; color: #ffce77; padding-block: 6px; }
 .quest-flow ol { padding-left: 1.5rem; }
 .quest-flow li { margin-block: .7rem; }
@@ -119,19 +125,19 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
       <li class="method">
         <span class="badge">野怪</span>
         <span style="color:#ffff00">安穆·艾兰 (x:17, y:30) - 硬鳞犰狳 <sup>Lv.77</sup></span>
-        <a href="/blue-mage/?search=%E5%88%BA%E9%98%B5&amp;action=34565&amp;method=0&amp;map=encounter">查看野怪位置</a>
+        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E5%88%BA%E9%98%B5&amp;action=34565&amp;method=0&amp;map=encounter">查看野怪位置</a>
         <p class="note">疑似生命值达到50%时使用</p>
       </li>
       <li class="method">
         <span class="badge">野怪</span>
         <span style="color:#ffff00">安穆·艾兰 (x:17, y:30) - 长尾犰狳 <sup>Lv.77</sup></span>
-        <a href="/blue-mage/?search=%E5%88%BA%E9%98%B5&amp;action=34565&amp;method=1&amp;map=encounter">查看野怪位置</a>
+        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E5%88%BA%E9%98%B5&amp;action=34565&amp;method=1&amp;map=encounter">查看野怪位置</a>
         <p class="note">体力降到25%时使用</p>
       </li>
       <li class="method">
         <span class="badge">怪物狩猎</span>
         <span style="color:#ca3a3a">萨维奈岛 [B] - 金刚鸠摩罗 <sup>Lv.90</sup></span>
-        <a href="/blue-mage/?search=%E5%88%BA%E9%98%B5&amp;action=34565&amp;method=2&amp;map=encounter">查看刷新点（4）</a>
+        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E5%88%BA%E9%98%B5&amp;action=34565&amp;method=2&amp;map=encounter">查看刷新点（4）</a>
         
       </li>
 </ol>
@@ -145,8 +151,13 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
     </nav>
 <footer>
 <p><a href="/blue-mage/?search=%E5%88%BA%E9%98%B5">在查询工具中打开「刺阵」</a>（可按副本 / 地图筛选，标记学习进度）</p>
-<p class="meta">青魔法来源查询 · 构建于 2026-12-04 · 游戏数据来源：最终幻想14</p>
+<p class="meta">青魔法来源查询 · 构建于 2026-12-05 · 游戏数据来源：最终幻想14</p>
 </footer>
 </main>
+<dialog id="detail-map-dialog" aria-label="技能获取地点地图">
+  <div class="map-status"><span role="status">地图加载中…</span> <button type="button" autofocus>关闭</button></div>
+  <div class="map-host"></div>
+</dialog>
+<script type="module" src="/blue-mage/assets/detail-map.5b1a0010.js"></script>
 </body>
 </html>

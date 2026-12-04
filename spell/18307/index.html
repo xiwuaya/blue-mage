@@ -58,6 +58,12 @@ h2 { margin: 0 0 12px; font-size: 1.1rem; }
 .spell-info { min-width: 0; align-content: start; }
 .spell-info p { margin: 0; }
 .spellbook p { white-space: pre-line; }
+#detail-map-dialog { width: min(900px, calc(100% - 24px)); max-height: calc(100% - 24px); padding: 0; border: 1px solid var(--edge); border-radius: 8px; background: var(--panel); color: inherit; }
+#detail-map-dialog::backdrop { background: rgb(0 0 0 / 65%); }
+html:has(#detail-map-dialog[open]) { overflow: hidden; }
+#detail-map-dialog .map-modal { width: 100%; position: relative; }
+#detail-map-dialog .close-btn { position: absolute; top: 6px; right: 8px; cursor: pointer; font-size: 1.25rem; }
+.map-status { padding: 1rem; }
 .quest-flow summary { cursor: pointer; color: #ffce77; padding-block: 6px; }
 .quest-flow ol { padding-left: 1.5rem; }
 .quest-flow li { margin-block: .7rem; }
@@ -119,19 +125,19 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
       <li class="method">
         <span class="badge">理符任务</span>
         <span style="color:#ffffff">龙堡内陆低地  - 焚书任务：回收禁书《青眼怪物》- 离水智蛙 <sup>Lv.58</sup></span>
-        <a href="/blue-mage/?search=%E8%9B%99%E8%85%BF&amp;action=18307&amp;method=0&amp;map=quest">任务接取 · 艾洛因 · 伊修加德基础层 (X:10.1, Y:10.3)</a>
+        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E8%9B%99%E8%85%BF&amp;action=18307&amp;method=0&amp;map=quest">任务接取 · 艾洛因 · 伊修加德基础层 (X:10.1, Y:10.3)</a>
         <p class="note">需要靠近才会使用，同一理符还有 55深渊贯穿。从伊修加德基础层接取理符，大规模的也可以。</p>
       </li>
       <li class="method">
         <span class="badge">野怪</span>
         <span style="color:#ffffff">龙堡内陆低地 (x:12, y:35) - 智蛙 <sup>Lv.59</sup></span>
-        <a href="/blue-mage/?search=%E8%9B%99%E8%85%BF&amp;action=18307&amp;method=1&amp;map=encounter">查看野怪位置</a>
+        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E8%9B%99%E8%85%BF&amp;action=18307&amp;method=1&amp;map=encounter">查看野怪位置</a>
         <p class="note">需要靠近才会使用</p>
       </li>
       <li class="method">
         <span class="badge">危命任务</span>
         <span style="color:#ca3a3a">龙堡内陆低地 - 等待者——孤独的贝洛·罗格 - 孤独的贝洛·罗格 <sup>Lv.59</sup></span>
-        <a href="/blue-mage/?search=%E8%9B%99%E8%85%BF&amp;action=18307&amp;method=2&amp;map=encounter">查看刷新点（1）</a>
+        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E8%9B%99%E8%85%BF&amp;action=18307&amp;method=2&amp;map=encounter">查看刷新点（1）</a>
         
       </li>
 </ol>
@@ -145,8 +151,13 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
     </nav>
 <footer>
 <p><a href="/blue-mage/?search=%E8%9B%99%E8%85%BF">在查询工具中打开「蛙腿」</a>（可按副本 / 地图筛选，标记学习进度）</p>
-<p class="meta">青魔法来源查询 · 构建于 2026-12-04 · 游戏数据来源：最终幻想14</p>
+<p class="meta">青魔法来源查询 · 构建于 2026-12-05 · 游戏数据来源：最终幻想14</p>
 </footer>
 </main>
+<dialog id="detail-map-dialog" aria-label="技能获取地点地图">
+  <div class="map-status"><span role="status">地图加载中…</span> <button type="button" autofocus>关闭</button></div>
+  <div class="map-host"></div>
+</dialog>
+<script type="module" src="/blue-mage/assets/detail-map.5b1a0010.js"></script>
 </body>
 </html>

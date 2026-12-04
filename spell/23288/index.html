@@ -58,6 +58,12 @@ h2 { margin: 0 0 12px; font-size: 1.1rem; }
 .spell-info { min-width: 0; align-content: start; }
 .spell-info p { margin: 0; }
 .spellbook p { white-space: pre-line; }
+#detail-map-dialog { width: min(900px, calc(100% - 24px)); max-height: calc(100% - 24px); padding: 0; border: 1px solid var(--edge); border-radius: 8px; background: var(--panel); color: inherit; }
+#detail-map-dialog::backdrop { background: rgb(0 0 0 / 65%); }
+html:has(#detail-map-dialog[open]) { overflow: hidden; }
+#detail-map-dialog .map-modal { width: 100%; position: relative; }
+#detail-map-dialog .close-btn { position: absolute; top: 6px; right: 8px; cursor: pointer; font-size: 1.25rem; }
+.map-status { padding: 1rem; }
 .quest-flow summary { cursor: pointer; color: #ffce77; padding-block: 6px; }
 .quest-flow ol { padding-left: 1.5rem; }
 .quest-flow li { margin-block: .7rem; }
@@ -119,13 +125,13 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
       <li class="method">
         <span class="badge">讨伐战</span>
         <span style="color:#ffff00">朱雀镇魂战 - 朱雀 <sup>Lv.70</sup></span>
-        <a href="/blue-mage/?search=%E9%AC%BC%E5%AE%BF%E8%84%9A&amp;action=23288&amp;method=0&amp;map=quest">任务接取 · 朱色慕恋 · 文镇 · 红玉海 (X:27.9, Y:16.5)</a><details class="quest-flow"><summary>解锁流程</summary><ol><li><small>主线进度要求</small> 任务名称：再渡红玉海<div>开始NPC：夕雾<a href="/blue-mage/?search=%E9%AC%BC%E5%AE%BF%E8%84%9A&amp;action=23288&amp;method=0&amp;questStep=68560">黄金港 · 地图</a></div></li><li><small>支线任务</small> 任务名称：四圣兽传说<div>开始NPC：算盘<a href="/blue-mage/?search=%E9%AC%BC%E5%AE%BF%E8%84%9A&amp;action=23288&amp;method=0&amp;questStep=68551">红玉海 · 地图</a></div></li><li><small>支线任务</small> 任务名称：穿越时空的龟<div>开始NPC：文镇<a href="/blue-mage/?search=%E9%AC%BC%E5%AE%BF%E8%84%9A&amp;action=23288&amp;method=0&amp;questStep=68552">红玉海 · 地图</a></div></li><li><small>副本解锁任务</small> 任务名称：朱色慕恋<div>开始NPC：文镇<a href="/blue-mage/?search=%E9%AC%BC%E5%AE%BF%E8%84%9A&amp;action=23288&amp;method=0&amp;questStep=68688">红玉海 · 地图</a></div></li></ol></details>
+        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E9%AC%BC%E5%AE%BF%E8%84%9A&amp;action=23288&amp;method=0&amp;map=quest">任务接取 · 朱色慕恋 · 文镇 · 红玉海 (X:27.9, Y:16.5)</a><details class="quest-flow"><summary>解锁流程</summary><ol><li><small>主线进度要求</small> 任务名称：再渡红玉海<div>开始NPC：夕雾<a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E9%AC%BC%E5%AE%BF%E8%84%9A&amp;action=23288&amp;method=0&amp;questStep=68560">黄金港 · 地图</a></div></li><li><small>支线任务</small> 任务名称：四圣兽传说<div>开始NPC：算盘<a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E9%AC%BC%E5%AE%BF%E8%84%9A&amp;action=23288&amp;method=0&amp;questStep=68551">红玉海 · 地图</a></div></li><li><small>支线任务</small> 任务名称：穿越时空的龟<div>开始NPC：文镇<a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E9%AC%BC%E5%AE%BF%E8%84%9A&amp;action=23288&amp;method=0&amp;questStep=68552">红玉海 · 地图</a></div></li><li><small>副本解锁任务</small> 任务名称：朱色慕恋<div>开始NPC：文镇<a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E9%AC%BC%E5%AE%BF%E8%84%9A&amp;action=23288&amp;method=0&amp;questStep=68688">红玉海 · 地图</a></div></li></ol></details>
         
       </li>
       <li class="method">
         <span class="badge">讨伐战</span>
         <span style="color:#ffffff">朱雀诗魂战 - 朱雀 <sup>Lv.70</sup></span>
-        <a href="/blue-mage/?search=%E9%AC%BC%E5%AE%BF%E8%84%9A&amp;action=23288&amp;method=1&amp;map=quest">任务接取 · 诗在东方 · 异国的诗人 · 黄金港 (X:11.6, Y:12.7)</a><details class="quest-flow"><summary>解锁流程</summary><ol><li><small>主线进度要求</small> 任务名称：红莲之狂潮<div>开始NPC：皮平<a href="/blue-mage/?search=%E9%AC%BC%E5%AE%BF%E8%84%9A&amp;action=23288&amp;method=1&amp;questStep=68089">基拉巴尼亚湖区 · 地图</a></div></li><li><small>副本解锁任务</small> 任务名称：诗在东方<div>开始NPC：异国的诗人<a href="/blue-mage/?search=%E9%AC%BC%E5%AE%BF%E8%84%9A&amp;action=23288&amp;method=1&amp;questStep=68479">黄金港 · 地图</a></div></li></ol></details>
+        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E9%AC%BC%E5%AE%BF%E8%84%9A&amp;action=23288&amp;method=1&amp;map=quest">任务接取 · 诗在东方 · 异国的诗人 · 黄金港 (X:11.6, Y:12.7)</a><details class="quest-flow"><summary>解锁流程</summary><ol><li><small>主线进度要求</small> 任务名称：红莲之狂潮<div>开始NPC：皮平<a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E9%AC%BC%E5%AE%BF%E8%84%9A&amp;action=23288&amp;method=1&amp;questStep=68089">基拉巴尼亚湖区 · 地图</a></div></li><li><small>副本解锁任务</small> 任务名称：诗在东方<div>开始NPC：异国的诗人<a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E9%AC%BC%E5%AE%BF%E8%84%9A&amp;action=23288&amp;method=1&amp;questStep=68479">黄金港 · 地图</a></div></li></ol></details>
         
       </li>
 </ol>
@@ -159,8 +165,13 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
     </nav>
 <footer>
 <p><a href="/blue-mage/?search=%E9%AC%BC%E5%AE%BF%E8%84%9A">在查询工具中打开「鬼宿脚」</a>（可按副本 / 地图筛选，标记学习进度）</p>
-<p class="meta">青魔法来源查询 · 构建于 2026-12-04 · 游戏数据来源：最终幻想14</p>
+<p class="meta">青魔法来源查询 · 构建于 2026-12-05 · 游戏数据来源：最终幻想14</p>
 </footer>
 </main>
+<dialog id="detail-map-dialog" aria-label="技能获取地点地图">
+  <div class="map-status"><span role="status">地图加载中…</span> <button type="button" autofocus>关闭</button></div>
+  <div class="map-host"></div>
+</dialog>
+<script type="module" src="/blue-mage/assets/detail-map.5b1a0010.js"></script>
 </body>
 </html>
