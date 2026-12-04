@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { questFlow, stepMap } from "./lib/questFlow";
+import { resolveMapLink } from "./lib/mapLink";
 import Book from "./components/Book.vue";
 import SpellList from "./components/SpellList.vue";
 import Filter from "./components/Filter.vue";
@@ -8,7 +8,7 @@ import PartyModal from "./components/PartyModal.vue";
 import { loadSetting, saveSetting } from "./lib/setting";
 import { defineAsyncComponent, onBeforeMount, onMounted, ref, computed, watch } from "vue";
 import type { FilterTypes } from "./lib/interface";
-import { encounterMap, questMap, spells, type MethodMapTarget } from "./lib/spell";
+import type { MethodMapTarget } from "./lib/spell";
 import Progress from "./components/Progress.vue";
 import { useSpellSync } from "./lib/useSpellSync";
 
@@ -88,16 +88,7 @@ onBeforeMount(() => {
 // 没有弹窗，留在 onBeforeMount 会让新访客首屏必然产生一次 hydration 不一致。
 onMounted(() => {
   const params = new URLSearchParams(location.search);
-  const spell = spells.find(entry => String(entry.action) === params.get("action"));
-  const index = params.get("method");
-  const selected = index && /^\d+$/.test(index) ? spell?.method[Number(index)] : undefined;
-  if (selected && spell) {
-    const step = Number(params.get("questStep"));
-    const target = step && questFlow(selected)?.includes(step) ? stepMap(step) :
-      params.get("map") === "quest" ? questMap(selected) :
-      params.get("map") === "encounter" ? encounterMap(selected) : undefined;
-    if (target) mapTarget.value = { spellName: spell.spell, method: target };
-  }
+  mapTarget.value = resolveMapLink(params) ?? null;
   const hasSeenHelp = loadSetting<boolean>("has-seen-help");
   if (!hasSeenHelp && !mapTarget.value) {
     showHelpModal.value = true;

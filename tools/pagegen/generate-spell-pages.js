@@ -7,7 +7,7 @@
 //   dist/spell/<action id>/index.html —— 5~8 KB 的纯内容页：名称、等级、编号、
 //     版本、官方效果（tools/data/descriptions.json，构建期抓取）、全部获取途径与
 //     打法备注、上/下一篇、FAQPage + BreadcrumbList JSON-LD。
-//     不含任何 JS，不 hydrate —— 交互留在主应用，这里只做内容层。
+//     正文静态渲染，查看地图时按需加载交互组件。
 //     页面 HTML 由 tools/pagegen/spell-page-template.js 渲染（yarn dev 的按需
 //     渲染中间件复用同一份模板，见 vite.config.ts）。
 //
@@ -137,6 +137,7 @@ function main() {
   const sorted = [...spells].sort((a, b) => Number(a.no) - Number(b.no));
   const resolveIcon = (iconName) => `${base}assets/${findHashedAsset(iconName)}`;
 
+  const mapScript = `${base}assets/${findHashedAsset("detail-map.js")}`;
   let missingDesc = 0;
   for (let i = 0; i < sorted.length; i++) {
     const s = sorted[i];
@@ -150,6 +151,7 @@ function main() {
       prev: sorted[i - 1] || null,
       next: sorted[i + 1] || null,
       resolveIcon,
+      mapScript,
     });
 
     // 冒烟断言：技能名和全部途径必须真的进了页面，防止模板或数据问题
