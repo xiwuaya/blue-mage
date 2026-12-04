@@ -3,7 +3,9 @@ import { renderSpellMethod, encounterMap, questMap } from "../lib/spell";
 import type { SpellMethod, MethodMapTarget } from "../lib/spell";
 import { typeIcon } from "../icon";
 import MapButton from "./MapButton.vue";
-import { computed } from "vue";
+import QuestFlowPanel from "./QuestFlowPanel.vue";
+import { questFlow } from "../lib/questFlow";
+import { computed, ref } from "vue";
 
 const props = defineProps<{
   method: SpellMethod;
@@ -40,6 +42,8 @@ const emit = defineEmits<{
   (e: "openMap", method: MethodMapTarget): void;
 }>();
 
+const flow = computed(() => questFlow(props.method));
+const flowOpen = ref(false);
 const encounter = computed(() => encounterMap(props.method));
 const pickup = computed(() => questMap(props.method, props.showMainScenarioUnlocks));
 // 2. 提取地点或副本名称作为搜索关键词，过滤掉特殊途径（因为描述太长）
@@ -83,6 +87,10 @@ const handleSearch = () => {
       @open="emit('openMap', $event)" />
     <MapButton v-if="pickup" :target="pickup" @open="emit('openMap', $event)" />
 
+    <button v-if="flow" type="button" class="flow-link" aria-haspopup="dialog"
+      @click.stop="flowOpen = true">解锁流程</button>
+    <QuestFlowPanel v-if="flowOpen && flow" :duty="searchKeyword" :steps="flow" @close="flowOpen = false" />
+
     <p v-if="!!props.method.note" class="note">{{ props.method.note }}</p>
   </div>
 </template>
@@ -93,6 +101,9 @@ const handleSearch = () => {
   margin: 0;
   line-height: 24px;
 }
+
+.flow-link { color: #ffce77; background: transparent; border: 0; padding: 4px 6px; cursor: pointer; }
+.flow-link:hover { text-decoration: underline; }
 
 .type {
   width: 16px;

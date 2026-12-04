@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { questFlow, stepMap } from "./lib/questFlow";
 import Book from "./components/Book.vue";
 import SpellList from "./components/SpellList.vue";
 import Filter from "./components/Filter.vue";
@@ -91,7 +92,9 @@ onMounted(() => {
   const index = params.get("method");
   const selected = index && /^\d+$/.test(index) ? spell?.method[Number(index)] : undefined;
   if (selected && spell) {
-    const target = params.get("map") === "quest" ? questMap(selected) :
+    const step = Number(params.get("questStep"));
+    const target = step && questFlow(selected)?.includes(step) ? stepMap(step) :
+      params.get("map") === "quest" ? questMap(selected) :
       params.get("map") === "encounter" ? encounterMap(selected) : undefined;
     if (target) mapTarget.value = { spellName: spell.spell, method: target };
   }

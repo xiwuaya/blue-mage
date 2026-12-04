@@ -130,3 +130,19 @@ FATE 行按 name、map 匹配 fate-spawns.json；新增事件请先登记并同�
 静态技能详情页的 `spell-page-template.js` 也为有 position 的 map 途径生成野怪地点深链，与主列表单点入口一致。
 
 `sync-fate-spawns.js` 会先检查本地地图编号为整数，再与上游编号比对，避免两侧同时缺少地图编号时通过校验。
+
+## 支线副本解锁流程
+
+运行 `python tools/update/import-quest-flows.py` 可按固定国服解包提交刷新
+`data/quest-flows.json`。可使用 `--revision <提交 SHA>` 切换版本，
+或用 `--csv-dir <目录>` 读取同一版本的 Quest、ScenarioTree、ENpcResident、
+Level、Map、PlaceName 六张 CSV。普通构建直接读取已提交的数据。
+
+脚本从 duty-unlocks.json 带 questId 的支线解锁记录出发，按 Quest 的四个
+PreviousQuest 槽递归。以 ScenarioTree 标识主线边界，主线保留名称和地点；
+其他任务在无前置时结束。PreviousQuestJoin 为 1 表示全部，为 2 表示任选。
+同名任务按 ID 保留，缺失任务、循环和未知多前置规则会中止生成。
+nodes 以任务 ID 共享名称、接取人、地图、前置 ID 与组合条件，flows 按解锁任务
+ID 存放去重的显示顺序。新增副本时沿用 duty-unlocks.json 的映射，刷新后
+检查对应技能行和详情页。该流程描述任务完成条件；等级、通关、对话等条件
+仍需结合游戏内任务说明。没有接取位置的任务保留步骤并省略地图按钮。

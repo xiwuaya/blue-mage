@@ -98,6 +98,24 @@ function methodColor(m) {
 }
 
 const dutyUnlocks = require("../data/duty-unlocks.json");
+const questFlows = require("../data/quest-flows.json");
+
+function questFlowDetails(pickup, url) {
+  const steps = !pickup?.mainScenario && questFlows.flows[pickup?.questId];
+  if (!steps) return "";
+  const nodes = questFlows.nodes;
+  const alternatives = new Set(steps.flatMap(id => nodes[id].join === "any" ? nodes[id].parents : []));
+  const items = steps.map(id => {
+    const q = nodes[id];
+    const role = id === pickup.questId ? "副本解锁任务" : q.main ? "主线进度要求" :
+      alternatives.has(id) ? "备选前置" : q.parents.length ? "支线任务" : "从这里开始";
+    const condition = q.parents.length > 1 ? `<div>${q.join === "any" ? "完成其一" : "均需完成"}：${q.parents.map(p => `第${steps.indexOf(p) + 1}步「${esc(nodes[p].name)}」`).join("、")}</div>` : "";
+    const map = q.position ? `<a href="${esc(url)}&amp;questStep=${id}">${esc(q.map)} · 地图</a>` : "";
+    return `<li><small>${role}</small> ${esc(q.name)}${steps.length === 1 ? "<div>无前置任务</div>" : ""}${condition}<div>${esc(q.npc || "接取人资料待补充")}${map}</div></li>`;
+  });
+  return `<details class="quest-flow"><summary>解锁流程</summary><ol>${items.join("")}</ol></details>`;
+}
+
 const fateSpawns = require("../data/fate-spawns.json");
 const huntSpawns = require("../data/hunt-spawns.json");
 
@@ -117,7 +135,7 @@ function methodMapLinks(method, url) {
     const count = spawn && spawn.map === method.map ? spawn.positions.length : method.position?.length >= 2 ? 1 : 0;
     if (count) links.push(`<a href="${esc(url)}&amp;map=encounter">查看刷新点（${count}）</a>`);
   }
-  return links.join(" ");
+  return links.join(" ") + questFlowDetails(pickup, url);
 }
 
 const spellbook = require("../data/spellbook.json").descriptions;
@@ -198,6 +216,9 @@ h2 { margin: 0 0 12px; font-size: 1.1rem; }
 .spell-info { min-width: 0; align-content: start; }
 .spell-info p { margin: 0; }
 .spellbook p { white-space: pre-line; }
+.quest-flow summary { cursor: pointer; color: #ffce77; padding-block: 6px; }
+.quest-flow ol { padding-left: 1.5rem; }
+.quest-flow li { margin-block: .7rem; }
 .methods { list-style: none; margin: 0; padding: 0; }
 .method { min-width: 0; padding: 12px 14px; background: #282828; border-radius: 6px; }
 .badge { display: table; color: var(--muted); font-size: .78rem; margin-bottom: 4px; }
