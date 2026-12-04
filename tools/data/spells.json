@@ -2436,6 +2436,14 @@
         "mob": "迦楼罗、美翼、妙翅",
         "level": 50,
         "color": "yellow"
+      },
+      {
+        "type": "treasure",
+        "name": "厄尔庇斯育体宝殿",
+        "mob": "育体斯芬克斯",
+        "level": 90,
+        "note": "未确定可习得",
+        "color": "red"
       }
     ]
   },
@@ -2542,6 +2550,14 @@
         "name": "泰坦歼殛战",
         "mob": "泰坦",
         "level": 50
+      },
+      {
+        "type": "guildhests",
+        "name": "狼狱停船场",
+        "mob": " 召唤师",
+        "level": 30,
+        "color": "grey",
+        "note": "确定无法习得"
       }
     ]
   },
