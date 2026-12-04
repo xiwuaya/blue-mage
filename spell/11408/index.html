@@ -58,6 +58,9 @@ h2 { margin: 0 0 12px; font-size: 1.1rem; }
 .spell-info { min-width: 0; align-content: start; }
 .spell-info p { margin: 0; }
 .spellbook p { white-space: pre-line; }
+.quest-flow summary { cursor: pointer; color: #ffce77; padding-block: 6px; }
+.quest-flow ol { padding-left: 1.5rem; }
+.quest-flow li { margin-block: .7rem; }
 .methods { list-style: none; margin: 0; padding: 0; }
 .method { min-width: 0; padding: 12px 14px; background: #282828; border-radius: 6px; }
 .badge { display: table; color: var(--muted); font-size: .78rem; margin-bottom: 4px; }
@@ -128,7 +131,7 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
       <li class="method">
         <span class="badge">迷宫</span>
         <span style="color:#ca3a3a">魔兽领域日影地修炼所 - 瓦斯弹怪 <sup>Lv.20</sup></span>
-        <a href="/blue-mage/?search=%E8%87%AA%E7%88%86&amp;action=11408&amp;method=2&amp;map=quest">任务接取 · 日影地修炼所的邀请 · 奈德里克·艾恩哈特 · 西萨纳兰 (X:12, Y:14.4)</a>
+        <a href="/blue-mage/?search=%E8%87%AA%E7%88%86&amp;action=11408&amp;method=2&amp;map=quest">任务接取 · 日影地修炼所的邀请 · 奈德里克·艾恩哈特 · 西萨纳兰 (X:12, Y:14.4)</a><details class="quest-flow"><summary>解锁流程</summary><ol><li><small>主线进度要求</small> 消失之人的下落<div>伊桑巴德<a href="/blue-mage/?search=%E8%87%AA%E7%88%86&amp;action=11408&amp;method=2&amp;questStep=66110">东萨纳兰 · 地图</a></div></li><li><small>副本解锁任务</small> 日影地修炼所的邀请<div>奈德里克·艾恩哈特<a href="/blue-mage/?search=%E8%87%AA%E7%88%86&amp;action=11408&amp;method=2&amp;questStep=66233">西萨纳兰 · 地图</a></div></li></ol></details>
         
       </li>
       <li class="method">
@@ -140,25 +143,25 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
       <li class="method">
         <span class="badge">迷宫</span>
         <span style="color:#ffffff">流沙迷宫樵鸣洞 - 榴霰弹怪 <sup>Lv.38</sup></span>
-        <a href="/blue-mage/?search=%E8%87%AA%E7%88%86&amp;action=11408&amp;method=4&amp;map=quest">任务接取 · 献给亲爱的战友 · 西博尔德 · 乌尔达哈来生回廊 · 来生回廊 (X:14.1, Y:10.2)</a>
+        <a href="/blue-mage/?search=%E8%87%AA%E7%88%86&amp;action=11408&amp;method=4&amp;map=quest">任务接取 · 献给亲爱的战友 · 西博尔德 · 乌尔达哈来生回廊 · 来生回廊 (X:14.1, Y:10.2)</a><details class="quest-flow"><summary>解锁流程</summary><ol><li><small>副本解锁任务</small> 献给亲爱的战友<div>无前置任务</div><div>西博尔德<a href="/blue-mage/?search=%E8%87%AA%E7%88%86&amp;action=11408&amp;method=4&amp;questStep=66457">乌尔达哈来生回廊 · 地图</a></div></li></ol></details>
         <p class="note">BOSS #1前小怪</p>
       </li>
       <li class="method">
         <span class="badge">迷宫</span>
         <span style="color:#ca3a3a">骚乱坑道铜铃铜山 - 烈火弹怪、雷汞弹怪 <sup>Lv.50</sup></span>
-        <a href="/blue-mage/?search=%E8%87%AA%E7%88%86&amp;action=11408&amp;method=5&amp;map=quest">任务接取 · 逝于铜铃铜山 · 修古伯特 · 摩杜纳 (X:22, Y:8.8)</a>
+        <a href="/blue-mage/?search=%E8%87%AA%E7%88%86&amp;action=11408&amp;method=5&amp;map=quest">任务接取 · 逝于铜铃铜山 · 修古伯特 · 摩杜纳 (X:22, Y:8.8)</a><details class="quest-flow"><summary>解锁流程</summary><ol><li><small>主线进度要求</small> 超越幻想，究极神兵<div>劳班<a href="/blue-mage/?search=%E8%87%AA%E7%88%86&amp;action=11408&amp;method=5&amp;questStep=70058">北萨纳兰 · 地图</a></div></li><li><small>副本解锁任务</small> 逝于铜铃铜山<div>修古伯特<a href="/blue-mage/?search=%E8%87%AA%E7%88%86&amp;action=11408&amp;method=5&amp;questStep=66752">摩杜纳 · 地图</a></div></li></ol></details>
         <p class="note">烈火弹怪为1号boss后3体，雷汞弹怪为1号boSS后1体，HP一定量以下</p>
       </li>
       <li class="method">
         <span class="badge">迷宫</span>
         <span style="color:#ffffff">地脉灵灯天狼星灯塔 - 定时爆弹怪 <sup>Lv.60</sup></span>
-        <a href="/blue-mage/?search=%E8%87%AA%E7%88%86&amp;action=11408&amp;method=6&amp;map=quest">任务接取 · 地脉灵灯天狼星灯塔 · 特拉哈雷特 · 利姆萨·罗敏萨上层甲板 (X:12.8, Y:12.8)</a>
+        <a href="/blue-mage/?search=%E8%87%AA%E7%88%86&amp;action=11408&amp;method=6&amp;map=quest">任务接取 · 地脉灵灯天狼星灯塔 · 特拉哈雷特 · 利姆萨·罗敏萨上层甲板 (X:12.8, Y:12.8)</a><details class="quest-flow"><summary>解锁流程</summary><ol><li><small>主线进度要求</small> 苍穹之禁城<div>导航系统<a href="/blue-mage/?search=%E8%87%AA%E7%88%86&amp;action=11408&amp;method=6&amp;questStep=67205">魔大陆阿济兹拉 · 地图</a></div></li><li><small>主线进度要求</small> 超越幻想，究极神兵<div>劳班<a href="/blue-mage/?search=%E8%87%AA%E7%88%86&amp;action=11408&amp;method=6&amp;questStep=70058">北萨纳兰 · 地图</a></div></li><li><small>支线任务</small> 魅惑航路的歌声<div>蒂亚曼德<a href="/blue-mage/?search=%E8%87%AA%E7%88%86&amp;action=11408&amp;method=6&amp;questStep=66744">西拉诺西亚 · 地图</a></div></li><li><small>支线任务</small> 照亮航路的蓝星<div>蒂亚曼德<a href="/blue-mage/?search=%E8%87%AA%E7%88%86&amp;action=11408&amp;method=6&amp;questStep=66745">西拉诺西亚 · 地图</a></div></li><li><small>副本解锁任务</small> 地脉灵灯天狼星灯塔<div>均需完成：第1步「苍穹之禁城」、第4步「照亮航路的蓝星」</div><div>特拉哈雷特<a href="/blue-mage/?search=%E8%87%AA%E7%88%86&amp;action=11408&amp;method=6&amp;questStep=67737">利姆萨·罗敏萨上层甲板 · 地图</a></div></li></ol></details>
         <p class="note">BOSS#2前后小怪</p>
       </li>
       <li class="method">
         <span class="badge">大型任务</span>
         <span style="color:#ca3a3a">巴哈姆特大迷宫 真源之章2 - 护卫系统 <sup>Lv.50</sup></span>
-        <a href="/blue-mage/?search=%E8%87%AA%E7%88%86&amp;action=11408&amp;method=7&amp;map=quest">任务接取 · 真相的碎片 · 于里昂热 · 沙之家 (X:6.1, Y:5)</a>
+        <a href="/blue-mage/?search=%E8%87%AA%E7%88%86&amp;action=11408&amp;method=7&amp;map=quest">任务接取 · 真相的碎片 · 于里昂热 · 沙之家 (X:6.1, Y:5)</a><details class="quest-flow"><summary>解锁流程</summary><ol><li><small>主线进度要求</small> 超越幻想，究极神兵<div>劳班<a href="/blue-mage/?search=%E8%87%AA%E7%88%86&amp;action=11408&amp;method=7&amp;questStep=70058">北萨纳兰 · 地图</a></div></li><li><small>支线任务</small> 蛮神的真正力量<div>敏菲利亚<a href="/blue-mage/?search=%E8%87%AA%E7%88%86&amp;action=11408&amp;method=7&amp;questStep=66583">沙之家 · 地图</a></div></li><li><small>支线任务</small> 火神伊弗利特重现世间<div>桑克瑞德<a href="/blue-mage/?search=%E8%87%AA%E7%88%86&amp;action=11408&amp;method=7&amp;questStep=66584">沙之家 · 地图</a></div></li><li><small>支线任务</small> 风神迦楼罗重现世间<div>帕帕力莫<a href="/blue-mage/?search=%E8%87%AA%E7%88%86&amp;action=11408&amp;method=7&amp;questStep=66693">沙之家 · 地图</a></div></li><li><small>支线任务</small> 土神泰坦重现世间<div>雅·修特拉<a href="/blue-mage/?search=%E8%87%AA%E7%88%86&amp;action=11408&amp;method=7&amp;questStep=66694">沙之家 · 地图</a></div></li><li><small>支线任务</small> 蛮神苏醒<div>于里昂热<a href="/blue-mage/?search=%E8%87%AA%E7%88%86&amp;action=11408&amp;method=7&amp;questStep=66695">沙之家 · 地图</a></div></li><li><small>支线任务</small> 第七灵灾的真相<div>于里昂热<a href="/blue-mage/?search=%E8%87%AA%E7%88%86&amp;action=11408&amp;method=7&amp;questStep=66696">沙之家 · 地图</a></div></li><li><small>支线任务</small> 向深渊再次启程<div>于里昂热<a href="/blue-mage/?search=%E8%87%AA%E7%88%86&amp;action=11408&amp;method=7&amp;questStep=66849">沙之家 · 地图</a></div></li><li><small>支线任务</small> 真相与决定<div>阿莉塞<a href="/blue-mage/?search=%E8%87%AA%E7%88%86&amp;action=11408&amp;method=7&amp;questStep=66850">北萨纳兰 · 地图</a></div></li><li><small>副本解锁任务</small> 真相的碎片<div>于里昂热<a href="/blue-mage/?search=%E8%87%AA%E7%88%86&amp;action=11408&amp;method=7&amp;questStep=65579">沙之家 · 地图</a></div></li></ol></details>
         
       </li>
       <li class="method">
