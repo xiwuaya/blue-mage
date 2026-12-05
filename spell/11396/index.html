@@ -58,15 +58,6 @@ h2 { margin: 0 0 12px; font-size: 1.1rem; }
 .spell-info { min-width: 0; align-content: start; }
 .spell-info p { margin: 0; }
 .spellbook p { white-space: pre-line; }
-#detail-map-dialog { width: min(900px, calc(100% - 24px)); max-height: calc(100% - 24px); padding: 0; border: 1px solid var(--edge); border-radius: 8px; background: var(--panel); color: inherit; }
-#detail-map-dialog::backdrop { background: rgb(0 0 0 / 65%); }
-html:has(#detail-map-dialog[open]) { overflow: hidden; }
-#detail-map-dialog .map-modal { width: 100%; position: relative; }
-#detail-map-dialog .close-btn { position: absolute; top: 6px; right: 8px; cursor: pointer; font-size: 1.25rem; }
-.map-status { padding: 1rem; }
-.quest-flow summary { cursor: pointer; color: #ffce77; padding-block: 6px; }
-.quest-flow ol { padding-left: 1.5rem; }
-.quest-flow li { margin-block: .7rem; }
 .methods { list-style: none; margin: 0; padding: 0; }
 .method { min-width: 0; padding: 12px 14px; background: #282828; border-radius: 6px; }
 .badge { display: table; color: var(--muted); font-size: .78rem; margin-bottom: 4px; }
@@ -125,49 +116,49 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
       <li class="method">
         <span class="badge">野怪</span>
         <span style="color:#ffffff">中拉诺西亚 (x:23, y:21) - 哥布林鱼师、哥布林赌徒 <sup>Lv.5</sup></span>
-        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%8A%95%E5%BC%B9&amp;action=11396&amp;method=0&amp;map=encounter">查看野怪位置</a>
+        <a href="/blue-mage/?search=%E6%8A%95%E5%BC%B9&amp;action=11396&amp;method=0&amp;map=encounter">查看野怪位置</a>
         
       </li>
       <li class="method">
         <span class="badge">野怪</span>
         <span style="color:#ffffff">西萨纳兰 (x:19, y:26) - 哥布林劫匪 <sup>Lv.8</sup></span>
-        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%8A%95%E5%BC%B9&amp;action=11396&amp;method=1&amp;map=encounter">查看野怪位置</a>
+        <a href="/blue-mage/?search=%E6%8A%95%E5%BC%B9&amp;action=11396&amp;method=1&amp;map=encounter">查看野怪位置</a>
         
       </li>
       <li class="method">
         <span class="badge">野怪</span>
         <span style="color:#ffffff">西拉诺西亚 (x:27, y:23) - 哥布林猎手 <sup>Lv.18</sup></span>
-        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%8A%95%E5%BC%B9&amp;action=11396&amp;method=2&amp;map=encounter">查看野怪位置</a>
+        <a href="/blue-mage/?search=%E6%8A%95%E5%BC%B9&amp;action=11396&amp;method=2&amp;map=encounter">查看野怪位置</a>
         
       </li>
       <li class="method">
         <span class="badge">野怪</span>
         <span style="color:#ffffff">黑衣森林东部林区 (x:11, y:28) - 哥布林猎手 <sup>Lv.11</sup></span>
-        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%8A%95%E5%BC%B9&amp;action=11396&amp;method=3&amp;map=encounter">查看野怪位置</a>
+        <a href="/blue-mage/?search=%E6%8A%95%E5%BC%B9&amp;action=11396&amp;method=3&amp;map=encounter">查看野怪位置</a>
         
       </li>
       <li class="method">
         <span class="badge">野怪</span>
         <span style="color:#ffffff">黑衣森林南部林区 (x:28, y:21) - 哥布林暴徒 <sup>Lv.28</sup></span>
-        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%8A%95%E5%BC%B9&amp;action=11396&amp;method=4&amp;map=encounter">查看野怪位置</a>
+        <a href="/blue-mage/?search=%E6%8A%95%E5%BC%B9&amp;action=11396&amp;method=4&amp;map=encounter">查看野怪位置</a>
         
       </li>
       <li class="method">
         <span class="badge">野怪</span>
         <span style="color:#ffffff">龙堡内陆低地 (x:32.8, y:23.3) - 哥布林滑翔兵 <sup>Lv.58</sup></span>
-        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%8A%95%E5%BC%B9&amp;action=11396&amp;method=5&amp;map=encounter">查看野怪位置</a>
+        <a href="/blue-mage/?search=%E6%8A%95%E5%BC%B9&amp;action=11396&amp;method=5&amp;map=encounter">查看野怪位置</a>
         
       </li>
       <li class="method">
         <span class="badge">迷宫</span>
         <span style="color:#ffffff">纷争要地布雷福洛克斯野营地 - 青蓝之手滑翔兵 <sup>Lv.50</sup></span>
-        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%8A%95%E5%BC%B9&amp;action=11396&amp;method=6&amp;map=quest">任务接取 · 再次陷入困境的盟友 · 布鲁兹恩古 · 摩杜纳 (X:22.2, Y:8.8)</a><details class="quest-flow"><summary>解锁流程</summary><ol><li><small>主线进度要求</small> 任务名称：超越幻想，究极神兵<div>开始NPC：劳班</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%8A%95%E5%BC%B9&amp;action=11396&amp;method=6&amp;questStep=70058">北萨纳兰 (X:15.6, Y:17) · 地图</a></li><li><small>副本解锁任务</small> 任务名称：再次陷入困境的盟友<div>开始NPC：布鲁兹恩古</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%8A%95%E5%BC%B9&amp;action=11396&amp;method=6&amp;questStep=66947">摩杜纳 (X:22.2, Y:8.8) · 地图</a></li></ol></details>
+        <a href="/blue-mage/?search=%E6%8A%95%E5%BC%B9&amp;action=11396&amp;method=6&amp;map=quest">任务接取 · 再次陷入困境的盟友 · 布鲁兹恩古 · 摩杜纳 (X:22.2, Y:8.8)</a>
         <p class="note">2号boss无限刷，boss之前同名怪不会使用该技能</p>
       </li>
       <li class="method">
         <span class="badge">怪物狩猎</span>
         <span style="color:#ca3a3a">龙堡内陆低地 [A] - 机工兵 斯利普金克斯 <sup>Lv.60</sup></span>
-        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%8A%95%E5%BC%B9&amp;action=11396&amp;method=7&amp;map=encounter">查看刷新点（16）</a>
+        <a href="/blue-mage/?search=%E6%8A%95%E5%BC%B9&amp;action=11396&amp;method=7&amp;map=encounter">查看刷新点（16）</a>
         
       </li>
       <li class="method">
@@ -202,10 +193,5 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
 <p class="meta">青魔法来源查询 · 构建于 2026-12-05 · 游戏数据来源：最终幻想14</p>
 </footer>
 </main>
-<dialog id="detail-map-dialog" aria-label="技能获取地点地图">
-  <div class="map-status"><span role="status">地图加载中…</span> <button type="button" autofocus>关闭</button></div>
-  <div class="map-host"></div>
-</dialog>
-<script type="module" src="/blue-mage/assets/detail-map.5b1a0010.js"></script>
 </body>
 </html>

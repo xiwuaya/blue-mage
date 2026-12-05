@@ -58,15 +58,6 @@ h2 { margin: 0 0 12px; font-size: 1.1rem; }
 .spell-info { min-width: 0; align-content: start; }
 .spell-info p { margin: 0; }
 .spellbook p { white-space: pre-line; }
-#detail-map-dialog { width: min(900px, calc(100% - 24px)); max-height: calc(100% - 24px); padding: 0; border: 1px solid var(--edge); border-radius: 8px; background: var(--panel); color: inherit; }
-#detail-map-dialog::backdrop { background: rgb(0 0 0 / 65%); }
-html:has(#detail-map-dialog[open]) { overflow: hidden; }
-#detail-map-dialog .map-modal { width: 100%; position: relative; }
-#detail-map-dialog .close-btn { position: absolute; top: 6px; right: 8px; cursor: pointer; font-size: 1.25rem; }
-.map-status { padding: 1rem; }
-.quest-flow summary { cursor: pointer; color: #ffce77; padding-block: 6px; }
-.quest-flow ol { padding-left: 1.5rem; }
-.quest-flow li { margin-block: .7rem; }
 .methods { list-style: none; margin: 0; padding: 0; }
 .method { min-width: 0; padding: 12px 14px; background: #282828; border-radius: 6px; }
 .badge { display: table; color: var(--muted); font-size: .78rem; margin-bottom: 4px; }
@@ -125,19 +116,19 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
       <li class="method">
         <span class="badge">大型任务</span>
         <span style="color:#ffffff">巴哈姆特大迷宫 邂逅之章1 - 自卫系统 <sup>Lv.50</sup></span>
-        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E9%AB%98%E5%8E%8B%E7%94%B5%E6%B5%81&amp;action=11387&amp;method=0&amp;map=quest">任务接取 · 蛮神苏醒 · 于里昂热 · 沙之家 (X:6.1, Y:5)</a><details class="quest-flow"><summary>解锁流程</summary><ol><li><small>主线进度要求</small> 任务名称：超越幻想，究极神兵<div>开始NPC：劳班</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E9%AB%98%E5%8E%8B%E7%94%B5%E6%B5%81&amp;action=11387&amp;method=0&amp;questStep=70058">北萨纳兰 (X:15.6, Y:17) · 地图</a></li><li><small>支线任务</small> 任务名称：蛮神的真正力量<div>开始NPC：敏菲利亚</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E9%AB%98%E5%8E%8B%E7%94%B5%E6%B5%81&amp;action=11387&amp;method=0&amp;questStep=66583">沙之家 (X:6.9, Y:6.1) · 地图</a></li><li><small>支线任务</small> 任务名称：火神伊弗利特重现世间<div>开始NPC：桑克瑞德</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E9%AB%98%E5%8E%8B%E7%94%B5%E6%B5%81&amp;action=11387&amp;method=0&amp;questStep=66584">沙之家 (X:6.2, Y:5.1) · 地图</a></li><li><small>支线任务</small> 任务名称：风神迦楼罗重现世间<div>开始NPC：帕帕力莫</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E9%AB%98%E5%8E%8B%E7%94%B5%E6%B5%81&amp;action=11387&amp;method=0&amp;questStep=66693">沙之家 (X:6.1, Y:5.1) · 地图</a></li><li><small>支线任务</small> 任务名称：土神泰坦重现世间<div>开始NPC：雅·修特拉</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E9%AB%98%E5%8E%8B%E7%94%B5%E6%B5%81&amp;action=11387&amp;method=0&amp;questStep=66694">沙之家 (X:6.1, Y:5.2) · 地图</a></li><li><small>副本解锁任务</small> 任务名称：蛮神苏醒<div>开始NPC：于里昂热</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E9%AB%98%E5%8E%8B%E7%94%B5%E6%B5%81&amp;action=11387&amp;method=0&amp;questStep=66695">沙之家 (X:6.1, Y:5) · 地图</a></li></ol></details>
+        <a href="/blue-mage/?search=%E9%AB%98%E5%8E%8B%E7%94%B5%E6%B5%81&amp;action=11387&amp;method=0&amp;map=quest">任务接取 · 蛮神苏醒 · 于里昂热 · 沙之家 (X:6.1, Y:5)</a>
         
       </li>
       <li class="method">
         <span class="badge">大型任务</span>
         <span style="color:#ffffff">巴哈姆特大迷宫 邂逅之章2 - 监视/净化/防卫/焚烧/迎击/防疫/自卫系统 <sup>Lv.50</sup></span>
-        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E9%AB%98%E5%8E%8B%E7%94%B5%E6%B5%81&amp;action=11387&amp;method=1&amp;map=quest">任务接取 · 蛮神苏醒 · 于里昂热 · 沙之家 (X:6.1, Y:5)</a><details class="quest-flow"><summary>解锁流程</summary><ol><li><small>主线进度要求</small> 任务名称：超越幻想，究极神兵<div>开始NPC：劳班</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E9%AB%98%E5%8E%8B%E7%94%B5%E6%B5%81&amp;action=11387&amp;method=1&amp;questStep=70058">北萨纳兰 (X:15.6, Y:17) · 地图</a></li><li><small>支线任务</small> 任务名称：蛮神的真正力量<div>开始NPC：敏菲利亚</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E9%AB%98%E5%8E%8B%E7%94%B5%E6%B5%81&amp;action=11387&amp;method=1&amp;questStep=66583">沙之家 (X:6.9, Y:6.1) · 地图</a></li><li><small>支线任务</small> 任务名称：火神伊弗利特重现世间<div>开始NPC：桑克瑞德</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E9%AB%98%E5%8E%8B%E7%94%B5%E6%B5%81&amp;action=11387&amp;method=1&amp;questStep=66584">沙之家 (X:6.2, Y:5.1) · 地图</a></li><li><small>支线任务</small> 任务名称：风神迦楼罗重现世间<div>开始NPC：帕帕力莫</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E9%AB%98%E5%8E%8B%E7%94%B5%E6%B5%81&amp;action=11387&amp;method=1&amp;questStep=66693">沙之家 (X:6.1, Y:5.1) · 地图</a></li><li><small>支线任务</small> 任务名称：土神泰坦重现世间<div>开始NPC：雅·修特拉</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E9%AB%98%E5%8E%8B%E7%94%B5%E6%B5%81&amp;action=11387&amp;method=1&amp;questStep=66694">沙之家 (X:6.1, Y:5.2) · 地图</a></li><li><small>副本解锁任务</small> 任务名称：蛮神苏醒<div>开始NPC：于里昂热</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E9%AB%98%E5%8E%8B%E7%94%B5%E6%B5%81&amp;action=11387&amp;method=1&amp;questStep=66695">沙之家 (X:6.1, Y:5) · 地图</a></li></ol></details>
+        <a href="/blue-mage/?search=%E9%AB%98%E5%8E%8B%E7%94%B5%E6%B5%81&amp;action=11387&amp;method=1&amp;map=quest">任务接取 · 蛮神苏醒 · 于里昂热 · 沙之家 (X:6.1, Y:5)</a>
         
       </li>
       <li class="method">
         <span class="badge">假面狂欢</span>
         <span style="color:#ffffff">假面狂欢15 - 斗兽系统 <sup>Lv.50</sup></span>
-        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E9%AB%98%E5%8E%8B%E7%94%B5%E6%B5%81&amp;action=11387&amp;method=2&amp;map=quest">任务接取 · 第二代蓝色假面 · 泪男子拉图加 · 乌尔达哈来生回廊 · 来生回廊 (X:12.5, Y:13)</a><details class="quest-flow"><summary>解锁流程</summary><ol><li><small>主线进度要求</small> 任务名称：超越幻想，究极神兵<div>开始NPC：劳班</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E9%AB%98%E5%8E%8B%E7%94%B5%E6%B5%81&amp;action=11387&amp;method=2&amp;questStep=70058">北萨纳兰 (X:15.6, Y:17) · 地图</a></li><li><small>支线任务</small> 任务名称：自称青魔法师的男人<div>开始NPC：认真的警备兵</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E9%AB%98%E5%8E%8B%E7%94%B5%E6%B5%81&amp;action=11387&amp;method=2&amp;questStep=68728">利姆萨·罗敏萨下层甲板 (X:10, Y:11) · 地图</a></li><li><small>支线任务</small> 任务名称：蓝色假面诞生<div>开始NPC：马丁</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E9%AB%98%E5%8E%8B%E7%94%B5%E6%B5%81&amp;action=11387&amp;method=2&amp;questStep=68729">拉诺西亚低地 (X:19.4, Y:36.5) · 地图</a></li><li><small>支线任务</small> 任务名称：青出于蓝<div>开始NPC：马丁</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E9%AB%98%E5%8E%8B%E7%94%B5%E6%B5%81&amp;action=11387&amp;method=2&amp;questStep=68730">乌尔达哈来生回廊 (X:12.5, Y:13) · 地图</a></li><li><small>支线任务</small> 任务名称：青色吐息<div>开始NPC：马丁</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E9%AB%98%E5%8E%8B%E7%94%B5%E6%B5%81&amp;action=11387&amp;method=2&amp;questStep=68731">乌尔达哈来生回廊 (X:12.5, Y:13) · 地图</a></li><li><small>支线任务</small> 任务名称：青云之志<div>开始NPC：马丁</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E9%AB%98%E5%8E%8B%E7%94%B5%E6%B5%81&amp;action=11387&amp;method=2&amp;questStep=68732">乌尔达哈来生回廊 (X:12.5, Y:13) · 地图</a></li><li><small>支线任务</small> 任务名称：青天霹雳<div>开始NPC：泪男子拉图加</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E9%AB%98%E5%8E%8B%E7%94%B5%E6%B5%81&amp;action=11387&amp;method=2&amp;questStep=68733">乌尔达哈来生回廊 (X:12.5, Y:13) · 地图</a></li><li><small>副本解锁任务</small> 任务名称：第二代蓝色假面<div>开始NPC：泪男子拉图加</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E9%AB%98%E5%8E%8B%E7%94%B5%E6%B5%81&amp;action=11387&amp;method=2&amp;questStep=68734">乌尔达哈来生回廊 (X:12.5, Y:13) · 地图</a></li></ol></details>
+        <a href="/blue-mage/?search=%E9%AB%98%E5%8E%8B%E7%94%B5%E6%B5%81&amp;action=11387&amp;method=2&amp;map=quest">任务接取 · 第二代蓝色假面 · 泪男子拉图加 · 乌尔达哈来生回廊 · 来生回廊 (X:12.5, Y:13)</a>
         
       </li>
 </ol>
@@ -172,10 +163,5 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
 <p class="meta">青魔法来源查询 · 构建于 2026-12-05 · 游戏数据来源：最终幻想14</p>
 </footer>
 </main>
-<dialog id="detail-map-dialog" aria-label="技能获取地点地图">
-  <div class="map-status"><span role="status">地图加载中…</span> <button type="button" autofocus>关闭</button></div>
-  <div class="map-host"></div>
-</dialog>
-<script type="module" src="/blue-mage/assets/detail-map.5b1a0010.js"></script>
 </body>
 </html>

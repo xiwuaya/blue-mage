@@ -58,15 +58,6 @@ h2 { margin: 0 0 12px; font-size: 1.1rem; }
 .spell-info { min-width: 0; align-content: start; }
 .spell-info p { margin: 0; }
 .spellbook p { white-space: pre-line; }
-#detail-map-dialog { width: min(900px, calc(100% - 24px)); max-height: calc(100% - 24px); padding: 0; border: 1px solid var(--edge); border-radius: 8px; background: var(--panel); color: inherit; }
-#detail-map-dialog::backdrop { background: rgb(0 0 0 / 65%); }
-html:has(#detail-map-dialog[open]) { overflow: hidden; }
-#detail-map-dialog .map-modal { width: 100%; position: relative; }
-#detail-map-dialog .close-btn { position: absolute; top: 6px; right: 8px; cursor: pointer; font-size: 1.25rem; }
-.map-status { padding: 1rem; }
-.quest-flow summary { cursor: pointer; color: #ffce77; padding-block: 6px; }
-.quest-flow ol { padding-left: 1.5rem; }
-.quest-flow li { margin-block: .7rem; }
 .methods { list-style: none; margin: 0; padding: 0; }
 .method { min-width: 0; padding: 12px 14px; background: #282828; border-radius: 6px; }
 .badge { display: table; color: var(--muted); font-size: .78rem; margin-bottom: 4px; }
@@ -125,79 +116,79 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
       <li class="method">
         <span class="badge">危命任务</span>
         <span style="color:#ffffff">拉诺西亚低地 - 蛙蛙子 - 杖蟾蜍 <sup>Lv.2</sup></span>
-        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%BB%91%E8%88%8C&amp;action=11412&amp;method=0&amp;map=encounter">查看刷新点（1）</a>
+        <a href="/blue-mage/?search=%E6%BB%91%E8%88%8C&amp;action=11412&amp;method=0&amp;map=encounter">查看刷新点（1）</a>
         
       </li>
       <li class="method">
         <span class="badge">怪物狩猎</span>
         <span style="color:#ca3a3a">拉诺西亚低地 [S] - 咕尔呱洛斯 <sup>Lv.50</sup></span>
-        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%BB%91%E8%88%8C&amp;action=11412&amp;method=1&amp;map=encounter">查看刷新点（20）</a>
+        <a href="/blue-mage/?search=%E6%BB%91%E8%88%8C&amp;action=11412&amp;method=1&amp;map=encounter">查看刷新点（20）</a>
         
       </li>
       <li class="method">
         <span class="badge">野怪</span>
         <span style="color:#ffffff">西萨纳兰 (x:23, y:23) - 沙蟾蜍 <sup>Lv.9</sup></span>
-        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%BB%91%E8%88%8C&amp;action=11412&amp;method=2&amp;map=encounter">查看野怪位置</a>
+        <a href="/blue-mage/?search=%E6%BB%91%E8%88%8C&amp;action=11412&amp;method=2&amp;map=encounter">查看野怪位置</a>
         
       </li>
       <li class="method">
         <span class="badge">野怪</span>
         <span style="color:#ffffff">中萨纳兰 (x:27, y:19) - 毒蟾蜍 <sup>Lv.14</sup></span>
-        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%BB%91%E8%88%8C&amp;action=11412&amp;method=3&amp;map=encounter">查看野怪位置</a>
+        <a href="/blue-mage/?search=%E6%BB%91%E8%88%8C&amp;action=11412&amp;method=3&amp;map=encounter">查看野怪位置</a>
         
       </li>
       <li class="method">
         <span class="badge">野怪</span>
         <span style="color:#ffff00">西萨纳兰 (x:15, y:7) - 痴笑巨蟾蜍 <sup>Lv.24</sup></span>
-        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%BB%91%E8%88%8C&amp;action=11412&amp;method=4&amp;map=encounter">查看野怪位置</a>
+        <a href="/blue-mage/?search=%E6%BB%91%E8%88%8C&amp;action=11412&amp;method=4&amp;map=encounter">查看野怪位置</a>
         
       </li>
       <li class="method">
         <span class="badge">野怪</span>
         <span style="color:#ffffff">东拉诺西亚 (x:17, y:27) - 巨蟾蜍 <sup>Lv.33</sup></span>
-        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%BB%91%E8%88%8C&amp;action=11412&amp;method=5&amp;map=encounter">查看野怪位置</a>
+        <a href="/blue-mage/?search=%E6%BB%91%E8%88%8C&amp;action=11412&amp;method=5&amp;map=encounter">查看野怪位置</a>
         
       </li>
       <li class="method">
         <span class="badge">野怪</span>
         <span style="color:#ffffff">黑衣森林东部林区 (x:26, y:18) - 梦蟾蜍 <sup>Lv.46</sup></span>
-        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%BB%91%E8%88%8C&amp;action=11412&amp;method=6&amp;map=encounter">查看野怪位置</a>
+        <a href="/blue-mage/?search=%E6%BB%91%E8%88%8C&amp;action=11412&amp;method=6&amp;map=encounter">查看野怪位置</a>
         
       </li>
       <li class="method">
         <span class="badge">野怪</span>
         <span style="color:#ffffff">珂露西亚岛 (x:24.2, y:18.3) - 山地鬣蜥 <sup>Lv.78</sup></span>
-        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%BB%91%E8%88%8C&amp;action=11412&amp;method=7&amp;map=encounter">查看野怪位置</a>
+        <a href="/blue-mage/?search=%E6%BB%91%E8%88%8C&amp;action=11412&amp;method=7&amp;map=encounter">查看野怪位置</a>
         
       </li>
       <li class="method">
         <span class="badge">迷宫</span>
         <span style="color:#ffffff">骚乱坑道铜铃铜山 - 铜铃夜蟾蜍 <sup>Lv.50</sup></span>
-        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%BB%91%E8%88%8C&amp;action=11412&amp;method=8&amp;map=quest">任务接取 · 逝于铜铃铜山 · 修古伯特 · 摩杜纳 (X:22, Y:8.8)</a><details class="quest-flow"><summary>解锁流程</summary><ol><li><small>主线进度要求</small> 任务名称：超越幻想，究极神兵<div>开始NPC：劳班</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%BB%91%E8%88%8C&amp;action=11412&amp;method=8&amp;questStep=70058">北萨纳兰 (X:15.6, Y:17) · 地图</a></li><li><small>副本解锁任务</small> 任务名称：逝于铜铃铜山<div>开始NPC：修古伯特</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%BB%91%E8%88%8C&amp;action=11412&amp;method=8&amp;questStep=66752">摩杜纳 (X:22, Y:8.8) · 地图</a></li></ol></details>
+        <a href="/blue-mage/?search=%E6%BB%91%E8%88%8C&amp;action=11412&amp;method=8&amp;map=quest">任务接取 · 逝于铜铃铜山 · 修古伯特 · 摩杜纳 (X:22, Y:8.8)</a>
         <p class="note">2号boss后2体</p>
       </li>
       <li class="method">
         <span class="badge">迷宫</span>
         <span style="color:#ffffff">幻龙残骸密约之塔 - 战舰夜蟾蜍 <sup>Lv.50</sup></span>
-        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%BB%91%E8%88%8C&amp;action=11412&amp;method=9&amp;map=quest">任务接取 · 前往密约之塔 · 塔塔露 · 石之家 (X:6.1, Y:6)</a>
+        <a href="/blue-mage/?search=%E6%BB%91%E8%88%8C&amp;action=11412&amp;method=9&amp;map=quest">任务接取 · 前往密约之塔 · 塔塔露 · 石之家 (X:6.1, Y:6)</a>
         <p class="note">开场1体</p>
       </li>
       <li class="method">
         <span class="badge">迷宫</span>
         <span style="color:#ffffff">山中战线泽梅尔要塞 - 韧骨夜蟾 <sup>Lv.44</sup></span>
-        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%BB%91%E8%88%8C&amp;action=11412&amp;method=10&amp;map=quest">任务接取 · 调查泽梅尔要塞 · 卡里洛 · 库尔札斯中央高地 (X:24.8, Y:28.9)</a><details class="quest-flow"><summary>解锁流程</summary><ol><li><small>副本解锁任务</small> 任务名称：调查泽梅尔要塞<div>无前置任务</div><div>开始NPC：卡里洛</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%BB%91%E8%88%8C&amp;action=11412&amp;method=10&amp;questStep=66515">库尔札斯中央高地 (X:24.8, Y:28.9) · 地图</a></li></ol></details>
+        <a href="/blue-mage/?search=%E6%BB%91%E8%88%8C&amp;action=11412&amp;method=10&amp;map=quest">任务接取 · 调查泽梅尔要塞 · 卡里洛 · 库尔札斯中央高地 (X:24.8, Y:28.9)</a>
         <p class="note">1号boss后3体</p>
       </li>
       <li class="method">
         <span class="badge">迷宫</span>
         <span style="color:#ca3a3a">毒雾洞黄金谷 - 地底夜蟾蜍 <sup>Lv.47</sup></span>
-        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%BB%91%E8%88%8C&amp;action=11412&amp;method=11&amp;map=quest">任务接取 · 黄金之谷 · 奈德里克·艾恩哈特 · 西萨纳兰 (X:12, Y:14.4)</a><details class="quest-flow"><summary>解锁流程</summary><ol><li><small>副本解锁任务</small> 任务名称：黄金之谷<div>无前置任务</div><div>开始NPC：奈德里克·艾恩哈特</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%BB%91%E8%88%8C&amp;action=11412&amp;method=11&amp;questStep=66550">西萨纳兰 (X:12, Y:14.4) · 地图</a></li></ol></details>
+        <a href="/blue-mage/?search=%E6%BB%91%E8%88%8C&amp;action=11412&amp;method=11&amp;map=quest">任务接取 · 黄金之谷 · 奈德里克·艾恩哈特 · 西萨纳兰 (X:12, Y:14.4)</a>
         <p class="note">BOSS #1前两只。副本已修改，待验证</p>
       </li>
       <li class="method">
         <span class="badge">迷宫</span>
         <span style="color:#ffffff">武装圣域放浪神古神殿 - 犀蜴饲料 <sup>Lv.50</sup></span>
-        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%BB%91%E8%88%8C&amp;action=11412&amp;method=12&amp;map=quest">任务接取 · 血染古神殿 · 布鲁兹恩古 · 摩杜纳 (X:22.2, Y:8.8)</a><details class="quest-flow"><summary>解锁流程</summary><ol><li><small>主线进度要求</small> 任务名称：超越幻想，究极神兵<div>开始NPC：劳班</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%BB%91%E8%88%8C&amp;action=11412&amp;method=12&amp;questStep=70058">北萨纳兰 (X:15.6, Y:17) · 地图</a></li><li><small>副本解锁任务</small> 任务名称：血染古神殿<div>开始NPC：布鲁兹恩古</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%BB%91%E8%88%8C&amp;action=11412&amp;method=12&amp;questStep=65967">摩杜纳 (X:22.2, Y:8.8) · 地图</a></li></ol></details>
+        <a href="/blue-mage/?search=%E6%BB%91%E8%88%8C&amp;action=11412&amp;method=12&amp;map=quest">任务接取 · 血染古神殿 · 布鲁兹恩古 · 摩杜纳 (X:22.2, Y:8.8)</a>
         <p class="note">2号boss后打完粘液怪1体</p>
       </li>
 </ol>
@@ -224,10 +215,5 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
 <p class="meta">青魔法来源查询 · 构建于 2026-12-05 · 游戏数据来源：最终幻想14</p>
 </footer>
 </main>
-<dialog id="detail-map-dialog" aria-label="技能获取地点地图">
-  <div class="map-status"><span role="status">地图加载中…</span> <button type="button" autofocus>关闭</button></div>
-  <div class="map-host"></div>
-</dialog>
-<script type="module" src="/blue-mage/assets/detail-map.5b1a0010.js"></script>
 </body>
 </html>

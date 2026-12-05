@@ -58,15 +58,6 @@ h2 { margin: 0 0 12px; font-size: 1.1rem; }
 .spell-info { min-width: 0; align-content: start; }
 .spell-info p { margin: 0; }
 .spellbook p { white-space: pre-line; }
-#detail-map-dialog { width: min(900px, calc(100% - 24px)); max-height: calc(100% - 24px); padding: 0; border: 1px solid var(--edge); border-radius: 8px; background: var(--panel); color: inherit; }
-#detail-map-dialog::backdrop { background: rgb(0 0 0 / 65%); }
-html:has(#detail-map-dialog[open]) { overflow: hidden; }
-#detail-map-dialog .map-modal { width: 100%; position: relative; }
-#detail-map-dialog .close-btn { position: absolute; top: 6px; right: 8px; cursor: pointer; font-size: 1.25rem; }
-.map-status { padding: 1rem; }
-.quest-flow summary { cursor: pointer; color: #ffce77; padding-block: 6px; }
-.quest-flow ol { padding-left: 1.5rem; }
-.quest-flow li { margin-block: .7rem; }
 .methods { list-style: none; margin: 0; padding: 0; }
 .method { min-width: 0; padding: 12px 14px; background: #282828; border-radius: 6px; }
 .badge { display: table; color: var(--muted); font-size: .78rem; margin-bottom: 4px; }
@@ -125,13 +116,13 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
       <li class="method">
         <span class="badge">野怪</span>
         <span style="color:#ffff00">基拉巴尼亚湖区 (x:22, y:22) - 陀鲁婆 <sup>Lv.69</sup></span>
-        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E4%BB%A5%E5%A4%AA%E7%81%AB%E8%8A%B1&amp;action=23281&amp;method=0&amp;map=encounter">查看野怪位置</a>
+        <a href="/blue-mage/?search=%E4%BB%A5%E5%A4%AA%E7%81%AB%E8%8A%B1&amp;action=23281&amp;method=0&amp;map=encounter">查看野怪位置</a>
         <p class="note">必定学会。原因未知</p>
       </li>
       <li class="method">
         <span class="badge">怪物狩猎</span>
         <span style="color:#ffffff">基拉巴尼亚湖区 [A] - 泛光晶体 <sup>Lv.70</sup></span>
-        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E4%BB%A5%E5%A4%AA%E7%81%AB%E8%8A%B1&amp;action=23281&amp;method=1&amp;map=encounter">查看刷新点（10）</a>
+        <a href="/blue-mage/?search=%E4%BB%A5%E5%A4%AA%E7%81%AB%E8%8A%B1&amp;action=23281&amp;method=1&amp;map=encounter">查看刷新点（10）</a>
         
       </li>
       <li class="method">
@@ -149,13 +140,13 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
       <li class="method">
         <span class="badge">危命任务</span>
         <span style="color:#ca3a3a">迷津 - 晶心冻魄 - 簇生陀鲁婆 <sup>Lv.85</sup></span>
-        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E4%BB%A5%E5%A4%AA%E7%81%AB%E8%8A%B1&amp;action=23281&amp;method=4&amp;map=encounter">查看刷新点（1）</a>
+        <a href="/blue-mage/?search=%E4%BB%A5%E5%A4%AA%E7%81%AB%E8%8A%B1&amp;action=23281&amp;method=4&amp;map=encounter">查看刷新点（1）</a>
         
       </li>
       <li class="method">
         <span class="badge">迷宫</span>
         <span style="color:#666">间歇灵泉哈姆岛 - 哈姆迷失者 <sup>Lv.90</sup></span>
-        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E4%BB%A5%E5%A4%AA%E7%81%AB%E8%8A%B1&amp;action=23281&amp;method=5&amp;map=quest">任务接取 · 打开昏暗之门前的准备 · 于里昂热 · 埃斯蒂尼安的房间 (X:3.6, Y:3.6)</a>
+        <a href="/blue-mage/?search=%E4%BB%A5%E5%A4%AA%E7%81%AB%E8%8A%B1&amp;action=23281&amp;method=5&amp;map=quest">任务接取 · 打开昏暗之门前的准备 · 于里昂热 · 埃斯蒂尼安的房间 (X:3.6, Y:3.6)</a>
         <p class="note">无法挑战</p>
       </li>
 </ol>
@@ -172,10 +163,5 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
 <p class="meta">青魔法来源查询 · 构建于 2026-12-05 · 游戏数据来源：最终幻想14</p>
 </footer>
 </main>
-<dialog id="detail-map-dialog" aria-label="技能获取地点地图">
-  <div class="map-status"><span role="status">地图加载中…</span> <button type="button" autofocus>关闭</button></div>
-  <div class="map-host"></div>
-</dialog>
-<script type="module" src="/blue-mage/assets/detail-map.5b1a0010.js"></script>
 </body>
 </html>
