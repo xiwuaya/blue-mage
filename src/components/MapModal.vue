@@ -3,7 +3,7 @@
 import "leaflet/dist/leaflet.css";
 import "@thewakingsands/eorzea-interactive-map/dist/map.css";
 
-import { ref, watch, nextTick } from "vue";
+import { ref, watch, nextTick, onBeforeUnmount } from "vue";
 import type { ComponentPublicInstance } from "vue";
 import type { EorzeaMapInstance } from "@thewakingsands/eorzea-interactive-map";
 import { resolveMapKey } from "@/lib/map";
@@ -11,6 +11,7 @@ import type { MethodMapTarget } from "@/lib/spell";
 
 const props = defineProps<{
   show: boolean;
+  inline?: boolean;
   spellName: string;
   method: MethodMapTarget;
 }>();
@@ -123,6 +124,11 @@ async function openMap() {
   }
 }
 
+onBeforeUnmount(() => {
+  runToken++;
+  destroyMap();
+});
+
 function handleClose() {
   // 自增 token，让进行中的异步流程失效
   runToken++;
@@ -145,7 +151,7 @@ watch(
 </script>
 
 <template>
-  <Teleport to="body">
+  <Teleport to="body" :disabled="inline">
     <Transition name="fade">
       <div v-if="show" class="modal-backdrop" @click.self="handleClose">
         <div class="modal-content map-modal">

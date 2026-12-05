@@ -52,6 +52,18 @@ function stripPrerenderPlaceholders(): Plugin {
 // CJS 模板模块（tools/ 下脚本共用），esbuild 打包 config 时会一并内联
 const spellPageTemplate = require("./tools/pagegen/spell-page-template.js");
 
+function detailMapEntry(): Plugin {
+  return {
+    name: "detail-map-entry",
+    apply: "build",
+    config(config) {
+      if (!config.build?.ssr) {
+        return { build: { rollupOptions: { input: { index: "index.html", "detail-map": "src/detail-map.ts" } } } };
+      }
+    },
+  };
+}
+
 /**
  * dev 服务器按需渲染技能详情页。
  *
@@ -87,6 +99,7 @@ function spellPagesInDev(): Plugin {
         const html = spellPageTemplate.renderSpellPage({
           ...ctx,
           base,
+          mapScript: `${base}src/detail-map.ts`,
           resolveIcon: (name: string) => `${base}src/assets/icons/spells/${name}`,
         });
         res.setHeader("Content-Type", "text/html; charset=utf-8");
@@ -99,7 +112,7 @@ function spellPagesInDev(): Plugin {
 // https://vitejs.dev/config/
 export default defineConfig({
   base: "/",
-  plugins: [vue(), injectCanonical(), stripPrerenderPlaceholders(), spellPagesInDev()],
+  plugins: [vue(), injectCanonical(), stripPrerenderPlaceholders(), spellPagesInDev(), detailMapEntry()],
   resolve: {
     alias: {
       "@": fileURLToPath(new URL("./src", import.meta.url)),

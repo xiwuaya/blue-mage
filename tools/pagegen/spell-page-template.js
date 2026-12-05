@@ -98,6 +98,24 @@ function methodColor(m) {
 }
 
 const dutyUnlocks = require("../data/duty-unlocks.json");
+const questFlows = require("../data/quest-flows.json");
+
+function questFlowDetails(pickup, url) {
+  const steps = !pickup?.mainScenario && questFlows.flows[pickup?.questId];
+  if (!steps) return "";
+  const nodes = questFlows.nodes;
+  const alternatives = new Set(steps.flatMap(id => nodes[id].join === "any" ? nodes[id].parents : []));
+  const items = steps.map(id => {
+    const q = nodes[id];
+    const role = id === pickup.questId ? "副本解锁任务" : q.main ? "主线进度要求" :
+      alternatives.has(id) ? "备选前置" : q.parents.length ? "支线任务" : "从这里开始";
+    const condition = q.parents.length > 1 ? `<div>${q.join === "any" ? "完成其一" : "均需完成"}：${q.parents.map(p => `第${steps.indexOf(p) + 1}步「${esc(nodes[p].name)}」`).join("、")}</div>` : "";
+    const map = q.position ? `<a data-detail-map aria-haspopup="dialog" href="${esc(url)}&amp;questStep=${id}">${esc(q.map)} (X:${esc(q.position[0])}, Y:${esc(q.position[1])}) · 地图</a>` : "";
+    return `<li><small>${role}</small> 任务名称：${esc(q.name)}${steps.length === 1 ? "<div>无前置任务</div>" : ""}${condition}<div>开始NPC：${esc(q.npc || "资料待补充")}</div>${map}</li>`;
+  });
+  return `<details class="quest-flow"><summary>解锁流程</summary><ol>${items.join("")}</ol></details>`;
+}
+
 const fateSpawns = require("../data/fate-spawns.json");
 const huntSpawns = require("../data/hunt-spawns.json");
 
@@ -107,17 +125,17 @@ function methodMapLinks(method, url) {
   if (pickup) {
     const purpose = method.questStart || pickup.quest ? "任务接取" : "对话解锁";
     const label = [purpose, pickup.quest, pickup.npc, pickup.map].filter(Boolean).join(" · ");
-    links.push(`<a href="${esc(url)}&amp;map=quest">${esc(label)} (X:${esc(pickup.position[0])}, Y:${esc(pickup.position[1])})</a>`);
+    links.push(`<a data-detail-map aria-haspopup="dialog" href="${esc(url)}&amp;map=quest">${esc(label)} (X:${esc(pickup.position[0])}, Y:${esc(pickup.position[1])})</a>`);
   }
   if (method.type === "map" && method.position?.length >= 2) {
-    links.push(`<a href="${esc(url)}&amp;map=encounter">查看野怪位置</a>`);
+    links.push(`<a data-detail-map aria-haspopup="dialog" href="${esc(url)}&amp;map=encounter">查看野怪位置</a>`);
   }
   if (method.type === "hunt" || method.type === "fate") {
     const spawn = method.type === "fate" ? fateSpawns[method.name] : huntSpawns[method.mob];
     const count = spawn && spawn.map === method.map ? spawn.positions.length : method.position?.length >= 2 ? 1 : 0;
-    if (count) links.push(`<a href="${esc(url)}&amp;map=encounter">查看刷新点（${count}）</a>`);
+    if (count) links.push(`<a data-detail-map aria-haspopup="dialog" href="${esc(url)}&amp;map=encounter">查看刷新点（${count}）</a>`);
   }
-  return links.join(" ");
+  return links.join(" ") + questFlowDetails(pickup, url);
 }
 
 const spellbook = require("../data/spellbook.json").descriptions;
@@ -198,6 +216,15 @@ h2 { margin: 0 0 12px; font-size: 1.1rem; }
 .spell-info { min-width: 0; align-content: start; }
 .spell-info p { margin: 0; }
 .spellbook p { white-space: pre-line; }
+#detail-map-dialog { width: min(900px, calc(100% - 24px)); max-height: calc(100% - 24px); padding: 0; border: 1px solid var(--edge); border-radius: 8px; background: var(--panel); color: inherit; }
+#detail-map-dialog::backdrop { background: rgb(0 0 0 / 65%); }
+html:has(#detail-map-dialog[open]) { overflow: hidden; }
+#detail-map-dialog .map-modal { width: 100%; position: relative; }
+#detail-map-dialog .close-btn { position: absolute; top: 6px; right: 8px; cursor: pointer; font-size: 1.25rem; }
+.map-status { padding: 1rem; }
+.quest-flow summary { cursor: pointer; color: #ffce77; padding-block: 6px; }
+.quest-flow ol { padding-left: 1.5rem; }
+.quest-flow li { margin-block: .7rem; }
 .methods { list-style: none; margin: 0; padding: 0; }
 .method { min-width: 0; padding: 12px 14px; background: #282828; border-radius: 6px; }
 .badge { display: table; color: var(--muted); font-size: .78rem; margin-bottom: 4px; }
@@ -262,6 +289,7 @@ function renderSpellPage({
   prev = null,
   next = null,
   resolveIcon,
+  mapScript,
   buildDate = beijingToday(),
 }) {
   if (typeof resolveIcon !== "function") {
@@ -395,6 +423,11 @@ ${pager}
 <p class="meta">青魔法来源查询 · 构建于 ${esc(buildDate)} · 游戏数据来源：最终幻想14</p>
 </footer>
 </main>
+${mapScript && methodsHtml.includes("data-detail-map") ? `<dialog id="detail-map-dialog" aria-label="技能获取地点地图">
+  <div class="map-status"><span role="status">地图加载中…</span> <button type="button" autofocus>关闭</button></div>
+  <div class="map-host"></div>
+</dialog>
+<script type="module" src="${esc(mapScript)}"></script>` : ""}
 </body>
 </html>
 `;
