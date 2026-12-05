@@ -48,8 +48,9 @@ function role(id: number) {
         <p v-if="quests[id].parents.length > 1">
           {{ quests[id].join === 'any' ? '完成其一' : '均需完成' }}：{{ quests[id].parents.map(p => '第' + (steps.indexOf(p) + 1) + '步「' + quests[p].name + '」').join('、') }}
         </p>
-        <p>开始NPC：{{ quests[id].npc || '资料待补充' }}
-          <button v-if="quests[id].position" type="button" @click="openMap(id, $event)">{{ quests[id].map }} · 地图</button>
+        <p>开始NPC：{{ quests[id].npc || '资料待补充' }}</p>
+        <p v-if="quests[id].position">
+          <button type="button" @click="openMap(id, $event)">{{ quests[id].map }} (X:{{ quests[id].position?.[0] }}, Y:{{ quests[id].position?.[1] }}) · 地图</button>
         </p>
       </li></ol>
     </section>
