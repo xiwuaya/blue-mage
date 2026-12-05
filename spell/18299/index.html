@@ -58,6 +58,15 @@ h2 { margin: 0 0 12px; font-size: 1.1rem; }
 .spell-info { min-width: 0; align-content: start; }
 .spell-info p { margin: 0; }
 .spellbook p { white-space: pre-line; }
+#detail-map-dialog { width: min(900px, calc(100% - 24px)); max-height: calc(100% - 24px); padding: 0; border: 1px solid var(--edge); border-radius: 8px; background: var(--panel); color: inherit; }
+#detail-map-dialog::backdrop { background: rgb(0 0 0 / 65%); }
+html:has(#detail-map-dialog[open]) { overflow: hidden; }
+#detail-map-dialog .map-modal { width: 100%; position: relative; }
+#detail-map-dialog .close-btn { position: absolute; top: 6px; right: 8px; cursor: pointer; font-size: 1.25rem; }
+.map-status { padding: 1rem; }
+.quest-flow summary { cursor: pointer; color: #ffce77; padding-block: 6px; }
+.quest-flow ol { padding-left: 1.5rem; }
+.quest-flow li { margin-block: .7rem; }
 .methods { list-style: none; margin: 0; padding: 0; }
 .method { min-width: 0; padding: 12px 14px; background: #282828; border-radius: 6px; }
 .badge { display: table; color: var(--muted); font-size: .78rem; margin-bottom: 4px; }
@@ -116,31 +125,31 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
       <li class="method">
         <span class="badge">大型任务</span>
         <span style="color:#ffff00">亚历山大机神城 启动之章1 - 风暴人偶、浮士德 <sup>Lv.60</sup></span>
-        <a href="/blue-mage/?search=%E5%AF%92%E5%85%89&amp;action=18299&amp;method=0&amp;map=quest">任务接取 · 迈向毁灭 · 斯洛菲克斯 · 田园郡 (X:7.6, Y:6.6)</a>
+        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E5%AF%92%E5%85%89&amp;action=18299&amp;method=0&amp;map=quest">任务接取 · 迈向毁灭 · 斯洛菲克斯 · 田园郡 (X:7.6, Y:6.6)</a><details class="quest-flow"><summary>解锁流程</summary><ol><li><small>主线进度要求</small> 任务名称：苍穹之禁城<div>开始NPC：导航系统</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E5%AF%92%E5%85%89&amp;action=18299&amp;method=0&amp;questStep=67205">魔大陆阿济兹拉 (X:16.2, Y:22.5) · 地图</a></li><li><small>副本解锁任务</small> 任务名称：迈向毁灭<div>开始NPC：斯洛菲克斯</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E5%AF%92%E5%85%89&amp;action=18299&amp;method=0&amp;questStep=67626">田园郡 (X:7.6, Y:6.6) · 地图</a></li></ol></details>
         <p class="note">BOSS #1及其召唤的小怪</p>
       </li>
       <li class="method">
         <span class="badge">大型任务</span>
         <span style="color:#ffffff">亚历山大机神城 启动之章2 - 浮士德 <sup>Lv.60</sup></span>
-        <a href="/blue-mage/?search=%E5%AF%92%E5%85%89&amp;action=18299&amp;method=1&amp;map=quest">任务接取 · 身赴险地 · 比格斯 · 龙堡内陆低地 (X:21.8, Y:18.9)</a>
+        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E5%AF%92%E5%85%89&amp;action=18299&amp;method=1&amp;map=quest">任务接取 · 身赴险地 · 比格斯 · 龙堡内陆低地 (X:21.8, Y:18.9)</a><details class="quest-flow"><summary>解锁流程</summary><ol><li><small>主线进度要求</small> 任务名称：苍穹之禁城<div>开始NPC：导航系统</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E5%AF%92%E5%85%89&amp;action=18299&amp;method=1&amp;questStep=67205">魔大陆阿济兹拉 (X:16.2, Y:22.5) · 地图</a></li><li><small>支线任务</small> 任务名称：迈向毁灭<div>开始NPC：斯洛菲克斯</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E5%AF%92%E5%85%89&amp;action=18299&amp;method=1&amp;questStep=67626">田园郡 (X:7.6, Y:6.6) · 地图</a></li><li><small>副本解锁任务</small> 任务名称：身赴险地<div>开始NPC：比格斯</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E5%AF%92%E5%85%89&amp;action=18299&amp;method=1&amp;questStep=67627">龙堡内陆低地 (X:21.8, Y:18.9) · 地图</a></li></ol></details>
         
       </li>
       <li class="method">
         <span class="badge">大型任务</span>
         <span style="color:#ffffff">亚历山大零式机神城 启动之章4 - 惩罚人偶 <sup>Lv.60</sup></span>
-        <a href="/blue-mage/?search=%E5%AF%92%E5%85%89&amp;action=18299&amp;method=2&amp;map=quest">任务接取 · 英雄叙事诗：机神城之章 · 异国的诗人 · 摩杜纳 (X:21.8, Y:8.8)</a>
+        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E5%AF%92%E5%85%89&amp;action=18299&amp;method=2&amp;map=quest">任务接取 · 英雄叙事诗：机神城之章 · 异国的诗人 · 摩杜纳 (X:21.8, Y:8.8)</a><details class="quest-flow"><summary>解锁流程</summary><ol><li><small>主线进度要求</small> 任务名称：苍穹之禁城<div>开始NPC：导航系统</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E5%AF%92%E5%85%89&amp;action=18299&amp;method=2&amp;questStep=67205">魔大陆阿济兹拉 (X:16.2, Y:22.5) · 地图</a></li><li><small>支线任务</small> 任务名称：迈向毁灭<div>开始NPC：斯洛菲克斯</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E5%AF%92%E5%85%89&amp;action=18299&amp;method=2&amp;questStep=67626">田园郡 (X:7.6, Y:6.6) · 地图</a></li><li><small>支线任务</small> 任务名称：身赴险地<div>开始NPC：比格斯</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E5%AF%92%E5%85%89&amp;action=18299&amp;method=2&amp;questStep=67627">龙堡内陆低地 (X:21.8, Y:18.9) · 地图</a></li><li><small>支线任务</small> 任务名称：机械构建的理想乡<div>开始NPC：比格斯</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E5%AF%92%E5%85%89&amp;action=18299&amp;method=2&amp;questStep=67628">龙堡内陆低地 (X:21.8, Y:18.9) · 地图</a></li><li><small>支线任务</small> 任务名称：死斗的终结<div>开始NPC：米黛</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E5%AF%92%E5%85%89&amp;action=18299&amp;method=2&amp;questStep=67629">龙堡内陆低地 (X:21.7, Y:18.9) · 地图</a></li><li><small>支线任务</small> 任务名称：她的宝物<div>开始NPC：监视员 雷德布里克斯</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E5%AF%92%E5%85%89&amp;action=18299&amp;method=2&amp;questStep=67630">龙堡内陆低地 (X:24, Y:26.6) · 地图</a></li><li><small>副本解锁任务</small> 任务名称：英雄叙事诗：机神城之章<div>开始NPC：异国的诗人</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E5%AF%92%E5%85%89&amp;action=18299&amp;method=2&amp;questStep=67644">摩杜纳 (X:21.8, Y:8.8) · 地图</a></li></ol></details>
         
       </li>
       <li class="method">
         <span class="badge">大型任务</span>
         <span style="color:#ffffff">亚历山大机神城 律动之章1 - 浮士德、新型浮士德 <sup>Lv.60</sup></span>
-        <a href="/blue-mage/?search=%E5%AF%92%E5%85%89&amp;action=18299&amp;method=3&amp;map=quest">任务接取 · 小小世界的大事件 · 朗德洛克斯 · 龙堡内陆低地 (X:21.7, Y:18.9)</a>
+        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E5%AF%92%E5%85%89&amp;action=18299&amp;method=3&amp;map=quest">任务接取 · 小小世界的大事件 · 朗德洛克斯 · 龙堡内陆低地 (X:21.7, Y:18.9)</a><details class="quest-flow"><summary>解锁流程</summary><ol><li><small>主线进度要求</small> 任务名称：苍穹之禁城<div>开始NPC：导航系统</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E5%AF%92%E5%85%89&amp;action=18299&amp;method=3&amp;questStep=67205">魔大陆阿济兹拉 (X:16.2, Y:22.5) · 地图</a></li><li><small>支线任务</small> 任务名称：迈向毁灭<div>开始NPC：斯洛菲克斯</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E5%AF%92%E5%85%89&amp;action=18299&amp;method=3&amp;questStep=67626">田园郡 (X:7.6, Y:6.6) · 地图</a></li><li><small>支线任务</small> 任务名称：身赴险地<div>开始NPC：比格斯</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E5%AF%92%E5%85%89&amp;action=18299&amp;method=3&amp;questStep=67627">龙堡内陆低地 (X:21.8, Y:18.9) · 地图</a></li><li><small>支线任务</small> 任务名称：机械构建的理想乡<div>开始NPC：比格斯</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E5%AF%92%E5%85%89&amp;action=18299&amp;method=3&amp;questStep=67628">龙堡内陆低地 (X:21.8, Y:18.9) · 地图</a></li><li><small>支线任务</small> 任务名称：死斗的终结<div>开始NPC：米黛</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E5%AF%92%E5%85%89&amp;action=18299&amp;method=3&amp;questStep=67629">龙堡内陆低地 (X:21.7, Y:18.9) · 地图</a></li><li><small>支线任务</small> 任务名称：她的宝物<div>开始NPC：监视员 雷德布里克斯</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E5%AF%92%E5%85%89&amp;action=18299&amp;method=3&amp;questStep=67630">龙堡内陆低地 (X:24, Y:26.6) · 地图</a></li><li><small>副本解锁任务</small> 任务名称：小小世界的大事件<div>开始NPC：朗德洛克斯</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E5%AF%92%E5%85%89&amp;action=18299&amp;method=3&amp;questStep=67785">龙堡内陆低地 (X:21.7, Y:18.9) · 地图</a></li></ol></details>
         
       </li>
       <li class="method">
         <span class="badge">大型任务</span>
         <span style="color:#ffffff">亚历山大机神城 天动之章1 - 终极浮士德 <sup>Lv.60</sup></span>
-        <a href="/blue-mage/?search=%E5%AF%92%E5%85%89&amp;action=18299&amp;method=4&amp;map=quest">任务接取 · 加速的危机 · 米黛 · 龙堡内陆低地 (X:21.7, Y:18.9)</a>
+        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E5%AF%92%E5%85%89&amp;action=18299&amp;method=4&amp;map=quest">任务接取 · 加速的危机 · 米黛 · 龙堡内陆低地 (X:21.7, Y:18.9)</a><details class="quest-flow"><summary>解锁流程</summary><ol><li><small>主线进度要求</small> 任务名称：苍穹之禁城<div>开始NPC：导航系统</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E5%AF%92%E5%85%89&amp;action=18299&amp;method=4&amp;questStep=67205">魔大陆阿济兹拉 (X:16.2, Y:22.5) · 地图</a></li><li><small>支线任务</small> 任务名称：迈向毁灭<div>开始NPC：斯洛菲克斯</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E5%AF%92%E5%85%89&amp;action=18299&amp;method=4&amp;questStep=67626">田园郡 (X:7.6, Y:6.6) · 地图</a></li><li><small>支线任务</small> 任务名称：身赴险地<div>开始NPC：比格斯</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E5%AF%92%E5%85%89&amp;action=18299&amp;method=4&amp;questStep=67627">龙堡内陆低地 (X:21.8, Y:18.9) · 地图</a></li><li><small>支线任务</small> 任务名称：机械构建的理想乡<div>开始NPC：比格斯</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E5%AF%92%E5%85%89&amp;action=18299&amp;method=4&amp;questStep=67628">龙堡内陆低地 (X:21.8, Y:18.9) · 地图</a></li><li><small>支线任务</small> 任务名称：死斗的终结<div>开始NPC：米黛</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E5%AF%92%E5%85%89&amp;action=18299&amp;method=4&amp;questStep=67629">龙堡内陆低地 (X:21.7, Y:18.9) · 地图</a></li><li><small>支线任务</small> 任务名称：她的宝物<div>开始NPC：监视员 雷德布里克斯</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E5%AF%92%E5%85%89&amp;action=18299&amp;method=4&amp;questStep=67630">龙堡内陆低地 (X:24, Y:26.6) · 地图</a></li><li><small>支线任务</small> 任务名称：小小世界的大事件<div>开始NPC：朗德洛克斯</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E5%AF%92%E5%85%89&amp;action=18299&amp;method=4&amp;questStep=67785">龙堡内陆低地 (X:21.7, Y:18.9) · 地图</a></li><li><small>支线任务</small> 任务名称：疑惑与后悔<div>开始NPC：比格斯</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E5%AF%92%E5%85%89&amp;action=18299&amp;method=4&amp;questStep=67786">龙堡内陆低地 (X:21.8, Y:18.9) · 地图</a></li><li><small>支线任务</small> 任务名称：暴君降临<div>开始NPC：米黛</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E5%AF%92%E5%85%89&amp;action=18299&amp;method=4&amp;questStep=67787">龙堡内陆低地 (X:21.7, Y:18.9) · 地图</a></li><li><small>支线任务</small> 任务名称：因果的分割线<div>开始NPC：记录员 巴库利克斯</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E5%AF%92%E5%85%89&amp;action=18299&amp;method=4&amp;questStep=67788">龙堡内陆低地 (X:21.9, Y:18.9) · 地图</a></li><li><small>支线任务</small> 任务名称：没有她的世界<div>开始NPC：记录员 巴库利克斯</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E5%AF%92%E5%85%89&amp;action=18299&amp;method=4&amp;questStep=67789">龙堡内陆低地 (X:21.9, Y:18.9) · 地图</a></li><li><small>副本解锁任务</small> 任务名称：加速的危机<div>开始NPC：米黛</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E5%AF%92%E5%85%89&amp;action=18299&amp;method=4&amp;questStep=67871">龙堡内陆低地 (X:21.7, Y:18.9) · 地图</a></li></ol></details>
         <p class="note">BOSS #1</p>
       </li>
 </ol>
@@ -157,5 +166,10 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
 <p class="meta">青魔法来源查询 · 构建于 2026-12-05 · 游戏数据来源：最终幻想14</p>
 </footer>
 </main>
+<dialog id="detail-map-dialog" aria-label="技能获取地点地图">
+  <div class="map-status"><span role="status">地图加载中…</span> <button type="button" autofocus>关闭</button></div>
+  <div class="map-host"></div>
+</dialog>
+<script type="module" src="/blue-mage/assets/detail-map.5b1a0010.js"></script>
 </body>
 </html>

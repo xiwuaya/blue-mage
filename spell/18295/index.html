@@ -58,6 +58,15 @@ h2 { margin: 0 0 12px; font-size: 1.1rem; }
 .spell-info { min-width: 0; align-content: start; }
 .spell-info p { margin: 0; }
 .spellbook p { white-space: pre-line; }
+#detail-map-dialog { width: min(900px, calc(100% - 24px)); max-height: calc(100% - 24px); padding: 0; border: 1px solid var(--edge); border-radius: 8px; background: var(--panel); color: inherit; }
+#detail-map-dialog::backdrop { background: rgb(0 0 0 / 65%); }
+html:has(#detail-map-dialog[open]) { overflow: hidden; }
+#detail-map-dialog .map-modal { width: 100%; position: relative; }
+#detail-map-dialog .close-btn { position: absolute; top: 6px; right: 8px; cursor: pointer; font-size: 1.25rem; }
+.map-status { padding: 1rem; }
+.quest-flow summary { cursor: pointer; color: #ffce77; padding-block: 6px; }
+.quest-flow ol { padding-left: 1.5rem; }
+.quest-flow li { margin-block: .7rem; }
 .methods { list-style: none; margin: 0; padding: 0; }
 .method { min-width: 0; padding: 12px 14px; background: #282828; border-radius: 6px; }
 .badge { display: table; color: var(--muted); font-size: .78rem; margin-bottom: 4px; }
@@ -116,61 +125,61 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
       <li class="method">
         <span class="badge">野怪</span>
         <span style="color:#ffffff">阿巴拉提亚云海 (x:35, y:10) - 狮鹫 <sup>Lv.59</sup></span>
-        <a href="/blue-mage/?search=%E9%AB%98%E5%B1%B1%E6%B0%94%E6%B5%81&amp;action=18295&amp;method=0&amp;map=encounter">查看野怪位置</a>
+        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E9%AB%98%E5%B1%B1%E6%B0%94%E6%B5%81&amp;action=18295&amp;method=0&amp;map=encounter">查看野怪位置</a>
         
       </li>
       <li class="method">
         <span class="badge">野怪</span>
         <span style="color:#ffff00">阿巴拉提亚云海 (x:8.5, y:7.5, z:1.5) - 狮鹫 <sup>Lv.59</sup></span>
-        <a href="/blue-mage/?search=%E9%AB%98%E5%B1%B1%E6%B0%94%E6%B5%81&amp;action=18295&amp;method=1&amp;map=encounter">查看野怪位置</a>
+        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E9%AB%98%E5%B1%B1%E6%B0%94%E6%B5%81&amp;action=18295&amp;method=1&amp;map=encounter">查看野怪位置</a>
         
       </li>
       <li class="method">
         <span class="badge">迷宫</span>
         <span style="color:#ca3a3a">冰雪废堡暮卫塔 - 狮身巨鹰 <sup>Lv.51</sup></span>
-        <a href="/blue-mage/?search=%E9%AB%98%E5%B1%B1%E6%B0%94%E6%B5%81&amp;action=18295&amp;method=2&amp;map=quest">任务接取 · 冰雪废堡暮卫塔 · 威尔德西奥 · 库尔札斯西部高地 (X:17, Y:22.9)</a>
+        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E9%AB%98%E5%B1%B1%E6%B0%94%E6%B5%81&amp;action=18295&amp;method=2&amp;map=quest">任务接取 · 冰雪废堡暮卫塔 · 威尔德西奥 · 库尔札斯西部高地 (X:17, Y:22.9)</a><details class="quest-flow"><summary>解锁流程</summary><ol><li><small>主线进度要求</small> 任务名称：无尽轮回剧场的激斗<div>开始NPC：阿尔菲诺</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E9%AB%98%E5%B1%B1%E6%B0%94%E6%B5%81&amp;action=18295&amp;method=2&amp;questStep=67142">库尔札斯西部高地 (X:31.6, Y:11.7) · 地图</a></li><li><small>副本解锁任务</small> 任务名称：冰雪废堡暮卫塔<div>开始NPC：威尔德西奥</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E9%AB%98%E5%B1%B1%E6%B0%94%E6%B5%81&amp;action=18295&amp;method=2&amp;questStep=67647">库尔札斯西部高地 (X:17, Y:22.9) · 地图</a></li></ol></details>
         
       </li>
       <li class="method">
         <span class="badge">大型任务</span>
         <span style="color:#ca3a3a">魔航船虚无方舟 - 翻云狮鹫 <sup>Lv.60</sup></span>
-        <a href="/blue-mage/?search=%E9%AB%98%E5%B1%B1%E6%B0%94%E6%B5%81&amp;action=18295&amp;method=3&amp;map=quest">任务接取 · 魔航船虚无方舟 · 乌塔塔 · 阿巴拉提亚云海 (X:25.5, Y:5.3)</a>
+        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E9%AB%98%E5%B1%B1%E6%B0%94%E6%B5%81&amp;action=18295&amp;method=3&amp;map=quest">任务接取 · 魔航船虚无方舟 · 乌塔塔 · 阿巴拉提亚云海 (X:25.5, Y:5.3)</a><details class="quest-flow"><summary>解锁流程</summary><ol><li><small>主线进度要求</small> 任务名称：苍穹之禁城<div>开始NPC：导航系统</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E9%AB%98%E5%B1%B1%E6%B0%94%E6%B5%81&amp;action=18295&amp;method=3&amp;questStep=67205">魔大陆阿济兹拉 (X:16.2, Y:22.5) · 地图</a></li><li><small>支线任务</small> 任务名称：空贼登场<div>开始NPC：神色不安的商人</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E9%AB%98%E5%B1%B1%E6%B0%94%E6%B5%81&amp;action=18295&amp;method=3&amp;questStep=67740">伊修加德砥柱层 (X:14.2, Y:10.7) · 地图</a></li><li><small>副本解锁任务</small> 任务名称：魔航船虚无方舟<div>开始NPC：乌塔塔</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E9%AB%98%E5%B1%B1%E6%B0%94%E6%B5%81&amp;action=18295&amp;method=3&amp;questStep=67741">阿巴拉提亚云海 (X:25.5, Y:5.3) · 地图</a></li></ol></details>
         
       </li>
       <li class="method">
         <span class="badge">危命任务</span>
         <span style="color:#ca3a3a">基拉巴尼亚山区 - 行刑人的家人——断颈鹰 - 断颈鹰 <sup>Lv.68</sup></span>
-        <a href="/blue-mage/?search=%E9%AB%98%E5%B1%B1%E6%B0%94%E6%B5%81&amp;action=18295&amp;method=4&amp;map=encounter">查看刷新点（1）</a>
+        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E9%AB%98%E5%B1%B1%E6%B0%94%E6%B5%81&amp;action=18295&amp;method=4&amp;map=encounter">查看刷新点（1）</a>
         
       </li>
       <li class="method">
         <span class="badge">危命任务</span>
         <span style="color:#ca3a3a">基拉巴尼亚山区 - 狮鹫物语 - 真狮鹫 <sup>Lv.65</sup></span>
-        <a href="/blue-mage/?search=%E9%AB%98%E5%B1%B1%E6%B0%94%E6%B5%81&amp;action=18295&amp;method=5&amp;map=encounter">查看刷新点（1）</a>
+        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E9%AB%98%E5%B1%B1%E6%B0%94%E6%B5%81&amp;action=18295&amp;method=5&amp;map=encounter">查看刷新点（1）</a>
         
       </li>
       <li class="method">
         <span class="badge">危命任务</span>
         <span style="color:#ca3a3a">基拉巴尼亚山区 - 自血而生 - 真狮鹫 <sup>Lv.65</sup></span>
-        <a href="/blue-mage/?search=%E9%AB%98%E5%B1%B1%E6%B0%94%E6%B5%81&amp;action=18295&amp;method=6&amp;map=encounter">查看刷新点（1）</a>
+        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E9%AB%98%E5%B1%B1%E6%B0%94%E6%B5%81&amp;action=18295&amp;method=6&amp;map=encounter">查看刷新点（1）</a>
         
       </li>
       <li class="method">
         <span class="badge">野怪</span>
         <span style="color:#ffffff">基拉巴尼亚山区 (x:26.1, y:25.2) - 真狮鹫 <sup>Lv.68</sup></span>
-        <a href="/blue-mage/?search=%E9%AB%98%E5%B1%B1%E6%B0%94%E6%B5%81&amp;action=18295&amp;method=7&amp;map=encounter">查看野怪位置</a>
+        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E9%AB%98%E5%B1%B1%E6%B0%94%E6%B5%81&amp;action=18295&amp;method=7&amp;map=encounter">查看野怪位置</a>
         
       </li>
       <li class="method">
         <span class="badge">怪物狩猎</span>
         <span style="color:#ca3a3a">基拉巴尼亚山区 [A] - 弗克施泰因 <sup>Lv.70</sup></span>
-        <a href="/blue-mage/?search=%E9%AB%98%E5%B1%B1%E6%B0%94%E6%B5%81&amp;action=18295&amp;method=8&amp;map=encounter">查看刷新点（17）</a>
+        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E9%AB%98%E5%B1%B1%E6%B0%94%E6%B5%81&amp;action=18295&amp;method=8&amp;map=encounter">查看刷新点（17）</a>
         <p class="note">无读条，未测试是否可学会</p>
       </li>
       <li class="method">
         <span class="badge">危命任务</span>
         <span style="color:#ca3a3a">奥阔帕恰山 - 飞天魔厨——佩鲁的天敌 - 佩鲁的天敌 <sup>Lv.90</sup></span>
-        <a href="/blue-mage/?search=%E9%AB%98%E5%B1%B1%E6%B0%94%E6%B5%81&amp;action=18295&amp;method=9&amp;map=encounter">查看刷新点（1）</a>
+        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E9%AB%98%E5%B1%B1%E6%B0%94%E6%B5%81&amp;action=18295&amp;method=9&amp;map=encounter">查看刷新点（1）</a>
         
       </li>
 </ol>
@@ -187,5 +196,10 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
 <p class="meta">青魔法来源查询 · 构建于 2026-12-05 · 游戏数据来源：最终幻想14</p>
 </footer>
 </main>
+<dialog id="detail-map-dialog" aria-label="技能获取地点地图">
+  <div class="map-status"><span role="status">地图加载中…</span> <button type="button" autofocus>关闭</button></div>
+  <div class="map-host"></div>
+</dialog>
+<script type="module" src="/blue-mage/assets/detail-map.5b1a0010.js"></script>
 </body>
 </html>

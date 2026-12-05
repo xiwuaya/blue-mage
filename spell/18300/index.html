@@ -58,6 +58,15 @@ h2 { margin: 0 0 12px; font-size: 1.1rem; }
 .spell-info { min-width: 0; align-content: start; }
 .spell-info p { margin: 0; }
 .spellbook p { white-space: pre-line; }
+#detail-map-dialog { width: min(900px, calc(100% - 24px)); max-height: calc(100% - 24px); padding: 0; border: 1px solid var(--edge); border-radius: 8px; background: var(--panel); color: inherit; }
+#detail-map-dialog::backdrop { background: rgb(0 0 0 / 65%); }
+html:has(#detail-map-dialog[open]) { overflow: hidden; }
+#detail-map-dialog .map-modal { width: 100%; position: relative; }
+#detail-map-dialog .close-btn { position: absolute; top: 6px; right: 8px; cursor: pointer; font-size: 1.25rem; }
+.map-status { padding: 1rem; }
+.quest-flow summary { cursor: pointer; color: #ffce77; padding-block: 6px; }
+.quest-flow ol { padding-left: 1.5rem; }
+.quest-flow li { margin-block: .7rem; }
 .methods { list-style: none; margin: 0; padding: 0; }
 .method { min-width: 0; padding: 12px 14px; background: #282828; border-radius: 6px; }
 .badge { display: table; color: var(--muted); font-size: .78rem; margin-bottom: 4px; }
@@ -116,25 +125,25 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
       <li class="method">
         <span class="badge">迷宫</span>
         <span style="color:#ffffff">恶灵府邸静语庄园 - 阿修 <sup>Lv.50</sup></span>
-        <a href="/blue-mage/?search=%E6%B7%B1%E6%B8%8A%E8%B4%AF%E7%A9%BF&amp;action=18300&amp;method=0&amp;map=quest">任务接取 · 食人庄园 · 洛莉安娜 · 摩杜纳 (X:22.2, Y:8.6)</a>
+        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%B7%B1%E6%B8%8A%E8%B4%AF%E7%A9%BF&amp;action=18300&amp;method=0&amp;map=quest">任务接取 · 食人庄园 · 洛莉安娜 · 摩杜纳 (X:22.2, Y:8.6)</a><details class="quest-flow"><summary>解锁流程</summary><ol><li><small>主线进度要求</small> 任务名称：超越幻想，究极神兵<div>开始NPC：劳班</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%B7%B1%E6%B8%8A%E8%B4%AF%E7%A9%BF&amp;action=18300&amp;method=0&amp;questStep=70058">北萨纳兰 (X:15.6, Y:17) · 地图</a></li><li><small>副本解锁任务</small> 任务名称：食人庄园<div>开始NPC：洛莉安娜</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%B7%B1%E6%B8%8A%E8%B4%AF%E7%A9%BF&amp;action=18300&amp;method=0&amp;questStep=66751">摩杜纳 (X:22.2, Y:8.6) · 地图</a></li></ol></details>
         <p class="note">BOSS #2</p>
       </li>
       <li class="method">
         <span class="badge">理符任务</span>
         <span style="color:#ffffff">龙堡内陆低地  - 焚书任务：回收禁书《青眼怪物》 上级恶魔 <sup>Lv.58</sup></span>
-        <a href="/blue-mage/?search=%E6%B7%B1%E6%B8%8A%E8%B4%AF%E7%A9%BF&amp;action=18300&amp;method=1&amp;map=quest">任务接取 · 艾洛因 · 伊修加德基础层 (X:10.1, Y:10.3)</a>
+        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%B7%B1%E6%B8%8A%E8%B4%AF%E7%A9%BF&amp;action=18300&amp;method=1&amp;map=quest">任务接取 · 艾洛因 · 伊修加德基础层 (X:10.1, Y:10.3)</a>
         <p class="note">疑似贴近后更容易使用，同一理符还有 62蛙腿。从伊修加德基础层接取理符，大规模的也一起接个吧</p>
       </li>
       <li class="method">
         <span class="badge">迷宫</span>
         <span style="color:#ca3a3a">学识宝库迦巴勒幻想图书馆 - 偷书者 <sup>Lv.59</sup></span>
-        <a href="/blue-mage/?search=%E6%B7%B1%E6%B8%8A%E8%B4%AF%E7%A9%BF&amp;action=18300&amp;method=2&amp;map=quest">任务接取 · 沉睡在禁书库的论文 · 玛托雅 · 玛托雅的洞穴 (X:6.5, Y:6.4)</a>
+        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%B7%B1%E6%B8%8A%E8%B4%AF%E7%A9%BF&amp;action=18300&amp;method=2&amp;map=quest">任务接取 · 沉睡在禁书库的论文 · 玛托雅 · 玛托雅的洞穴 (X:6.5, Y:6.4)</a>
         <p class="note">最终 BOSS 第三次踩塔（虚无召唤）失败后出现的小怪</p>
       </li>
       <li class="method">
         <span class="badge">大型任务</span>
         <span style="color:#666">欧米茄时空狭缝 西格玛幻境3 - 目录专家 <sup>Lv.70</sup></span>
-        <a href="/blue-mage/?search=%E6%B7%B1%E6%B8%8A%E8%B4%AF%E7%A9%BF&amp;action=18300&amp;method=3&amp;map=quest">任务接取 · 禁止通行 · 魏吉 · 基拉巴尼亚边区 (X:30.8, Y:31.9)</a>
+        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%B7%B1%E6%B8%8A%E8%B4%AF%E7%A9%BF&amp;action=18300&amp;method=3&amp;map=quest">任务接取 · 禁止通行 · 魏吉 · 基拉巴尼亚边区 (X:30.8, Y:31.9)</a><details class="quest-flow"><summary>解锁流程</summary><ol><li><small>主线进度要求</small> 任务名称：红莲之狂潮<div>开始NPC：皮平</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%B7%B1%E6%B8%8A%E8%B4%AF%E7%A9%BF&amp;action=18300&amp;method=3&amp;questStep=68089">基拉巴尼亚湖区 (X:32.7, Y:22.9) · 地图</a></li><li><small>支线任务</small> 任务名称：欧米茄的消息<div>开始NPC：魏吉</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%B7%B1%E6%B8%8A%E8%B4%AF%E7%A9%BF&amp;action=18300&amp;method=3&amp;questStep=68464">神拳痕 (X:12.7, Y:12.4) · 地图</a></li><li><small>支线任务</small> 任务名称：虚像的真面目<div>开始NPC：西德</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%B7%B1%E6%B8%8A%E8%B4%AF%E7%A9%BF&amp;action=18300&amp;method=3&amp;questStep=68465">时空狭缝 (X:17.3, Y:19) · 地图</a></li><li><small>支线任务</small> 任务名称：灾变的凝视<div>开始NPC：西德</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%B7%B1%E6%B8%8A%E8%B4%AF%E7%A9%BF&amp;action=18300&amp;method=3&amp;questStep=68466">时空狭缝 (X:17.3, Y:19) · 地图</a></li><li><small>支线任务</small> 任务名称：次元城女王<div>开始NPC：西德</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%B7%B1%E6%B8%8A%E8%B4%AF%E7%A9%BF&amp;action=18300&amp;method=3&amp;questStep=68467">时空狭缝 (X:17.3, Y:19) · 地图</a></li><li><small>支线任务</small> 任务名称：归于无<div>开始NPC：西德</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%B7%B1%E6%B8%8A%E8%B4%AF%E7%A9%BF&amp;action=18300&amp;method=3&amp;questStep=68468">时空狭缝 (X:17.3, Y:19) · 地图</a></li><li><small>支线任务</small> 任务名称：异常的真相<div>开始NPC：西德</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%B7%B1%E6%B8%8A%E8%B4%AF%E7%A9%BF&amp;action=18300&amp;method=3&amp;questStep=68469">基拉巴尼亚边区 (X:30.8, Y:31.8) · 地图</a></li><li><small>支线任务</small> 任务名称：再临时空狭缝<div>开始NPC：杰西</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%B7%B1%E6%B8%8A%E8%B4%AF%E7%A9%BF&amp;action=18300&amp;method=3&amp;questStep=68567">神拳痕 (X:13.5, Y:12.5) · 地图</a></li><li><small>支线任务</small> 任务名称：别、想、逃<div>开始NPC：西德</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%B7%B1%E6%B8%8A%E8%B4%AF%E7%A9%BF&amp;action=18300&amp;method=3&amp;questStep=68568">时空狭缝 (X:19.8, Y:25.1) · 地图</a></li><li><small>支线任务</small> 任务名称：未完成的艺术品<div>开始NPC：西德</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%B7%B1%E6%B8%8A%E8%B4%AF%E7%A9%BF&amp;action=18300&amp;method=3&amp;questStep=68569">时空狭缝 (X:19.8, Y:25.1) · 地图</a></li><li><small>副本解锁任务</small> 任务名称：禁止通行<div>开始NPC：魏吉</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E6%B7%B1%E6%B8%8A%E8%B4%AF%E7%A9%BF&amp;action=18300&amp;method=3&amp;questStep=68570">基拉巴尼亚边区 (X:30.8, Y:31.9) · 地图</a></li></ol></details>
         <p class="note">确定不会使用</p>
       </li>
 </ol>
@@ -151,5 +160,10 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
 <p class="meta">青魔法来源查询 · 构建于 2026-12-05 · 游戏数据来源：最终幻想14</p>
 </footer>
 </main>
+<dialog id="detail-map-dialog" aria-label="技能获取地点地图">
+  <div class="map-status"><span role="status">地图加载中…</span> <button type="button" autofocus>关闭</button></div>
+  <div class="map-host"></div>
+</dialog>
+<script type="module" src="/blue-mage/assets/detail-map.5b1a0010.js"></script>
 </body>
 </html>

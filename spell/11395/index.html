@@ -58,6 +58,15 @@ h2 { margin: 0 0 12px; font-size: 1.1rem; }
 .spell-info { min-width: 0; align-content: start; }
 .spell-info p { margin: 0; }
 .spellbook p { white-space: pre-line; }
+#detail-map-dialog { width: min(900px, calc(100% - 24px)); max-height: calc(100% - 24px); padding: 0; border: 1px solid var(--edge); border-radius: 8px; background: var(--panel); color: inherit; }
+#detail-map-dialog::backdrop { background: rgb(0 0 0 / 65%); }
+html:has(#detail-map-dialog[open]) { overflow: hidden; }
+#detail-map-dialog .map-modal { width: 100%; position: relative; }
+#detail-map-dialog .close-btn { position: absolute; top: 6px; right: 8px; cursor: pointer; font-size: 1.25rem; }
+.map-status { padding: 1rem; }
+.quest-flow summary { cursor: pointer; color: #ffce77; padding-block: 6px; }
+.quest-flow ol { padding-left: 1.5rem; }
+.quest-flow li { margin-block: .7rem; }
 .methods { list-style: none; margin: 0; padding: 0; }
 .method { min-width: 0; padding: 12px 14px; background: #282828; border-radius: 6px; }
 .badge { display: table; color: var(--muted); font-size: .78rem; margin-bottom: 4px; }
@@ -116,85 +125,85 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
       <li class="method">
         <span class="badge">野怪</span>
         <span style="color:#ffffff">黑衣森林中央林区 (x:26.7, y:20.9) - 沙蚤 <sup>Lv.5</sup></span>
-        <a href="/blue-mage/?search=%E5%90%B8%E8%A1%80&amp;action=11395&amp;method=0&amp;map=encounter">查看野怪位置</a>
+        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E5%90%B8%E8%A1%80&amp;action=11395&amp;method=0&amp;map=encounter">查看野怪位置</a>
         
       </li>
       <li class="method">
         <span class="badge">野怪</span>
         <span style="color:#ffffff">拉诺西亚低地 (x:27, y:16) - 洞穴蝙蝠 <sup>Lv.7</sup></span>
-        <a href="/blue-mage/?search=%E5%90%B8%E8%A1%80&amp;action=11395&amp;method=1&amp;map=encounter">查看野怪位置</a>
+        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E5%90%B8%E8%A1%80&amp;action=11395&amp;method=1&amp;map=encounter">查看野怪位置</a>
         
       </li>
       <li class="method">
         <span class="badge">野怪</span>
         <span style="color:#ffffff">中萨纳兰 (x:26, y:18) - 烈阳蝙蝠 <sup>Lv.14</sup></span>
-        <a href="/blue-mage/?search=%E5%90%B8%E8%A1%80&amp;action=11395&amp;method=2&amp;map=encounter">查看野怪位置</a>
+        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E5%90%B8%E8%A1%80&amp;action=11395&amp;method=2&amp;map=encounter">查看野怪位置</a>
         
       </li>
       <li class="method">
         <span class="badge">野怪</span>
         <span style="color:#ffffff">西拉诺西亚 (x:28, y:24) - 黄昏蝙蝠 <sup>Lv.15</sup></span>
-        <a href="/blue-mage/?search=%E5%90%B8%E8%A1%80&amp;action=11395&amp;method=3&amp;map=encounter">查看野怪位置</a>
+        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E5%90%B8%E8%A1%80&amp;action=11395&amp;method=3&amp;map=encounter">查看野怪位置</a>
         
       </li>
       <li class="method">
         <span class="badge">野怪</span>
         <span style="color:#ffffff">黑衣森林东部林区 (x:17, y:23) - 漆黑蝙蝠、血蚤 <sup>Lv.21</sup></span>
-        <a href="/blue-mage/?search=%E5%90%B8%E8%A1%80&amp;action=11395&amp;method=4&amp;map=encounter">查看野怪位置</a>
+        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E5%90%B8%E8%A1%80&amp;action=11395&amp;method=4&amp;map=encounter">查看野怪位置</a>
         
       </li>
       <li class="method">
         <span class="badge">野怪</span>
         <span style="color:#ffffff">黑衣森林东部林区 (x:16, y:21) - 血蚤 <sup>Lv.24</sup></span>
-        <a href="/blue-mage/?search=%E5%90%B8%E8%A1%80&amp;action=11395&amp;method=5&amp;map=encounter">查看野怪位置</a>
+        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E5%90%B8%E8%A1%80&amp;action=11395&amp;method=5&amp;map=encounter">查看野怪位置</a>
         
       </li>
       <li class="method">
         <span class="badge">野怪</span>
         <span style="color:#ffffff">黑衣森林南部林区 (x:24, y:23) - 小狐蝠 <sup>Lv.37</sup></span>
-        <a href="/blue-mage/?search=%E5%90%B8%E8%A1%80&amp;action=11395&amp;method=6&amp;map=encounter">查看野怪位置</a>
+        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E5%90%B8%E8%A1%80&amp;action=11395&amp;method=6&amp;map=encounter">查看野怪位置</a>
         
       </li>
       <li class="method">
         <span class="badge">野怪</span>
         <span style="color:#ffffff">黑衣森林北部林区 (x:23, y:25) - 小狐蝠 <sup>Lv.37</sup></span>
-        <a href="/blue-mage/?search=%E5%90%B8%E8%A1%80&amp;action=11395&amp;method=7&amp;map=encounter">查看野怪位置</a>
+        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E5%90%B8%E8%A1%80&amp;action=11395&amp;method=7&amp;map=encounter">查看野怪位置</a>
         
       </li>
       <li class="method">
         <span class="badge">迷宫</span>
         <span style="color:#ffffff">名门府邸静语庄园 - 阁楼蝙蝠 <sup>Lv.28</sup></span>
-        <a href="/blue-mage/?search=%E5%90%B8%E8%A1%80&amp;action=11395&amp;method=8&amp;map=quest">任务接取 · 达尔坦库尔家的悲剧 · 于尔桑代尔 · 格里达尼亚旧街 (X:12, Y:4.6)</a>
+        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E5%90%B8%E8%A1%80&amp;action=11395&amp;method=8&amp;map=quest">任务接取 · 达尔坦库尔家的悲剧 · 于尔桑代尔 · 格里达尼亚旧街 (X:12, Y:4.6)</a>
         <p class="note">BOSS #1前小怪</p>
       </li>
       <li class="method">
         <span class="badge">迷宫</span>
         <span style="color:#ca3a3a">古代遗迹喀恩埋没圣堂 - 圣堂蝙蝠 <sup>Lv.35</sup></span>
-        <a href="/blue-mage/?search=%E5%90%B8%E8%A1%80&amp;action=11395&amp;method=9&amp;map=quest">任务接取 · 埋在圣堂中的疑惑 · 奈德里克·艾恩哈特 · 西萨纳兰 (X:12, Y:14.4)</a>
+        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E5%90%B8%E8%A1%80&amp;action=11395&amp;method=9&amp;map=quest">任务接取 · 埋在圣堂中的疑惑 · 奈德里克·艾恩哈特 · 西萨纳兰 (X:12, Y:14.4)</a><details class="quest-flow"><summary>解锁流程</summary><ol><li><small>副本解锁任务</small> 任务名称：埋在圣堂中的疑惑<div>无前置任务</div><div>开始NPC：奈德里克·艾恩哈特</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E5%90%B8%E8%A1%80&amp;action=11395&amp;method=9&amp;questStep=66300">西萨纳兰 (X:12, Y:14.4) · 地图</a></li></ol></details>
         <p class="note">BOSS #1前小怪</p>
       </li>
       <li class="method">
         <span class="badge">迷宫</span>
         <span style="color:#ffffff">流沙迷宫樵鸣洞 - 沙漠蝙蝠 <sup>Lv.38</sup></span>
-        <a href="/blue-mage/?search=%E5%90%B8%E8%A1%80&amp;action=11395&amp;method=10&amp;map=quest">任务接取 · 献给亲爱的战友 · 西博尔德 · 乌尔达哈来生回廊 · 来生回廊 (X:14.1, Y:10.2)</a>
+        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E5%90%B8%E8%A1%80&amp;action=11395&amp;method=10&amp;map=quest">任务接取 · 献给亲爱的战友 · 西博尔德 · 乌尔达哈来生回廊 · 来生回廊 (X:14.1, Y:10.2)</a><details class="quest-flow"><summary>解锁流程</summary><ol><li><small>副本解锁任务</small> 任务名称：献给亲爱的战友<div>无前置任务</div><div>开始NPC：西博尔德</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E5%90%B8%E8%A1%80&amp;action=11395&amp;method=10&amp;questStep=66457">乌尔达哈来生回廊 (X:14.1, Y:10.2) · 地图</a></li></ol></details>
         <p class="note">开场小怪</p>
       </li>
       <li class="method">
         <span class="badge">迷宫</span>
         <span style="color:#ffffff">毒雾洞窟黄金谷 - 金谷蝙蝠 <sup>Lv.47</sup></span>
-        <a href="/blue-mage/?search=%E5%90%B8%E8%A1%80&amp;action=11395&amp;method=11&amp;map=quest">任务接取 · 黄金之谷 · 奈德里克·艾恩哈特 · 西萨纳兰 (X:12, Y:14.4)</a>
+        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E5%90%B8%E8%A1%80&amp;action=11395&amp;method=11&amp;map=quest">任务接取 · 黄金之谷 · 奈德里克·艾恩哈特 · 西萨纳兰 (X:12, Y:14.4)</a><details class="quest-flow"><summary>解锁流程</summary><ol><li><small>副本解锁任务</small> 任务名称：黄金之谷<div>无前置任务</div><div>开始NPC：奈德里克·艾恩哈特</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E5%90%B8%E8%A1%80&amp;action=11395&amp;method=11&amp;questStep=66550">西萨纳兰 (X:12, Y:14.4) · 地图</a></li></ol></details>
         <p class="note">BOSS #2前小怪</p>
       </li>
       <li class="method">
         <span class="badge">迷宫</span>
         <span style="color:#ca3a3a">剑斗领域日影地修炼所 - 日影地蝙蝠 <sup>Lv.50</sup></span>
-        <a href="/blue-mage/?search=%E5%90%B8%E8%A1%80&amp;action=11395&amp;method=12&amp;map=quest">任务接取 · 挑战日影地修炼所 · 修古伯特 · 摩杜纳 (X:22, Y:8.8)</a>
+        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E5%90%B8%E8%A1%80&amp;action=11395&amp;method=12&amp;map=quest">任务接取 · 挑战日影地修炼所 · 修古伯特 · 摩杜纳 (X:22, Y:8.8)</a><details class="quest-flow"><summary>解锁流程</summary><ol><li><small>主线进度要求</small> 任务名称：超越幻想，究极神兵<div>开始NPC：劳班</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E5%90%B8%E8%A1%80&amp;action=11395&amp;method=12&amp;questStep=70058">北萨纳兰 (X:15.6, Y:17) · 地图</a></li><li><small>副本解锁任务</small> 任务名称：挑战日影地修炼所<div>开始NPC：修古伯特</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E5%90%B8%E8%A1%80&amp;action=11395&amp;method=12&amp;questStep=66946">摩杜纳 (X:22, Y:8.8) · 地图</a></li></ol></details>
         
       </li>
       <li class="method">
         <span class="badge">迷宫</span>
         <span style="color:#ffffff">苏醒遗迹喀恩埋没圣堂 - 圣堂蝙蝠 <sup>Lv.50</sup></span>
-        <a href="/blue-mage/?search=%E5%90%B8%E8%A1%80&amp;action=11395&amp;method=13&amp;map=quest">任务接取 · 圣堂中的陷阱 · 修古伯特 · 摩杜纳 (X:22, Y:8.8)</a>
+        <a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E5%90%B8%E8%A1%80&amp;action=11395&amp;method=13&amp;map=quest">任务接取 · 圣堂中的陷阱 · 修古伯特 · 摩杜纳 (X:22, Y:8.8)</a><details class="quest-flow"><summary>解锁流程</summary><ol><li><small>主线进度要求</small> 任务名称：超越幻想，究极神兵<div>开始NPC：劳班</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E5%90%B8%E8%A1%80&amp;action=11395&amp;method=13&amp;questStep=70058">北萨纳兰 (X:15.6, Y:17) · 地图</a></li><li><small>副本解锁任务</small> 任务名称：圣堂中的陷阱<div>开始NPC：修古伯特</div><a data-detail-map aria-haspopup="dialog" href="/blue-mage/?search=%E5%90%B8%E8%A1%80&amp;action=11395&amp;method=13&amp;questStep=65632">摩杜纳 (X:22, Y:8.8) · 地图</a></li></ol></details>
         <p class="note">BOSS #1前小怪</p>
       </li>
 </ol>
@@ -222,5 +231,10 @@ footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; 
 <p class="meta">青魔法来源查询 · 构建于 2026-12-05 · 游戏数据来源：最终幻想14</p>
 </footer>
 </main>
+<dialog id="detail-map-dialog" aria-label="技能获取地点地图">
+  <div class="map-status"><span role="status">地图加载中…</span> <button type="button" autofocus>关闭</button></div>
+  <div class="map-host"></div>
+</dialog>
+<script type="module" src="/blue-mage/assets/detail-map.5b1a0010.js"></script>
 </body>
 </html>
