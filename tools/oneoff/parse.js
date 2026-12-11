@@ -47,7 +47,7 @@ const parseLocation = function (location) {
         type: 'map',
         map: tryTranslate('PlaceName', match[1].trim()),
         rank: null,
-        position: [+match[2], +match[3], +match[4] || 0],
+        position: [+match[2], +match[3], +match[5] || 0],
         mob: tryTranslate('BNpcName', mob.trim())
       }
     }
@@ -65,10 +65,9 @@ const parseLocation = function (location) {
     if (place.includes('Elite Mark)')) {
       let match = /([a-zA-Z ]+) \(Rank ([A-Z]) Elite Mark\)/.exec(place.trim())
       return {
-        type: 'map',
+        type: 'hunt',
         map: tryTranslate('PlaceName', match[1].trim()),
         rank: match[2],
-        position: [],
         mob: tryTranslate('BNpcName', mob.trim())
       }
     }

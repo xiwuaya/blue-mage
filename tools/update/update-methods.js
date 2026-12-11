@@ -32,116 +32,112 @@ const colorMap = {
   '灰': 'grey'
 };
 
-const spellsData = JSON.parse(fs.readFileSync(spellsPath, 'utf-8'));
-const csvContent = fs.readFileSync(csvPath, 'utf-8');
+const oldFields = ['no', 'operation', 'pos', 'type', 'position', 'rank', 'map', 'name', 'mob', 'level', 'note', 'color', 'status'];
+const fields = [...oldFields.slice(0, -1), 'text', 'questNpc', 'questMap', 'questPosition', 'quest', 'questId', 'questMapKey', 'mainScenario', 'status'];
+const required = {
+  map: ['map', 'mob'], hunt: ['map', 'mob'], levequests: ['map', 'mob'],
+  fate: ['map', 'name', 'mob'], special: ['text'],
+  ...Object.fromEntries(['raid', 'dungeon', 'trail', 'treasure', 'guildhests', 'carnivale', 'jobquest'].map(type => [type, ['name', 'mob']]))
+};
 
-// --- 修改：在字段末尾追加 status ---
-const fields = ['no', 'operation', 'pos', 'type', 'position', 'rank', 'map', 'name', 'mob', 'level', 'note', 'color', 'status'];
-const updates = readCsv(csvContent, fields);
-
-// 如果第一行是表头，将它剔除，我们在写回时会重新生成标准表头
-if (updates.length > 0 && updates[0].no && updates[0].no.toLowerCase() === 'no') {
-  updates.shift();
+function check(condition, message) {
+  if (!condition) throw new Error(message);
 }
 
-let modified = false;
+function integer(value, field, min = 1) {
+  const number = Number(value);
+  check(value && Number.isSafeInteger(number) && number >= min, field + ' 必须是有效整数');
+  return number;
+}
 
-// 3. 执行更新逻辑并记录状态
-for (let i = 0; i < updates.length; i++) {
-  const row = updates[i];
-  
-  if (!row.no) continue; // 彻底的空行跳过
-  if (!row.operation) {
-    row.status = '失败：缺少 operation (+ 或 -)';
-    continue;
+function point(value, field) {
+  const parts = value.split(',').map(v => v.trim());
+  check([2, 3].includes(parts.length) && parts.every(v => v && Number.isFinite(Number(v))), field + ' 必须填写 X,Y 或 X,Y,Z');
+  return parts.map(Number);
+}
+
+const fates = require('../data/fate-spawns.json');
+const hunts = require('../data/hunt-spawns.json');
+
+function makeMethod(row) {
+  const type = typeMap[row.type] || row.type;
+  check(Object.hasOwn(required, type), '未知的途径类型 ' + row.type);
+  const method = { type, level: integer(row.level, 'level') };
+  for (const field of required[type]) {
+    check(row[field], '缺少 ' + field);
+    method[field] = row[field];
   }
-
-  const spellNo = Number(row.no);
-  const spell = spellsData.find(s => Number(s.no) === spellNo);
-
-  if (!spell) {
-    row.status = `失败：未找到技能 #${spellNo}`;
-    console.warn(`[警告] 技能 #${spellNo} 不存在。`);
-    continue;
+  if (row.note) method.note = row.note;
+  if (row.color) method.color = colorMap[row.color] || row.color;
+  if (row.rank) method.rank = row.rank;
+  if (row.position) {
+    check(['map', 'hunt', 'fate', 'levequests'].includes(type), type + ' 不使用 position');
+    method.position = point(row.position, 'position');
   }
-
-  if (!Array.isArray(spell.method)) {
-    spell.method = [];
+  if (type === 'hunt') {
+    const spawn = hunts[row.mob];
+    check((spawn?.map === row.map && spawn.positions?.length) || method.position,
+      '请先在 hunt-spawns.json 登记同名同图的刷新点，或填写单点 position');
   }
+  if (type === 'fate') {
+    const spawn = fates[row.name];
+    check((spawn?.map === row.map && spawn.positions?.length) || method.position,
+      '请先在 fate-spawns.json 登记同名同图的刷新点，或填写旧格式单点 position');
+  }
+  if (row.mainScenario || row.questNpc || row.questMap || row.questPosition || row.quest || row.questId || row.questMapKey) {
+    check(row.questNpc && row.questMap && row.questPosition, '任务接取点须同时填写 questNpc、questMap、questPosition');
+    const start = { npc: row.questNpc, map: row.questMap, position: point(row.questPosition, 'questPosition') };
+    if (row.quest) start.quest = row.quest;
+    if (row.questId) start.questId = integer(row.questId, 'questId');
+    if (row.questMapKey) start.mapKey = integer(row.questMapKey, 'questMapKey');
+    if (row.mainScenario) {
+      check(['true', 'false'].includes(row.mainScenario), 'mainScenario 须为 true 或 false');
+      if (row.mainScenario === 'true') start.mainScenario = true;
+    }
+    method.questStart = start;
+  }
+  return method;
+}
 
-  let pos = row.pos ? Number(row.pos) : 0;
-
-  if (row.operation === '+') {
-    const newMethod = {};
-    
-    if (row.type) {
-      const rawType = row.type.trim();
-      newMethod.type = typeMap[rawType] || rawType;
-    }
-    if (row.position) {
-      newMethod.position = row.position.split(',').map(n => Number(n.trim()));
-    }
-    if (row.rank) {
-      newMethod.rank = row.rank;
-    } else if (newMethod.type === 'map') { 
-      newMethod.rank = null; 
-    }
-    if (row.map) newMethod.map = row.map;
-    if (row.name) newMethod.name = row.name;
-    if (row.mob) newMethod.mob = row.mob;
-    if (row.level) newMethod.level = Number(row.level);
-    if (row.note) newMethod.note = row.note;
-    if (row.color) {
-      const rawColor = row.color.trim();
-      newMethod.color = colorMap[rawColor] || rawColor;
-    }
-
-    spell.method.splice(pos, 0, newMethod);
-    row.status = `成功：已在第 ${pos} 项后插入新途径 (${newMethod.type || '未指定'})`;
-    modified = true;
-    console.log(`[新增] 技能 #${spellNo} 插入成功。`);
-    
-  } else if (row.operation === '-') {
-    const indexToDelete = pos > 0 ? pos - 1 : 0;
-    
-    if (indexToDelete >= 0 && indexToDelete < spell.method.length) {
-      spell.method.splice(indexToDelete, 1);
-      row.status = `成功：第 ${pos} 项途径已被删除`;
-      modified = true;
-      console.log(`[删除] 技能 #${spellNo} 删除成功。`);
+const csv = fs.readFileSync(csvPath, 'utf8');
+const rows = readCsv(csv).filter(cells => cells.some(value => value.trim()));
+// Older headerless instructions always used the original column order.
+const columns = rows[0]?.includes('operation') ? rows.shift() : oldFields;
+check(columns.includes('no') && columns.includes('operation') &&
+  columns.every(key => fields.includes(key)) && new Set(columns).size === columns.length,
+  'CSV 表头缺失、重复或含未知列');
+const spells = JSON.parse(fs.readFileSync(spellsPath, 'utf8'));
+let changed = false;
+const updates = rows.map((cells, index) => {
+  check(cells.length <= columns.length, '第 ' + (index + 2) + ' 行列数超出表头，请用双引号包住坐标');
+  const row = Object.fromEntries(columns.map((key, i) => [key, cells[i]?.trim() || '']));
+  if (row.status?.startsWith('成功：')) return row;
+  try {
+    const no = integer(row.no, 'no');
+    const spell = spells.find(s => Number(s.no) === no);
+    check(spell, '未找到技能 #' + no);
+    const pos = integer(row.pos || '0', 'pos', 0);
+    if (row.operation === '+') {
+      check(pos <= spell.method.length, '插入位置越界');
+      spell.method.splice(pos, 0, makeMethod(row));
     } else {
-      row.status = `失败：越界，该技能只有 ${spell.method.length} 种途径`;
-      console.warn(`[失败] 技能 #${spellNo} 无法删除第 ${pos} 项。`);
+      check(row.operation === '-', 'operation 须为 + 或 -');
+      const indexToDelete = Math.max(0, pos - 1);
+      check(indexToDelete < spell.method.length, '删除位置越界');
+      spell.method.splice(indexToDelete, 1);
     }
-  } else {
-    row.status = `失败：未知的操作符 '${row.operation}'`;
+    changed = true;
+    row.status = '成功：' + (row.operation === '+' ? '已插入' : '已删除');
+  } catch (err) {
+    row.status = '失败：' + err.message;
+    console.error('第 ' + (index + 2) + ' 行 ' + row.status);
+    process.exitCode = 1;
   }
+  return row;
+});
+function escapeCell(value = '') {
+  return /[",\r\n]/.test(value) ? '"' + value.replace(/"/g, '""') + '"' : value;
 }
-
-// 4. 将对象数组转回 CSV 字符串的辅助函数
-function stringifyCsv(data, fieldList) {
-  const header = fieldList.join(',');
-  const rows = data.map(row => {
-    return fieldList.map(field => {
-      let val = row[field] === undefined || row[field] === null ? '' : String(row[field]);
-      // 如果内容包含逗号、换行符或双引号，必须用双引号将其包裹，并将内部的双引号转义为两个双引号
-      if (val.includes(',') || val.includes('"') || val.includes('\n')) {
-        val = `"${val.replace(/"/g, '""')}"`;
-      }
-      return val;
-    }).join(',');
-  });
-  return [header, ...rows].join('\n');
-}
-
-// 5. 保存修改
-if (modified) {
-  // 写回 spells.json
-  fs.writeFileSync(spellsPath, JSON.stringify(spellsData, null, 2), 'utf-8');
-  console.log('🎉 增量更新已合并到 spells.json！');
-}
-
-// 无论是否有内容更新，都写回状态到 CSV 中
-const finalCsvContent = stringifyCsv(updates, fields);
-fs.writeFileSync(csvPath, finalCsvContent, 'utf-8');
-console.log('📝 执行状态已回写到 method_updates.csv 中！');
+const result = [fields.join(','), ...updates.map(row => fields.map(key => escapeCell(row[key])).join(','))].join('\n');
+if (changed) fs.writeFileSync(spellsPath, JSON.stringify(spells, null, 2));
+if (csv !== result) fs.writeFileSync(csvPath, result);

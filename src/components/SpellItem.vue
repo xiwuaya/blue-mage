@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Spell, SpellMethodMap } from "@/lib/spell";
+import type { Spell, MethodMapTarget } from "@/lib/spell";
 import { spellIcon, spellIconSrcset } from "../icon";
 import SpellMethod from "./Method.vue";
 import PatchVersion from "./PatchVersion.vue";
@@ -16,13 +16,14 @@ const props = defineProps<{
   unlearnedUsers?: { name: string; color: string }[];
   showUnlearnedCount?: boolean;
   showPatchVersion: boolean;
+  showMainScenarioUnlocks: boolean;
   showUnlearnedUsers: boolean;
 }>();
 
 const emit = defineEmits<{
   (e: "change", status: boolean): void;
   (e: "search", keyword: string): void;
-  (e: "openMap", payload: { spellName: string; method: SpellMethodMap }): void;
+  (e: "openMap", payload: { spellName: string; method: MethodMapTarget }): void;
 }>();
 
 // 构建期生成的静态详情页（效果描述 + 全部获取途径）。BASE_URL 保证在
@@ -76,6 +77,7 @@ const toggleLearned = () => {
         <li v-for="(m, mi) in props.spell.method" :key="mi">
           <spell-method
             :method="m"
+            :showMainScenarioUnlocks="props.showMainScenarioUnlocks"
             @search="emit('search', $event)"
             @openMap="emit('openMap', { spellName: props.spell.spell, method: $event })"
           />
@@ -102,7 +104,7 @@ const toggleLearned = () => {
 }
 
 .content {
-  overflow: hidden;
+  min-width: 0;
   color: #fff;
 }
 

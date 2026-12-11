@@ -97,6 +97,48 @@ function methodColor(m) {
   return COLOR_ALIAS[m.color.toLowerCase()] || m.color;
 }
 
+const dutyUnlocks = require("../data/duty-unlocks.json");
+const questFlows = require("../data/quest-flows.json");
+
+function questFlowDetails(pickup, url) {
+  const steps = !pickup?.mainScenario && questFlows.flows[pickup?.questId];
+  if (!steps) return "";
+  const nodes = questFlows.nodes;
+  const alternatives = new Set(steps.flatMap(id => nodes[id].join === "any" ? nodes[id].parents : []));
+  const items = steps.map(id => {
+    const q = nodes[id];
+    const role = id === pickup.questId ? "副本解锁任务" : q.main ? "主线进度要求" :
+      alternatives.has(id) ? "备选前置" : q.parents.length ? "支线任务" : "从这里开始";
+    const condition = q.parents.length > 1 ? `<div>${q.join === "any" ? "完成其一" : "均需完成"}：${q.parents.map(p => `第${steps.indexOf(p) + 1}步「${esc(nodes[p].name)}」`).join("、")}</div>` : "";
+    const map = q.position ? `<a data-detail-map aria-haspopup="dialog" href="${esc(url)}&amp;questStep=${id}">${esc(q.map)} (X:${esc(q.position[0])}, Y:${esc(q.position[1])}) · 地图</a>` : "";
+    return `<li><small>${role}</small> 任务名称：${esc(q.name)}${steps.length === 1 ? "<div>无前置任务</div>" : ""}${condition}<div>开始NPC：${esc(q.npc || "资料待补充")}</div>${map}</li>`;
+  });
+  return `<details class="quest-flow"><summary>解锁流程</summary><ol>${items.join("")}</ol></details>`;
+}
+
+const fateSpawns = require("../data/fate-spawns.json");
+const huntSpawns = require("../data/hunt-spawns.json");
+
+function methodMapLinks(method, url) {
+  const links = [];
+  const pickup = method.questStart || dutyUnlocks[method.name?.trim()];
+  if (pickup) {
+    const purpose = method.questStart || pickup.quest ? "任务接取" : "对话解锁";
+    const label = [purpose, pickup.quest, pickup.npc, pickup.map].filter(Boolean).join(" · ");
+    links.push(`<a data-detail-map aria-haspopup="dialog" href="${esc(url)}&amp;map=quest">${esc(label)} (X:${esc(pickup.position[0])}, Y:${esc(pickup.position[1])})</a>`);
+  }
+  if (method.type === "map" && method.position?.length >= 2) {
+    links.push(`<a data-detail-map aria-haspopup="dialog" href="${esc(url)}&amp;map=encounter">查看野怪位置</a>`);
+  }
+  if (method.type === "hunt" || method.type === "fate") {
+    const spawn = method.type === "fate" ? fateSpawns[method.name] : huntSpawns[method.mob];
+    const count = spawn && spawn.map === method.map ? spawn.positions.length : method.position?.length >= 2 ? 1 : 0;
+    if (count) links.push(`<a data-detail-map aria-haspopup="dialog" href="${esc(url)}&amp;map=encounter">查看刷新点（${count}）</a>`);
+  }
+  return links.join(" ") + questFlowDetails(pickup, url);
+}
+
+const spellbook = require("../data/spellbook.json").descriptions;
 const archive = require("../data/spell-history.json");
 const summaries = require("../data/spell-history-summaries.json");
 const notes51 = "https://na.finalfantasyxiv.com/lodestone/topics/detail/3a23a8ba13b2c4152681ec4fa5716915b851002f";
@@ -122,8 +164,10 @@ function renderHistory(action) {
     const html = `<li><strong>${esc(version)}</strong> · ${type}
       <p>${esc(summary)}</p>
       <details><summary>查看改动前后</summary>
-      <p>改动前 · ${esc(from)}</p><div class="old wording">${compare(0)}</div>
-      <p>改动后 · ${esc(to)}</p><div class="wording">${compare(1)}</div>
+      <div class="history-comparison">
+        <div><p>改动前 · ${esc(from)}</p><div class="old wording">${compare(0)}</div></div>
+        <div><p>改动后 · ${esc(to)}</p><div class="wording">${compare(1)}</div></div>
+      </div>
       </details><p class="sources">${snapshot(from)} · ${snapshot(to)}${confirmed ? ` · <a href="${notes51}">官方更新笔记</a>` : ""}</p></li>`;
     return {html, version, summary};
   });
@@ -133,41 +177,88 @@ function renderHistory(action) {
 }
 
 const PAGE_CSS = `
-:root{color-scheme:dark}
-*{box-sizing:border-box}
-body{margin:0;background:#2b2b2b;color:#fff;font-family:"Avenir",Helvetica,Arial,sans-serif;line-height:1.65}
-.crumbs{max-width:760px;margin:0 auto;padding:16px 16px 0;font-size:.85rem;opacity:.8}
-.crumbs a{color:#ffbe31;text-decoration:none}
-.crumbs a:hover{text-decoration:underline}
-main{max-width:760px;margin:0 auto;padding:4px 16px 32px}
-.head{display:flex;gap:16px;align-items:center;margin:20px 0 8px}
-.icon{width:64px;height:64px;border-radius:6px;box-shadow:0 2px 2px #070707;flex:none}
-h1{margin:0;font-size:1.6rem;font-weight:600}
-.facts{margin:4px 0 0;opacity:.8;font-size:.9rem}
-h2{font-size:1.05rem;color:#ffbe31;margin:28px 0 8px}
-.method{margin:0 0 14px;list-style:none}
-ol.methods{padding-left:0}
-.badge{display:inline-block;font-size:.72rem;background:#3a3a3a;border-radius:4px;padding:1px 6px;margin-right:8px;vertical-align:1px;color:#ddd}
-sup{opacity:.8}
-.note{margin:3px 0 0;font-size:.8rem;opacity:.75}
-.pager{display:flex;justify-content:space-between;gap:12px;margin-top:28px}
-.pager a{color:#ffbe31;text-decoration:none}
-.pager a:hover{text-decoration:underline}
-footer{border-top:1px solid #444;margin-top:28px;padding-top:12px;font-size:.85rem}
-footer a{color:#ffbe31;text-decoration:none}
-footer a:hover{text-decoration:underline}
-.meta{opacity:.6;font-size:.78rem}
-.history{margin:20px 0;border-block:1px solid #525252;padding:8px 0}
-.history summary{cursor:pointer;padding:5px 0}
-.history>summary strong,.history a{color:#ffbe31}
-.history>summary span{display:inline-block;max-width:100%;vertical-align:bottom;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.87rem;color:#ddd}
-.history ol{list-style:none;padding:0 0 0 14px}
-.history li{border-left:2px solid #666;padding:0 12px;margin:18px 0}
-.history p{margin:4px 0}.history .sources{margin-top:10px;font-size:.85rem}
-.wording{white-space:pre-wrap;overflow-wrap:anywhere;background:#202020;padding:8px 12px}
-.wording mark{color:#efffd9;background:#355138}.old mark{color:#ffe6dd;background:#633e38}
-.history summary:focus-visible{outline:2px solid #ffbe31}
-@media (max-width:480px){.head{gap:10px}.icon{width:48px;height:48px}h1{font-size:1.3rem}}
+:root {
+  color-scheme: dark;
+  --gold: #ffbe31;
+  --muted: #c2beba;
+  --panel: #313131;
+  --edge: #484541;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #252525;
+  color: #faf8f4;
+  font-family: "Avenir", Helvetica, Arial, sans-serif;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+main, .crumbs { max-width: 80rem; margin-inline: auto; padding-inline: clamp(12px, 3vw, 40px); }
+main { padding-bottom: 32px; }
+a, h2, .history > summary strong { color: var(--gold); }
+a { text-underline-offset: .2em; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.crumbs { padding-top: 8px; font-size: .85rem; color: var(--muted); }
+.crumbs a, .method a, footer a, .sources a { display: inline-block; padding-block: 8px; }
+.head { display: flex; align-items: center; gap: 14px; padding-block: 14px 22px; }
+.icon { width: clamp(48px, 6vw, 64px); height: auto; border-radius: 6px; flex: none; }
+h1 { margin: 0; font-size: clamp(1.45rem, 3vw, 2.2rem); line-height: 1.2; }
+.facts { margin: 6px 0 0; font-size: .9rem; color: var(--muted); }
+.overview, .spell-info, .methods { display: grid; gap: 12px; }
+.panel, .history {
+  min-width: 0;
+  padding: clamp(14px, 2vw, 24px);
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+}
+h2 { margin: 0 0 12px; font-size: 1.1rem; }
+.spell-info { min-width: 0; align-content: start; }
+.spell-info p { margin: 0; }
+.spellbook p { white-space: pre-line; }
+#detail-map-dialog { width: min(900px, calc(100% - 24px)); max-height: calc(100% - 24px); padding: 0; border: 1px solid var(--edge); border-radius: 8px; background: var(--panel); color: inherit; }
+#detail-map-dialog::backdrop { background: rgb(0 0 0 / 65%); }
+html:has(#detail-map-dialog[open]) { overflow: hidden; }
+#detail-map-dialog .map-modal { width: 100%; position: relative; }
+#detail-map-dialog .close-btn { position: absolute; top: 6px; right: 8px; cursor: pointer; font-size: 1.25rem; }
+.map-status { padding: 1rem; }
+.quest-flow summary { cursor: pointer; color: #ffce77; padding-block: 6px; }
+.quest-flow ol { padding-left: 1.5rem; }
+.quest-flow li { margin-block: .7rem; }
+.methods { list-style: none; margin: 0; padding: 0; }
+.method { min-width: 0; padding: 12px 14px; background: #282828; border-radius: 6px; }
+.badge { display: table; color: var(--muted); font-size: .78rem; margin-bottom: 4px; }
+.method a { display: block; width: fit-content; max-width: 100%; font-size: .9rem; }
+sup { white-space: nowrap; }
+.note { margin: 6px 0 0; color: var(--muted); font-size: .9rem; }
+.history { margin-top: 12px; padding-block: 4px; }
+.history summary { cursor: pointer; padding-block: 10px; }
+.history > summary span { margin-inline-start: .5em; color: var(--muted); font-size: .9rem; }
+.history ol { list-style: none; padding: 0; }
+.history li { border-left: 2px solid #666; padding-inline: 12px; margin-block: 18px; }
+.history p { margin: 4px 0; }
+.history-comparison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 12px;
+}
+.sources { font-size: .85rem; }
+.wording { white-space: pre-wrap; background: #202020; padding: 8px 12px; }
+.wording mark { color: #efffd9; background: #355138; }
+.old mark { color: #ffe6dd; background: #633e38; }
+.pager { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 20px; }
+.pager a { display: flex; align-items: center; min-height: 44px; padding: 8px 12px; border: 1px solid var(--edge); border-radius: 6px; }
+.pager [rel="next"] { justify-content: flex-end; text-align: end; }
+footer { border-top: 1px solid var(--edge); margin-top: 20px; font-size: .9rem; }
+.meta { color: var(--muted); font-size: .8rem; }
+@media (min-width: 56rem) {
+  .overview { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; gap: 18px; }
+  .methods { grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+}
+@media (max-width: 35rem) {
+  .history > summary span { display: block; margin-inline-start: 1.1em; }
+  .method a, .sources a { padding-block: 11px; }
+}
 `;
 
 /**
@@ -198,6 +289,7 @@ function renderSpellPage({
   prev = null,
   next = null,
   resolveIcon,
+  mapScript,
   buildDate = beijingToday(),
 }) {
   if (typeof resolveIcon !== "function") {
@@ -258,21 +350,25 @@ function renderSpellPage({
 
   const methodsHtml = spell.method
     .map(
-      (m) => `
+      (m, index) => `
       <li class="method">
         <span class="badge">${esc(TYPE_LABELS[m.type] || m.type)}</span>
         <span style="color:${esc(methodColor(m))}">${esc(methodText(m))} <sup>Lv.${esc(m.level ?? "")}</sup></span>
+        ${methodMapLinks(m, `${base}?search=${encodeURIComponent(spell.spell)}&action=${spell.action}&method=${index}`)}
         ${m.note ? `<p class="note">${esc(m.note)}</p>` : ""}
       </li>`
     )
     .join("");
 
+  const bookText = spellbook[spell.action];
+  if (!bookText) throw new Error(`No.${spell.no} ${spell.spell} 缺少青魔法书描述，请运行 import-spellbook.py。`);
+
   const descHtml = descriptionHtml
-    ? `<section><h2>效果</h2><p>${descriptionHtml}</p></section>`
+    ? `<section class="panel effect"><h2>效果</h2><p>${descriptionHtml}</p></section>`
     : "";
 
   const pager = `
-    <nav class="pager">
+    <nav class="pager" aria-label="相邻技能">
       ${prev ? `<a href="${base}spell/${prev.action}/" rel="prev">« No.${esc(prev.no)} ${esc(prev.spell)}</a>` : "<span></span>"}
       ${next ? `<a href="${base}spell/${next.action}/" rel="next">No.${esc(next.no)} ${esc(next.spell)} »</a>` : "<span></span>"}
     </nav>`;
@@ -300,7 +396,7 @@ function renderSpellPage({
 <style>${PAGE_CSS}</style>
 </head>
 <body>
-<nav class="crumbs"><a href="${base}">首页</a> › <a href="${base}">青魔法一览</a> › ${esc(spell.spell)}</nav>
+<nav class="crumbs" aria-label="面包屑"><a href="${base}">首页</a> › <a href="${base}">青魔法一览</a> › ${esc(spell.spell)}</nav>
 <main>
 <header class="head">
   <img class="icon" src="${iconUrl}" srcset="${iconSrcset}" alt="${esc(spell.spell)}图标" width="64" height="64">
@@ -309,19 +405,29 @@ function renderSpellPage({
     <p class="facts">No.${esc(spell.no)} · Lv.${esc(spell.level)} · ${esc(spell.patch)} 版本 · 最终幻想14 青魔法师技能</p>
   </div>
 </header>
+<div class="overview">
+<div class="spell-info">
 ${descHtml}
-${renderHistory(spell.action)}
-<section>
+<section class="panel spellbook"><h2>背景与风味描述</h2><p>${esc(bookText)}</p></section>
+</div>
+<section class="panel">
 <h2>获取途径（${spell.method.length} 条）</h2>
 <ol class="methods">${methodsHtml}
 </ol>
 </section>
+</div>
+${renderHistory(spell.action)}
 ${pager}
 <footer>
 <p><a href="${base}?search=${encodeURIComponent(spell.spell)}">在查询工具中打开「${esc(spell.spell)}」</a>（可按副本 / 地图筛选，标记学习进度）</p>
 <p class="meta">青魔法来源查询 · 构建于 ${esc(buildDate)} · 游戏数据来源：最终幻想14</p>
 </footer>
 </main>
+${mapScript && methodsHtml.includes("data-detail-map") ? `<dialog id="detail-map-dialog" aria-label="技能获取地点地图">
+  <div class="map-status"><span role="status">地图加载中…</span> <button type="button" autofocus>关闭</button></div>
+  <div class="map-host"></div>
+</dialog>
+<script type="module" src="${esc(mapScript)}"></script>` : ""}
 </body>
 </html>
 `;

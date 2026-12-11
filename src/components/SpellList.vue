@@ -6,7 +6,7 @@ import {
   indexByNo,
   isAlwaysLearnedNo,
   type Spell,
-  type SpellMethodMap,
+  type MethodMapTarget,
   renderSpellMethod,
 } from "../lib/spell";
 import type { FilterTypes, SpellStatusArray } from "@/lib/interface";
@@ -14,6 +14,7 @@ import SpellItem from "./SpellItem.vue";
 import { loadSetting, saveSetting } from "../lib/setting";
 
 const props = defineProps<{
+  focusedSlot: number | null;
   filterTypes: FilterTypes;
   level: number;
   orderByLevel: boolean;
@@ -26,19 +27,29 @@ const props = defineProps<{
   unlearnedUsersMap: Map<number, { name: string; color: string }[]>;
   isPartyModeActive: boolean;
   showPatchVersion: boolean;
+  showMainScenarioUnlocks: boolean;
   showUnlearnedUsers: boolean;
 }>();
 const emit = defineEmits<{
   (e: "change", i: number, status: boolean): void;
   (e: "clearFilter"): void;
   (e: "search", keyword: string): void;
-  (e: "openMap", payload: { spellName: string; method: SpellMethodMap }): void;
+  (e: "openMap", payload: { spellName: string; method: MethodMapTarget }): void;
 }>();
 
-const notLearnedOnly = ref(loadSetting<boolean>("notLearnedOnly") ?? true);
+const partyNotLearnedOnly = ref(loadSetting<boolean>("notLearnedOnly") ?? true);
+const userNotLearnedOnly = ref(true);
+watch(() => props.focusedSlot, () => { userNotLearnedOnly.value = true; });
+const notLearnedOnly = computed({
+  get: () => props.focusedSlot === null ? partyNotLearnedOnly.value : userNotLearnedOnly.value,
+  set: (value: boolean) => {
+    if (props.focusedSlot === null) partyNotLearnedOnly.value = value;
+    else userNotLearnedOnly.value = value;
+  },
+});
 const hideSpecialColor = ref(loadSetting<boolean>("hide-special-color") ?? true);
 
-watch(notLearnedOnly, (newVal) => {
+watch(partyNotLearnedOnly, (newVal) => {
   saveSetting("notLearnedOnly", newVal);
 });
 watch(hideSpecialColor, (newVal) => {
@@ -221,6 +232,7 @@ const allLearned = computed(() =>
       :unlearnedUsers="props.unlearnedUsersMap.get(Number(spell.no))"
       :showUnlearnedCount="props.isPartyModeActive"
       :showPatchVersion="props.showPatchVersion"
+      :showMainScenarioUnlocks="props.showMainScenarioUnlocks"
       :showUnlearnedUsers="showUnlearnedUsers"
       @change="emit('change', indexByNo(spell.no), $event)"
       @search="emit('search', $event)"

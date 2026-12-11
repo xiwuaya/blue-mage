@@ -86,7 +86,7 @@ const percent = computed(() => {
   user-select: none;
   display: flex;
   flex-wrap: wrap;
-  width: 320px;
+  width: 100%;
   margin-bottom: 20px;
   flex-shrink: 0;
   background: #2b2b2b;
@@ -117,7 +117,7 @@ const percent = computed(() => {
 .spell {
   position: relative;
   height: 64px;
-  width: 80px;
+  width: 25%;
   padding-top: 10px;
   padding-left: 24px;
   box-sizing: border-box;

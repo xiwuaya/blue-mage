@@ -1,12 +1,15 @@
 <script setup lang="ts">
-import { renderSpellMethod, SpellType } from "../lib/spell";
-import type { SpellMethod, SpellMethodMap } from "../lib/spell";
+import { renderSpellMethod, encounterMap, questMap } from "../lib/spell";
+import type { SpellMethod, MethodMapTarget } from "../lib/spell";
 import { typeIcon } from "../icon";
-import mapIcon from "../assets/icons/map.svg";
-import { computed } from "vue";
+import MapButton from "./MapButton.vue";
+import QuestFlowPanel from "./QuestFlowPanel.vue";
+import { questFlow } from "../lib/questFlow";
+import { computed, ref } from "vue";
 
 const props = defineProps<{
   method: SpellMethod;
+  showMainScenarioUnlocks: boolean;
 }>();
 
 const text = computed(() => renderSpellMethod(props.method));
@@ -36,14 +39,13 @@ const textColor = computed(() => {
 // 1. 定义向外抛出的 search 事件
 const emit = defineEmits<{
   (e: "search", keyword: string): void;
-  (e: "openMap", method: SpellMethodMap): void;
+  (e: "openMap", method: MethodMapTarget): void;
 }>();
 
-// 点击地图图标：把该途径抛给上层，由 MapModal 打开地图
-const handleOpenMap = () => {
-  emit("openMap", props.method as SpellMethodMap);
-};
-
+const flow = computed(() => questFlow(props.method));
+const flowOpen = ref(false);
+const encounter = computed(() => encounterMap(props.method));
+const pickup = computed(() => questMap(props.method, props.showMainScenarioUnlocks));
 // 2. 提取地点或副本名称作为搜索关键词，过滤掉特殊途径（因为描述太长）
 const searchKeyword = computed(() => {
   // --- 新增：如果是 fate 类型，强制优先使用 map 字段 ---
@@ -80,15 +82,14 @@ const handleSearch = () => {
       {{ text }} <sup>Lv.{{ props.method.level }}</sup>
     </span>
 
-    <!-- 地图类途径：在途径文本后单独显示地图图标 -->
-    <img
-      v-if="props.method.type === SpellType.Map"
-      class="map"
-      :src="mapIcon"
-      alt="在地图中查看"
-      title="在地图中查看"
-      @click.stop="handleOpenMap"
-    />
+    <MapButton v-if="encounter" :target="encounter"
+      :purpose="method.type === 'map' ? '怪物位置' : '刷新点'"
+      @open="emit('openMap', $event)" />
+    <MapButton v-if="pickup" :target="pickup" @open="emit('openMap', $event)" />
+
+    <button v-if="flow" type="button" class="flow-link" aria-haspopup="dialog"
+      @click.stop="flowOpen = true">解锁流程</button>
+    <QuestFlowPanel v-if="flowOpen && flow" :duty="searchKeyword" :steps="flow" @close="flowOpen = false" />
 
     <p v-if="!!props.method.note" class="note">{{ props.method.note }}</p>
   </div>
@@ -96,9 +97,13 @@ const handleSearch = () => {
 
 <style scoped>
 .wrap {
+  position: relative;
   margin: 0;
   line-height: 24px;
 }
+
+.flow-link { color: #ffce77; background: transparent; border: 0; padding: 4px 6px; cursor: pointer; }
+.flow-link:hover { text-decoration: underline; }
 
 .type {
   width: 16px;
@@ -112,24 +117,6 @@ const handleSearch = () => {
   font-size: 0.75rem;
   opacity: 0.75;
   margin-left: 20px;
-}
-
-.map {
-  width: 16px;
-  height: 16px;
-  margin-left: 4px;
-  vertical-align: middle;
-  /* 悬停高亮：提亮图标 + 金色辉光（金色取自项目强调色 #ffbe31）
-     这里用 filter 而不是项目其它图标用的 mask 方案：
-     map.svg 作为 mask 时整块不可见，实测无效。 */
-  filter: brightness(1);
-  transition: filter 0.2s;
-  cursor: pointer;
-}
-
-.map:hover {
-  filter: brightness(1.4) drop-shadow(0 0 2px rgba(255, 190, 49, 0.85));
-  transform: scale(1.1);
 }
 
 /* 5. 新增可点击元素的交互样式 */

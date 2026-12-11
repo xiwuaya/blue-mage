@@ -11,6 +11,7 @@ const props = defineProps<{
   spellStatus: SpellStatusArray;
   isExpanded: boolean; // --- 新增：接收从 App.vue 传来的折叠状态 ---
   showPatchVersion: boolean;
+  showMainScenarioUnlocks: boolean;
 }>();
 
 const emit = defineEmits<{
@@ -18,6 +19,7 @@ const emit = defineEmits<{
   (e: "update:isExpanded", val: boolean): void; // --- 新增：向父组件汇报折叠状态的更改 ---
   (e: "batchChange", patch: string, status: boolean): void; // --- 新增批量事件 ---
   (e: "update:showPatchVersion", val: boolean): void;
+  (e: "update:showMainScenarioUnlocks", val: boolean): void;
 }>();
 
 
@@ -88,28 +90,31 @@ const width = (learned: number, total: number) => {
       <span class="collapse-icon">{{ isExpanded ? '▼' : '▶' }}</span> 更多设置
     </Title>
 
-    <div 
-      v-for="(counter, patch) in progress" 
-      :key="patch" 
-      class="item"
-      v-show="isExpanded" 
-    >
-      <span>
-        <patch-version v-if="patch !== 'all'" :version="patch" />
-        <template v-else>总体</template>
-      </span>
-      <div class="detail">
-        <button class="button" @click="batchSetSpell(false, patch)">
-          清空
-        </button>
-        <div class="progress" :title="`${counter.learned}/${counter.total}`">
-          <div :style="{ width: width(counter.learned, counter.total) }"></div>
+    <section v-show="isExpanded" class="settings-card">
+      <h4>技能进度</h4>
+      <div
+        v-for="(counter, patch) in progress"
+        :key="patch"
+        class="item"
+      >
+        <span>
+          <patch-version v-if="patch !== 'all'" :version="patch" />
+          <template v-else>总体</template>
+        </span>
+        <div class="detail">
+          <button class="button" @click="batchSetSpell(false, patch)">
+            清空
+          </button>
+          <div class="progress" :title="`${counter.learned}/${counter.total}`">
+            <div :style="{ width: width(counter.learned, counter.total) }"></div>
+          </div>
+          <button class="button" @click="batchSetSpell(true, patch)">全选</button>
         </div>
-        <button class="button" @click="batchSetSpell(true, patch)">全选</button>
       </div>
-    </div>
+    </section>
 
-    <div class="extra-setting" v-show="isExpanded">
+    <section v-show="isExpanded" class="settings-card extra-setting">
+      <h4>显示选项</h4>
       <div 
         class="order" 
         :class="{ checked: props.showPatchVersion }"
@@ -118,23 +123,30 @@ const width = (learned: number, total: number) => {
         <Indicator :checked="props.showPatchVersion" bordered />
         在技能名前显示版本号和详情页
       </div>
-    </div>
+      <button type="button" class="order unlock-setting" role="checkbox"
+        :aria-checked="props.showMainScenarioUnlocks"
+        :class="{ checked: props.showMainScenarioUnlocks }"
+        @click="emit('update:showMainScenarioUnlocks', !props.showMainScenarioUnlocks)">
+        <Indicator :checked="props.showMainScenarioUnlocks" bordered />
+        显示主线副本的解锁途径
+      </button>
+    </section>
   </div>
 </template>
 
 <style scoped>
 .wrap {
   user-select: none;
-  display: flex;
-  flex-wrap: wrap;
-  width: 320px;
-  margin-bottom: 20px;
-  flex-shrink: 0;
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  margin-bottom: 10px;
   background: #2b2b2b;
 }
 
 /* --- 新增：折叠标题和箭头的专属样式 --- */
 .collapsible-title {
+  margin-bottom: 0;
   cursor: pointer;
   transition: opacity 0.2s;
   width: 100%; /* 确保标题占满整行 */
@@ -152,7 +164,10 @@ const width = (learned: number, total: number) => {
 .item {
   width: 100%;
   display: flex;
-  margin-bottom: 5px;
+}
+
+.item + .item {
+  margin-top: 5px;
 }
 
 .item > span {
@@ -188,16 +203,19 @@ const width = (learned: number, total: number) => {
 }
 
 /* --- 新增：底部选项的样式 --- */
-.extra-setting {
-  width: 100%;
-  margin-top: 15px;
-}
 .extra-setting .order {
   display: flex;
   align-items: center;
   cursor: pointer;
   font-size: 0.9rem;
   color: #ccc;
+}
+.unlock-setting {
+  margin-top: 6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
 }
 .extra-setting .indicator {
   margin-right: 6px;

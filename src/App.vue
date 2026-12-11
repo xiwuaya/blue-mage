@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { resolveMapLink } from "./lib/mapLink";
 import Book from "./components/Book.vue";
 import SpellList from "./components/SpellList.vue";
 import Filter from "./components/Filter.vue";
@@ -7,7 +8,7 @@ import PartyModal from "./components/PartyModal.vue";
 import { loadSetting, saveSetting } from "./lib/setting";
 import { defineAsyncComponent, onBeforeMount, onMounted, ref, computed, watch } from "vue";
 import type { FilterTypes } from "./lib/interface";
-import type { SpellMethodMap } from "./lib/spell";
+import type { MethodMapTarget } from "./lib/spell";
 import Progress from "./components/Progress.vue";
 import { useSpellSync } from "./lib/useSpellSync";
 
@@ -19,16 +20,8 @@ const MapModal = defineAsyncComponent(() => import("./components/MapModal.vue"))
 
 const {
   spellStatus,
-  partyData,
-  partyNames,
-  partyColors,
-  partyVisibilityStates,
-  user1Name,
-  user1VisibilityState,
-  user1Spells,
-  mainUserSlot,
   mainUserName,
-  setMainUser,
+  focusedSlot,
   unlearnedCountMap,
   unlearnedNamesMap,
   unlearnedUsersMap,
@@ -37,7 +30,16 @@ const {
   handleBatchStatusChange
 } = useSpellSync();
 
-const filter = ref("");
+const partyFilter = ref("");
+const userFilter = ref("");
+const filter = computed({
+  get: () => focusedSlot.value === null ? partyFilter.value : userFilter.value,
+  set: (value: string) => {
+    if (focusedSlot.value === null) partyFilter.value = value;
+    else userFilter.value = value;
+  },
+});
+watch(focusedSlot, () => { userFilter.value = ""; });
 const filterTypes = ref<FilterTypes>({
   carnivale: true,
   map: true,
@@ -54,13 +56,14 @@ const orderByUnlearned = ref(loadSetting<boolean>("order-by-unlearned") ?? false
 
 const showMoreConfig = ref(loadSetting<boolean>("show-more-config") ?? false);
 const showPatchVersion = ref(loadSetting<boolean>("show-patch-version") ?? false);
+const showMainScenarioUnlocks = ref(loadSetting<boolean>("show-main-scenario-unlocks") ?? false);
 const showUnlearnedUsers = ref(loadSetting<boolean>("show-unlearned-users") ?? false)
 
 const showHelpModal = ref(false);
 const showPartyModal = ref(false);
 
 // 当前要在地图中查看的途径；为 null 表示关闭地图弹窗
-const mapTarget = ref<{ spellName: string; method: SpellMethodMap } | null>(null);
+const mapTarget = ref<{ spellName: string; method: MethodMapTarget } | null>(null);
 // 监听持久化配置自动保存
 
 watch(level, val => saveSetting("level", val));
@@ -70,6 +73,7 @@ watch(orderByUnlearned, val => saveSetting("order-by-unlearned", val));
 
 watch(showMoreConfig, val => saveSetting("show-more-config", val));
 watch(showPatchVersion, val => saveSetting("show-patch-version", val));
+watch(showMainScenarioUnlocks, val => saveSetting("show-main-scenario-unlocks", val));
 watch(showUnlearnedUsers, val => saveSetting("show-unlearned-users", val));
 
 onBeforeMount(() => {
@@ -83,8 +87,10 @@ onBeforeMount(() => {
 // 帮助弹窗的判定挪到 onMounted：SSR 不执行生命周期钩子，服务端 HTML 里永远
 // 没有弹窗，留在 onBeforeMount 会让新访客首屏必然产生一次 hydration 不一致。
 onMounted(() => {
+  const params = new URLSearchParams(location.search);
+  mapTarget.value = resolveMapLink(params) ?? null;
   const hasSeenHelp = loadSetting<boolean>("has-seen-help");
-  if (!hasSeenHelp) {
+  if (!hasSeenHelp && !mapTarget.value) {
     showHelpModal.value = true;
     saveSetting("has-seen-help", true);
   }
@@ -92,7 +98,7 @@ onMounted(() => {
   // ?search= 深链：技能详情页的「在查询工具中打开」会把技能名放进 query。
   // 必须挂在 onMounted 而不是 setup / onBeforeMount —— 预渲染不读 URL，
   // 提前改 filter 会造成首屏 hydration 不一致。
-  const q = new URLSearchParams(location.search).get("search");
+  const q = params.get("search");
   if (q) filter.value = q;
 });
 
@@ -107,10 +113,9 @@ const handleTypeChange = (type: string, checked: boolean) => {
 <template>
   <section>
     <aside>
-      <!-- 主用户防呆横幅：浏览他人视角时常驻提示，防止把自己的进度记到别人头上 -->
-      <div v-if="mainUserSlot !== 0" class="main-user-banner">
-        <span>当前以「{{ mainUserName }}」的视角浏览，主页勾选记录的是 TA 的存档</span>
-        <span class="switch-back-btn" @click="setMainUser(0)" title="切回用户 1">切回</span>
+      <div v-if="focusedSlot !== null" class="main-user-banner">
+        <span>当前浏览的是“{{ mainUserName }}”的存档，修改只对“{{ mainUserName }}”生效</span>
+        <button class="switch-back-btn" @click="focusedSlot = null">返回多人视图</button>
       </div>
       <div class="sponsor-banner" @click="showHelpModal = true">
         <span>首次使用请点此查看帮助</span>
@@ -123,6 +128,7 @@ const handleTypeChange = (type: string, checked: boolean) => {
         :spellStatus="spellStatus" 
         v-model:isExpanded="showMoreConfig"
         v-model:showPatchVersion="showPatchVersion"
+        v-model:showMainScenarioUnlocks="showMainScenarioUnlocks"
         @change="handleStatusChange" 
         @batchChange="handleBatchStatusChange"
       />
@@ -142,19 +148,21 @@ const handleTypeChange = (type: string, checked: boolean) => {
         @openConfig="showPartyModal = true" 
       />
     </aside>
-    <SpellList 
+    <SpellList
+      :focusedSlot="focusedSlot"
       :filter="filter" 
       :filterTypes="filterTypes" 
       :level="level"
       :orderByLevel="orderByLevel"
       :minUnlearned="minUnlearned" 
       :spellStatus="spellStatus"
-      :orderByUnlearned="orderByUnlearned" 
+      :orderByUnlearned="isPartyModeActive && orderByUnlearned"
       :unlearnedCountMap="unlearnedCountMap"
       :unlearnedNamesMap="unlearnedNamesMap"
       :unlearnedUsersMap="unlearnedUsersMap"
       :isPartyModeActive="isPartyModeActive"
       :showPatchVersion="showPatchVersion"
+      :showMainScenarioUnlocks="showMainScenarioUnlocks"
       :showUnlearnedUsers="showUnlearnedUsers"
       @change="handleStatusChange"
       @clearFilter="filter = ''"
@@ -194,7 +202,7 @@ const handleTypeChange = (type: string, checked: boolean) => {
               <li><span class="color-def text-grey">灰色代表确定无法学会的途径，以免后人重复实验</span></li>
             </ul>
             <p>
-              本网页内容最近一次更新于<strong>2026年11月23日</strong>（7.58版本）。有对网页的建议反馈、或帮忙提供新的学习途径样本，可以<a href="https://docs.qq.com/sheet/DSE1BTnd5YkNJeGNk" target="_blank"
+              本网页内容最近一次更新于<strong>2026年12月5日</strong>（7.59版本）。有对网页的建议反馈、或帮忙提供新的学习途径样本，可以<a href="https://docs.qq.com/sheet/DSE1BTnd5YkNJeGNk" target="_blank"
                 rel="noopener noreferrer">点此提出</a>
             </p>
             <p>
@@ -210,13 +218,6 @@ const handleTypeChange = (type: string, checked: boolean) => {
   </Teleport>
 
   <PartyModal 
-    v-model:user1Spells="user1Spells" 
-    v-model:user1Name="user1Name"
-    v-model:partyData="partyData" 
-    v-model:partyNames="partyNames" 
-    v-model:partyColors="partyColors"
-    v-model:user1VisibilityState="user1VisibilityState"
-    v-model:partyVisibilityStates="partyVisibilityStates"
     :filterTypes="filterTypes"
     :orderByUnlearned="orderByUnlearned"
     :show="showPartyModal"
@@ -237,7 +238,7 @@ const handleTypeChange = (type: string, checked: boolean) => {
 html { font-size: 16px; }
 body { background: #2b2b2b; color: #fff; margin: 0; }
 #app { font-family: "Avenir", Helvetica, Arial, sans-serif; padding: 20px; }
-#app aside { width: 320px; }
+#app aside { width: 320px; max-width: 100%; }
 @media (min-width: 1000px) {
   #app { padding-left: 360px; }
   #app aside { position: fixed; top: 20px; left: 20px; max-height: calc(100vh - 40px); overflow-y: auto; }
@@ -247,11 +248,22 @@ body { background: #2b2b2b; color: #fff; margin: 0; }
 input { padding: 0 10px; border: 0; outline: 0; line-height: 32px; background: #333; color: #fff; border-radius: 16px; box-sizing: border-box; }
 input:focus { box-shadow: 0 0 2px #ffbe31; }
 input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; }
+.settings-card {
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid #515151;
+  border-radius: 8px;
+  background: #323232;
+}
+.settings-card > h4 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
 .search { width: 100%; margin-bottom: 20px; }
 .sponsor-banner { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; padding: 8px 12px; background: rgba(255, 190, 49, 0.1); border-left: 4px solid #ffbe31; border-radius: 4px; font-size: 0.9rem; }
 /* 主用户横幅：视觉上比帮助横幅更醒目一档，提示当前不是自己的存档 */
 .main-user-banner { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 15px; padding: 8px 12px; background: rgba(255, 190, 49, 0.2); border: 1px solid #ffbe31; border-radius: 4px; font-size: 0.9rem; }
-.switch-back-btn { color: #ffbe31; font-weight: bold; cursor: pointer; text-decoration: underline; white-space: nowrap; }
+.switch-back-btn { background: transparent; border: 0; color: #ffbe31; font-weight: bold; cursor: pointer; text-decoration: underline; white-space: nowrap; }
 .switch-back-btn:hover { color: #fff; }
 .help-icon { width: 22px; height: 22px; background-color: #ffbe31; color: #1a1a1a; border-radius: 50%; text-align: center; line-height: 22px; font-weight: bold; cursor: pointer; transition: all 0.2s; }
 .help-icon:hover { transform: scale(1.1); }
