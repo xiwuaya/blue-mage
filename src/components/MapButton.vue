@@ -1,19 +1,22 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import type { MethodMapTarget } from "../lib/spell";
+import type { QuestMapTarget } from "../lib/questFlow";
 import mapIcon from "../assets/icons/map.svg";
 
-const props = defineProps<{ target: MethodMapTarget; purpose?: string }>();
-const emit = defineEmits<{ (e: "open", target: MethodMapTarget): void }>();
+const props = defineProps<{ target: QuestMapTarget; purpose?: string }>();
+const emit = defineEmits<{ (e: "open", target: QuestMapTarget): void }>();
 const dismissed = ref(false);
 const preview = computed(() => {
   const { label, map, positions } = props.target;
   const heading = [props.purpose, label, map].filter(Boolean).join(" · ");
+  const flowHint = props.target.steps && props.target.steps.length > 1
+    ? ` · 解锁流程 ${props.target.steps.length} 步`
+    : "";
   const coordinates = positions.slice(0, 3).map(([x, y, z]) =>
     `(X:${x}, Y:${y}${z ? `, Z:${z}` : ""})`
   ).join("、");
-  if (positions.length === 1) return `${heading} ${coordinates}`;
-  return `${heading} · 共 ${positions.length} 个位置：${coordinates}${positions.length > 3 ? "…" : ""}`;
+  if (positions.length === 1) return `${heading}${flowHint} ${coordinates}`;
+  return `${heading}${flowHint} · 共 ${positions.length} 个位置：${coordinates}${positions.length > 3 ? "…" : ""}`;
 });
 
 function open() {

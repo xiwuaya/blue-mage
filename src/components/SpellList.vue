@@ -6,9 +6,9 @@ import {
   indexByNo,
   isAlwaysLearnedNo,
   type Spell,
-  type MethodMapTarget,
   renderSpellMethod,
 } from "../lib/spell";
+import type { QuestMapTarget } from "../lib/questFlow";
 import type { FilterTypes, SpellStatusArray } from "@/lib/interface";
 import SpellItem from "./SpellItem.vue";
 import { loadSetting, saveSetting } from "../lib/setting";
@@ -34,7 +34,7 @@ const emit = defineEmits<{
   (e: "change", i: number, status: boolean): void;
   (e: "clearFilter"): void;
   (e: "search", keyword: string): void;
-  (e: "openMap", payload: { spellName: string; method: MethodMapTarget }): void;
+  (e: "openMap", payload: { spellName: string; method: QuestMapTarget }): void;
 }>();
 
 const partyNotLearnedOnly = ref(loadSetting<boolean>("notLearnedOnly") ?? true);

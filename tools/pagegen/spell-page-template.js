@@ -100,6 +100,8 @@ function methodColor(m) {
 const dutyUnlocks = require("../data/duty-unlocks.json");
 const questFlows = require("../data/quest-flows.json");
 
+// 角色/前置判定与 src/lib/questFlow.ts 的 questFlowSteps 重复，
+// 修改时两处要保持一致（同 methodText 与 renderSpellMethod 的既有约定）。
 function questFlowDetails(pickup, url) {
   const steps = !pickup?.mainScenario && questFlows.flows[pickup?.questId];
   if (!steps) return "";
@@ -107,7 +109,7 @@ function questFlowDetails(pickup, url) {
   const alternatives = new Set(steps.flatMap(id => nodes[id].join === "any" ? nodes[id].parents : []));
   const items = steps.map(id => {
     const q = nodes[id];
-    const role = id === pickup.questId ? "副本解锁任务" : q.main ? "主线进度要求" :
+    const role = id === steps[steps.length - 1] ? "副本解锁任务" : q.main ? "主线进度要求" :
       alternatives.has(id) ? "备选前置" : q.parents.length ? "支线任务" : "从这里开始";
     const condition = q.parents.length > 1 ? `<div>${q.join === "any" ? "完成其一" : "均需完成"}：${q.parents.map(p => `第${steps.indexOf(p) + 1}步「${esc(nodes[p].name)}」`).join("、")}</div>` : "";
     const map = q.position ? `<a data-detail-map aria-haspopup="dialog" href="${esc(url)}&amp;questStep=${id}">${esc(q.map)} (X:${esc(q.position[0])}, Y:${esc(q.position[1])}) · 地图</a>` : "";

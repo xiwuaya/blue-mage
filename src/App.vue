@@ -8,7 +8,7 @@ import PartyModal from "./components/PartyModal.vue";
 import { loadSetting, saveSetting } from "./lib/setting";
 import { defineAsyncComponent, onBeforeMount, onMounted, ref, computed, watch } from "vue";
 import type { FilterTypes } from "./lib/interface";
-import type { MethodMapTarget } from "./lib/spell";
+import type { QuestMapTarget } from "./lib/questFlow";
 import Progress from "./components/Progress.vue";
 import { useSpellSync } from "./lib/useSpellSync";
 
@@ -63,7 +63,7 @@ const showHelpModal = ref(false);
 const showPartyModal = ref(false);
 
 // 当前要在地图中查看的途径；为 null 表示关闭地图弹窗
-const mapTarget = ref<{ spellName: string; method: MethodMapTarget } | null>(null);
+const mapTarget = ref<{ spellName: string; method: QuestMapTarget } | null>(null);
 // 监听持久化配置自动保存
 
 watch(level, val => saveSetting("level", val));
@@ -202,7 +202,7 @@ const handleTypeChange = (type: string, checked: boolean) => {
               <li><span class="color-def text-grey">灰色代表确定无法学会的途径，以免后人重复实验</span></li>
             </ul>
             <p>
-              本网页内容最近一次更新于<strong>2026年12月5日</strong>（7.59版本）。有对网页的建议反馈、或帮忙提供新的学习途径样本，可以<a href="https://docs.qq.com/sheet/DSE1BTnd5YkNJeGNk" target="_blank"
+              本网页内容最近一次更新于<strong>2026年12月12日</strong>（7.59版本）。有对网页的建议反馈、或帮忙提供新的学习途径样本，可以<a href="https://docs.qq.com/sheet/DSE1BTnd5YkNJeGNk" target="_blank"
                 rel="noopener noreferrer">点此提出</a>
             </p>
             <p>
