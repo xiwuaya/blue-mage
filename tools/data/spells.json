@@ -2416,6 +2416,24 @@
         "level": 50,
         "note": "无读条瞬发",
         "color": "red"
+      },
+      {
+        "type": "levequests",
+        "map": "龙堡参天高地",
+        "rank": null,
+        "position": null,
+        "mob": "大规模引导任务：找回逃走的陆行鸟 - 七点南加",
+        "level": 52,
+        "note": "未确定可习得",
+        "color":"red",
+        "questStart": {
+          "npc": "艾洛因",
+          "map": "伊修加德基础层",
+          "position": [
+            10.1,
+            10.3
+          ]
+        }
       }
     ]
   },
