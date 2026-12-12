@@ -228,7 +228,7 @@ const getFilterKey = (method: any): keyof FilterTypes => {
   if (method.type === 'fate' || method.type === 'hunt' || method.type === 'treasure' || method.type === 'guildhests' || method.type === 'jobquest' ) {
     return 'other';
   }
-  if (method.type === 'special') {
+  if (method.type === 'special' || method.type === 'totem') {
     return 'carnivale';
   }
   return method.type as keyof FilterTypes;

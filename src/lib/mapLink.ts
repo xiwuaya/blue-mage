@@ -2,6 +2,7 @@ import { encounterMap, questMap, spells } from "./spell";
 import type { MethodMapTarget } from "./spell";
 import { questFlowSteps } from "./questFlow";
 import type { QuestMapTarget } from "./questFlow";
+import { totemMap } from "./totem";
 
 export function resolveMapLink(
   params: URLSearchParams
@@ -40,6 +41,12 @@ export function resolveMapLink(
 
   if (map === "encounter") {
     const target = encounterMap(selected);
+    if (!target) return;
+    return { spellName: spell.spell, method: target };
+  }
+
+  if (map === "totem") {
+    const target = totemMap(selected);
     if (!target) return;
     return { spellName: spell.spell, method: target };
   }

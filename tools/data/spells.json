@@ -571,7 +571,7 @@
     "icon_book_hr1": "072224_hr1.png",
     "method": [
       {
-        "type": "special",
+        "type": "totem",
         "text": "学习 10 个技能后可从[乌尔达哈来生回廊]的[异男子嘎希迦]处获得[天青图腾]",
         "level": 1,
         "color": "yellow"
@@ -1064,7 +1064,7 @@
     "icon_book_hr1": "072229_hr1.png",
     "method": [
       {
-        "type": "special",
+        "type": "totem",
         "text": "学习 5 个技能后可从[乌尔达哈来生回廊]的[异男子嘎希迦]处获得[天青图腾]",
         "level": 1,
         "color": "yellow"
@@ -1188,7 +1188,7 @@
     "icon_book_hr1": "072227_hr1.png",
     "method": [
       {
-        "type": "special",
+        "type": "totem",
         "text": "学习 20 个技能后可从[乌尔达哈来生回廊]的[异男子嘎希迦]处获得[天青图腾]",
         "level": 1,
         "color": "yellow"
@@ -1661,7 +1661,7 @@
     "icon_book_hr1": "072235_hr1.png",
     "method": [
       {
-        "type": "special",
+        "type": "totem",
         "text": "学习 10 个技能后可从[乌尔达哈来生回廊]的[异男子嘎希迦]处获得[天青图腾]",
         "level": 1,
         "color": "yellow"
@@ -2207,7 +2207,7 @@
     "icon_book_hr1": "072233_hr1.png",
     "method": [
       {
-        "type": "special",
+        "type": "totem",
         "text": "完成 10 种假面狂欢关卡后可从[乌尔达哈来生回廊]的[异男子嘎希迦]处获得[天青图腾]",
         "level": 1,
         "color": "yellow"
@@ -2361,7 +2361,7 @@
     "icon_book_hr1": "072234_hr1.png",
     "method": [
       {
-        "type": "special",
+        "type": "totem",
         "text": "完成 20 种假面狂欢关卡后可从[乌尔达哈来生回廊]的[异男子嘎希迦]处获得[天青图腾]",
         "level": 1,
         "color": "yellow"
@@ -3572,7 +3572,7 @@
     "icon_book_hr1": "072272_hr1.png",
     "method": [
       {
-        "type": "special",
+        "type": "totem",
         "text": "学习 50 个技能后可从[乌尔达哈来生回廊]的[异男子嘎希迦]处获得[天青图腾]",
         "level": 1,
         "color": "yellow"
@@ -3591,7 +3591,7 @@
     "icon_book_hr1": "072273_hr1.png",
     "method": [
       {
-        "type": "special",
+        "type": "totem",
         "text": "完成 30 个假面狂欢关卡后可从[乌尔达哈来生回廊]的[异男子嘎希迦]处获得[天青图腾]",
         "level": 1,
         "color": "yellow"
@@ -4095,7 +4095,7 @@
     "icon_book_hr1": "072289_hr1.png",
     "method": [
       {
-        "type": "special",
+        "type": "totem",
         "text": "达到 70 级后可从[乌尔达哈来生回廊]的[异男子嘎希迦]处获得[天青图腾]",
         "level": 70,
         "color": "yellow"
@@ -4308,7 +4308,7 @@
     "icon_book_hr1": "072296_hr1.png",
     "method": [
       {
-        "type": "special",
+        "type": "totem",
         "text": "学习 100 个技能后可从[乌尔达哈来生回廊]的[异男子嘎希迦]处获得[天青图腾]",
         "level": 70,
         "color": "yellow"
@@ -4495,7 +4495,7 @@
     "icon_book_hr1": "072301_hr1.png",
     "method": [
       {
-        "type": "special",
+        "type": "totem",
         "text": "学习 100 个技能后可从[乌尔达哈来生回廊]的[异男子嘎希迦]处获得[天青图腾]",
         "level": 70,
         "color": "yellow"
@@ -4788,7 +4788,7 @@
     "icon_book_hr1": "072310_hr1.png",
     "method": [
       {
-        "type": "special",
+        "type": "totem",
         "text": "达到 80 级后可从[乌尔达哈来生回廊]的[异男子嘎希迦]处获得[天青图腾]",
         "level": 80,
         "color": "yellow"
@@ -4987,7 +4987,7 @@
     "icon_book_hr1": "072318_hr1.png",
     "method": [
       {
-        "type": "special",
+        "type": "totem",
         "text": "学习 120 个技能后可从[乌尔达哈来生回廊]的[异男子嘎希迦]处获得[天青图腾]",
         "level": 80,
         "color": "yellow"

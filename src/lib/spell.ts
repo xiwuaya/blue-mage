@@ -12,6 +12,7 @@ export enum SpellType {
   Trail = "trail",
   FATE = "fate",
   Special = "special",
+  Totem = "totem", //新增：图腾兑换
   Treasure = "treasure", // 新增：寻宝
   Guildhests = "guildhests", //新增：行会令
   Hunt = "hunt", //新增：怪物狩猎
@@ -68,11 +69,17 @@ export interface SpellMethodSpecial extends SpellMethodBase {
   text: string;
 }
 
+export interface SpellMethodTotem extends SpellMethodBase {
+  type: SpellType.Totem;
+  text: string;
+}
+
 
 // 3. 将其加入联合类型
 export type SpellMethod =
   | SpellMethodMap
   | SpellMethodSpecial
+  | SpellMethodTotem
   | SpellMethodFate
   | SpellMethodInstance
 
@@ -155,6 +162,7 @@ export function renderSpellMethod(method: SpellMethod) {
       return `${method.map}${posText} - ${method.name} - ${method.mob}`;
     }
     case SpellType.Special:
+    case SpellType.Totem:
       return `${method.text}`;
   }
 }

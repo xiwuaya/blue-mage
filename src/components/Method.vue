@@ -4,6 +4,7 @@ import type { SpellMethod } from "../lib/spell";
 import { typeIcon } from "../icon";
 import { questFlowSteps } from "../lib/questFlow";
 import type { QuestMapTarget } from "../lib/questFlow";
+import { totemMap } from "../lib/totem";
 import MapButton from "./MapButton.vue";
 import { computed } from "vue";
 
@@ -44,6 +45,7 @@ const emit = defineEmits<{
 
 const encounter = computed(() => encounterMap(props.method));
 const steps = computed(() => questFlowSteps(props.method));
+const totem = computed(() => totemMap(props.method));
 const pickup = computed<QuestMapTarget | undefined>(() => {
   const base = questMap(props.method, props.showMainScenarioUnlocks);
   if (!base) return;
@@ -94,6 +96,7 @@ const handleSearch = () => {
       :purpose="method.type === 'map' ? '怪物位置' : '刷新点'"
       @open="emit('openMap', $event)" />
     <MapButton v-if="pickup" :target="pickup" @open="emit('openMap', $event)" />
+    <MapButton v-if="totem" :target="totem" @open="emit('openMap', $event)" />
 
     <p v-if="!!props.method.note" class="note">{{ props.method.note }}</p>
   </div>

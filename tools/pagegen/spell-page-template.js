@@ -31,6 +31,7 @@ const TYPE_LABELS = {
   trail: "讨伐战",
   fate: "危命任务",
   special: "特殊",
+  totem: "图腾",
   treasure: "寻宝",
   guildhests: "行会令",
   hunt: "怪物狩猎",
@@ -81,6 +82,7 @@ function methodText(m) {
     case "fate":
       return `${m.map} - ${m.name} - ${m.mob}`;
     case "special":
+    case "totem":
       return `${m.text}`;
     default:
       return m.name || m.map || m.text || "";
@@ -99,6 +101,7 @@ function methodColor(m) {
 
 const dutyUnlocks = require("../data/duty-unlocks.json");
 const questFlows = require("../data/quest-flows.json");
+const totemExchange = require("../data/totem-exchange.json");
 
 // 角色/前置判定与 src/lib/questFlow.ts 的 questFlowSteps 重复，
 // 修改时两处要保持一致（同 methodText 与 renderSpellMethod 的既有约定）。
@@ -136,6 +139,9 @@ function methodMapLinks(method, url) {
     const spawn = method.type === "fate" ? fateSpawns[method.name] : huntSpawns[method.mob];
     const count = spawn && spawn.map === method.map ? spawn.positions.length : method.position?.length >= 2 ? 1 : 0;
     if (count) links.push(`<a data-detail-map aria-haspopup="dialog" href="${esc(url)}&amp;map=encounter">查看刷新点（${count}）</a>`);
+  }
+  if (method.type === "totem") {
+    links.push(`<a data-detail-map aria-haspopup="dialog" href="${esc(url)}&amp;map=totem">图腾兑换 · ${esc(totemExchange.npc)} · ${esc(totemExchange.map)} (X:${esc(totemExchange.position[0])}, Y:${esc(totemExchange.position[1])})</a>`);
   }
   return links.join(" ") + questFlowDetails(pickup, url);
 }
