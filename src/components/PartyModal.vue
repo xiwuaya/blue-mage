@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, shallowRef, watch, computed, nextTick, onBeforeUnmount } from 'vue';
-import { spells } from '@/lib/spell';
+import { spells, isGreyMethod, isRedMethod } from '@/lib/spell';
 import type { FilterTypes } from '@/lib/interface';
 import PartyGroupingWorker from '@/lib/partyGrouping.worker?worker';
 import type { PartyGroupResult } from '@/lib/partyGrouping';
@@ -14,6 +14,8 @@ const props = defineProps<{
   show: boolean;
   filterTypes: FilterTypes;
   orderByUnlearned: boolean;
+  // 「隐藏了糟糕的学习途径」开关：主列表与多人统计共用同一口径（ADR 0008）。
+  hideSpecialColor: boolean;
 }>();
 
 const emit = defineEmits<{
@@ -234,12 +236,19 @@ const getFilterKey = (method: any): keyof FilterTypes => {
   return method.type as keyof FilterTypes;
 };
 
-// 当前分类过滤下有效的技能编号。组队算法（buildAlgoInputData）与
-// 「应用该配置」的队伍预览共用这一口径，见 docs/adr/0007-party-preview-filtering.md。
+// 「可共同学习」口径下的有效技能编号：至少有一条途径同时满足
+//   1. 属于已启用的分类过滤；
+//   2. 不是灰色途径（确定无法学会，任何情况下都不计入）；
+//   3. 若「隐藏了糟糕的学习途径」开关开启，也不是红色途径。
+// 组队算法（buildAlgoInputData）与「应用该配置」的队伍预览共用这一口径，
+// 见 docs/adr/0007-party-preview-filtering.md、docs/adr/0008-grey-pathway-exclusion.md。
 const validSpellNos = computed<Set<number>>(() => {
   const set = new Set<number>();
   for (const spell of spells) {
-    if (spell.method.some((method) => props.filterTypes[getFilterKey(method)])) {
+    if (spell.method.some((method) =>
+      props.filterTypes[getFilterKey(method)] &&
+      !isGreyMethod(method) &&
+      !(props.hideSpecialColor && isRedMethod(method)))) {
       set.add(Number(spell.no));
     }
   }
@@ -621,6 +630,7 @@ const algoSourceSignature = computed(() =>
     members.value.slice().sort((a, b) => a.id - b.id).map(member =>
       [member.id, member.text === fullyLearned ? "" : member.text, member.visibility]),
     props.filterTypes,
+    props.hideSpecialColor,
     m.value,
   ]),
 );

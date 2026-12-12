@@ -167,6 +167,19 @@ export function renderSpellMethod(method: SpellMethod) {
   }
 }
 
+/**
+ * 途径颜色判定。数据里同时存在 "grey" / "#666" 这类写法，统一转小写比较。
+ *
+ * 灰色途径表示「确定无法学会」，任何统计口径都不得把它算作可学习途径；
+ * 红色途径表示「不建议考虑但仍可学会」，是否计入由「隐藏了糟糕的学习途径」
+ * 开关决定。见 docs/adr/0008-grey-pathway-exclusion.md。
+ */
+export const isGreyMethod = (method: { color?: string }) =>
+  ["grey", "#666"].includes((method.color || "").toLowerCase());
+
+export const isRedMethod = (method: { color?: string }) =>
+  ["red", "#ff0000"].includes((method.color || "").toLowerCase());
+
 export const learnedByNo = (spellStatus: SpellStatusArray, no: string) => {
   return spellStatus[indexByNo(no)] === 1;
 };

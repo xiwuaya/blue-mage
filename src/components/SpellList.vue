@@ -5,6 +5,8 @@ import {
   learnedByNo,
   indexByNo,
   isAlwaysLearnedNo,
+  isGreyMethod,
+  isRedMethod,
   type Spell,
   renderSpellMethod,
 } from "../lib/spell";
@@ -29,12 +31,14 @@ const props = defineProps<{
   showPatchVersion: boolean;
   showMainScenarioUnlocks: boolean;
   showUnlearnedUsers: boolean;
+  hideSpecialColor: boolean;
 }>();
 const emit = defineEmits<{
   (e: "change", i: number, status: boolean): void;
   (e: "clearFilter"): void;
   (e: "search", keyword: string): void;
   (e: "openMap", payload: { spellName: string; method: QuestMapTarget }): void;
+  (e: "update:hideSpecialColor", val: boolean): void;
 }>();
 
 const partyNotLearnedOnly = ref(loadSetting<boolean>("notLearnedOnly") ?? true);
@@ -47,13 +51,14 @@ const notLearnedOnly = computed({
     else userNotLearnedOnly.value = value;
   },
 });
-const hideSpecialColor = ref(loadSetting<boolean>("hide-special-color") ?? true);
+// 受控：开关由 App.vue 持有，主列表与多人模式统计共用同一口径（ADR 0008）。
+const hideSpecialColor = computed({
+  get: () => props.hideSpecialColor,
+  set: (value: boolean) => emit("update:hideSpecialColor", value),
+});
 
 watch(partyNotLearnedOnly, (newVal) => {
   saveSetting("notLearnedOnly", newVal);
-});
-watch(hideSpecialColor, (newVal) => {
-  saveSetting("hide-special-color", newVal);
 });
 
 type Mode = "search" | "notLearned" | "all";
@@ -67,7 +72,8 @@ const mode = computed<Mode>(() => {
   }
 });
 
-const hiddenColors = ['red', '#ff0000', 'grey', '#666'];
+// 红/灰途径在主列表里的显示与隐藏。灰色在多人统计中始终排除，红色跟随此开关。
+const isHiddenMethod = (method: { color?: string }) => isGreyMethod(method) || isRedMethod(method);
 
 // 将参数从 type: string 修改为 method: any (或具体的 SpellMethod 类型)
 const getFilterKey = (method: any): keyof FilterTypes => {
@@ -97,8 +103,8 @@ const filters: Record<Mode, (spell: Spell, index: number) => boolean> = {
     }
     return spell.method.some((m) => {
       const mAny = m as any;
-      const c = (mAny.color || '').toLowerCase();
-      if (['grey', '#666'].includes(c)) return false;
+      // 灰色途径确定无法学会，不提供搜索入口（与显示开关无关）。
+      if (isGreyMethod(mAny)) return false;
       const searchableTexts = [mAny.map, mAny.name, mAny.mob, mAny.rank].filter(Boolean);
       return searchableTexts.some(text => String(text).includes(keyword));
     });
@@ -117,10 +123,7 @@ const filters: Record<Mode, (spell: Spell, index: number) => boolean> = {
       meetsCountThreshold &&
       spell.method.some((m) => {
         if (!props.filterTypes[getFilterKey(m)]) return false;
-        if (hideSpecialColor.value) {
-          const c = ((m as any).color || '').toLowerCase();
-          if (hiddenColors.includes(c)) return false;
-        }
+        if (hideSpecialColor.value && isHiddenMethod(m)) return false;
         return true;
       })
     );
@@ -130,10 +133,7 @@ const filters: Record<Mode, (spell: Spell, index: number) => boolean> = {
       spell.level <= props.level &&
       spell.method.some((m) => {
         if (!props.filterTypes[getFilterKey(m)]) return false;
-        if (hideSpecialColor.value) {
-          const c = ((m as any).color || '').toLowerCase();
-          if (hiddenColors.includes(c)) return false;
-        }
+        if (hideSpecialColor.value && isHiddenMethod(m)) return false;
         return true;
       })
     );
@@ -147,10 +147,7 @@ const showSpells = computed(() => {
     filtered = filtered.map(spell => {
       return {
         ...spell,
-        method: spell.method.filter((m: any) => {
-          const c = (m.color || '').toLowerCase();
-          return !hiddenColors.includes(c);
-        })
+        method: spell.method.filter((m) => !isHiddenMethod(m))
       };
     }).filter(spell => spell.method.length > 0); 
   }

@@ -58,6 +58,8 @@ const showMoreConfig = ref(loadSetting<boolean>("show-more-config") ?? false);
 const showPatchVersion = ref(loadSetting<boolean>("show-patch-version") ?? false);
 const showMainScenarioUnlocks = ref(loadSetting<boolean>("show-main-scenario-unlocks") ?? false);
 const showUnlearnedUsers = ref(loadSetting<boolean>("show-unlearned-users") ?? false)
+// 「隐藏了糟糕的学习途径」开关：主列表与多人模式统计共用同一口径（ADR 0008）。
+const hideSpecialColor = ref(loadSetting<boolean>("hide-special-color") ?? true);
 
 const showHelpModal = ref(false);
 const showPartyModal = ref(false);
@@ -75,6 +77,7 @@ watch(showMoreConfig, val => saveSetting("show-more-config", val));
 watch(showPatchVersion, val => saveSetting("show-patch-version", val));
 watch(showMainScenarioUnlocks, val => saveSetting("show-main-scenario-unlocks", val));
 watch(showUnlearnedUsers, val => saveSetting("show-unlearned-users", val));
+watch(hideSpecialColor, val => saveSetting("hide-special-color", val));
 
 onBeforeMount(() => {
   filterTypes.value = { ...filterTypes.value, ...(loadSetting("filter-types") || {}) };
@@ -149,6 +152,7 @@ const handleTypeChange = (type: string, checked: boolean) => {
       />
     </aside>
     <SpellList
+      v-model:hideSpecialColor="hideSpecialColor"
       :focusedSlot="focusedSlot"
       :filter="filter" 
       :filterTypes="filterTypes" 
@@ -219,6 +223,7 @@ const handleTypeChange = (type: string, checked: boolean) => {
 
   <PartyModal 
     :filterTypes="filterTypes"
+    :hideSpecialColor="hideSpecialColor"
     :orderByUnlearned="orderByUnlearned"
     :show="showPartyModal"
     @close="showPartyModal = false"
