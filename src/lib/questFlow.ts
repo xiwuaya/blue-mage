@@ -17,6 +17,7 @@ export type QuestFlowRole =
   | "副本解锁任务"
   | "主线进度要求"
   | "备选前置"
+  | "支线任务开端"
   | "支线任务"
   | "从这里开始";
 
@@ -96,6 +97,13 @@ export function questFlowSteps(method: SpellMethod): QuestFlowStep[] {
     }
   });
 
+  // 第一张真正的支线任务：与卡片栏蓝色边框的目标一致。
+  const firstSideId = ids.find(id => {
+    const step = quests[id];
+    return id !== lastId && !!step && !step.main
+      && alternatives.indexOf(id) < 0 && step.parents.length > 0;
+  });
+
   const steps: QuestFlowStep[] = [];
   ids.forEach(id => {
     const step = quests[id];
@@ -111,6 +119,7 @@ export function questFlowSteps(method: SpellMethod): QuestFlowStep[] {
     const role: QuestFlowRole = isLast ? "副本解锁任务"
       : step.main ? "主线进度要求"
       : alternatives.indexOf(id) >= 0 ? "备选前置"
+      : id === firstSideId ? "支线任务开端"
       : step.parents.length ? "支线任务" : "从这里开始";
 
     steps.push({

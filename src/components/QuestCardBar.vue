@@ -22,7 +22,7 @@ const progress = computed(() => {
 
 /** 第一张真正的支线任务：跳过主线门槛和备选前置。 */
 const startSideId = computed(() => {
-  const step = props.steps.find(entry => entry.role === "支线任务");
+  const step = props.steps.find(entry => entry.role === "支线任务开端");
   return step ? step.id : null;
 });
 
