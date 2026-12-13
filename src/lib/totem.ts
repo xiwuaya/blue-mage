@@ -1,6 +1,7 @@
 import exchangeData from "../../tools/data/totem-exchange.json";
 import { SpellType } from "./spell";
 import type { MethodMapTarget, SpellMethod } from "./spell";
+import { formatTotemCopy } from "./questCopy";
 
 interface TotemExchange {
   npc: string;
@@ -22,6 +23,12 @@ export function totemMap(method: SpellMethod): MethodMapTarget | undefined {
     label: `图腾兑换 · ${exchange.npc}`,
     map: exchange.map,
     mapKey: exchange.mapKey,
-    positions: [exchange.position]
+    positions: [exchange.position],
+    copyText: formatTotemCopy({
+      item: exchange.item || "天青图腾",
+      npc: exchange.npc,
+      map: exchange.map,
+      position: exchange.position
+    })
   };
 }

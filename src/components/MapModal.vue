@@ -31,13 +31,15 @@ const hasCards = computed(() => steps.value.length > 1);
 const singleStep = computed(() => steps.value.length === 1 ? steps.value[0] : undefined);
 const copyText = computed(() => {
   const step = singleStep.value;
-  if (!step?.target) return "";
-  return formatQuestCopy({
-    name: step.name,
-    npc: step.npc,
-    map: step.target.map,
-    position: step.target.positions[0]
-  });
+  if (step?.target) {
+    return formatQuestCopy({
+      name: step.name,
+      npc: step.npc,
+      map: step.target.map,
+      position: step.target.positions[0]
+    });
+  }
+  return props.method.copyText ?? "";
 });
 const dutyName = computed(() => props.method.dutyName);
 const selectedId = ref<number | null>(null);

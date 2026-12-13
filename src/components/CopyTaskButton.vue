@@ -10,7 +10,7 @@ const label = computed(() =>
   state.value === "copied" ? "已复制" : state.value === "failed" ? "复制失败" : "复制"
 );
 const ariaLabel = computed(() =>
-  state.value === "copied" ? "已复制" : state.value === "failed" ? "复制失败" : "复制当前任务信息"
+  state.value === "copied" ? "已复制" : state.value === "failed" ? "复制失败" : "复制当前信息"
 );
 
 async function copy() {

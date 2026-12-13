@@ -3,6 +3,7 @@ import rawFateSpawns from "../../tools/data/fate-spawns.json";
 import rawHuntSpawns from "../../tools/data/hunt-spawns.json";
 import rawSpells from "../../tools/data/spells.json";
 import type { SpellStatusArray } from "./interface";
+import { formatQuestCopy } from "./questCopy";
 
 // 1. 在枚举中新增 Treasure
 export enum SpellType {
@@ -88,6 +89,8 @@ export interface MethodMapTarget {
   mapKey?: number;
   label: string;
   positions: number[][];
+  /** 地图弹窗标题旁的复制文案；没有任务/兑换信息的地图不设置 */
+  copyText?: string;
 }
 
 const fateSpawns: Record<string, { map: string; positions: number[][] }> = rawFateSpawns;
@@ -111,8 +114,23 @@ export function questMap(method: SpellMethod, showMainScenarioUnlocks = true): M
   const start = method.questStart ?? duty;
   if (!start || (start.mainScenario && !showMainScenarioUnlocks)) return;
   const purpose = duty && !start.quest && !method.questStart ? "对话解锁" : "任务接取";
-  const label = [purpose, start.quest, start.npc].filter(Boolean).join(" · ");
-  return { map: start.map, mapKey: start.mapKey, label, positions: [start.position] };
+  const taskName = (start.quest
+    || ("name" in method ? method.name : "")
+    || ("mob" in method ? method.mob : "")
+    || start.npc).trim();
+  const label = [purpose, taskName, start.npc].filter(Boolean).join(" · ");
+  return {
+    map: start.map,
+    mapKey: start.mapKey,
+    label,
+    positions: [start.position],
+    copyText: formatQuestCopy({
+      name: taskName,
+      npc: start.npc,
+      map: start.map,
+      position: start.position
+    })
+  };
 }
 
 export interface Spell {
