@@ -1,7 +1,8 @@
 # 任务卡片复制与单步流程修复 · 交付结果
 
 日期：2026-12-13
-基线：`683412f`（图腾分类提交）
+基线：`d20aadc`（v6.8）
+提交：`472e7a0`
 状态：已实现并验证
 
 本文记录「复制选中任务」功能，以及单步解锁流程没有复制按钮的修复。修复是在第一版复制功能基础上的修改，因此合并记录在本文。Review 入口见文末。
@@ -106,12 +107,13 @@
 ### 建议的 diff 命令
 
 ```bash
-git diff 683412f -- src/lib/questCopy.ts src/components/CopyTaskButton.vue
-git diff 683412f -- src/components/QuestCardBar.vue
-git diff 683412f -- src/components/MapModal.vue
+git show 472e7a0 --stat
+git show 472e7a0 -- src/lib/questCopy.ts src/components/CopyTaskButton.vue
+git show 472e7a0 -- src/components/QuestCardBar.vue
+git show 472e7a0 -- src/components/MapModal.vue
 ```
 
-如果改动已经提交，把 `683412f` 换成对应提交的父提交，或直接用 `git show <commit>`。
+该功能已提交为 `472e7a0`，基线为 `d20aadc`（v6.8）。
 
 ### 检查清单
 
@@ -143,5 +145,5 @@ git diff 683412f -- src/components/MapModal.vue
 
 ## 备注
 
-- 本次改动位于工作区，基线为 `683412f`；`yarn build` 的 `prebuild` 会把 `src/App.vue` 的帮助文案日期自动更新为构建当天。
+- 本次改动已提交为 `472e7a0`，基线为 `d20aadc`（v6.8）；`yarn build` 的 `prebuild` 会把 `src/App.vue` 的帮助文案日期自动更新为构建当天。
 - 滚轮/滚动锁定见 `plan_2.md` / `result_2.md`；第一张支线任务标题调整已合并进 `plan.md` / `result.md`。

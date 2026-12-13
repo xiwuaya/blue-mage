@@ -125,14 +125,12 @@ git show 39d7f52 -- src/lib/questFlow.ts src/components/QuestCardBar.vue src/com
 git show 39d7f52 -- src/components/Method.vue src/lib/mapLink.ts tools/pagegen/spell-page-template.js
 ```
 
-> 2026-12-13 的「支线任务开端」标题调整不在 `39d7f52` 中，它是基于 `683412f` 的未提交改动。Review 标题调整时使用：
+> 2026-12-13 的「支线任务开端」标题调整不在 `39d7f52` 中，已提交为 `d530f9b`（基线 `d20aadc` v6.8）。Review 标题调整时使用：
 >
 > ```bash
-> git diff 683412f -- src/lib/questFlow.ts tools/pagegen/spell-page-template.js
-> git diff 683412f -- src/components/QuestCardBar.vue
+> git show d530f9b -- src/lib/questFlow.ts tools/pagegen/spell-page-template.js
+> git show d530f9b -- src/components/QuestCardBar.vue
 > ```
->
-> 后者会同时包含滚轮等后续改动，关注 `startSideId` 与角色文案即可。
 
 ### 检查清单
 
@@ -163,6 +161,17 @@ git show 39d7f52 -- src/components/Method.vue src/lib/mapLink.ts tools/pagegen/s
 
 ---
 
+## 提交记录
+
+| 提交 | 内容 |
+| --- | --- |
+| `d530f9b` | 第一张支线任务标题改为「支线任务开端」 |
+| `c8a9f66` | 卡片栏滚轮横向滚动 + 地图弹窗滚动锁定 |
+| `472e7a0` | 复制选中任务 + 单步流程复制修复 |
+| `1abe059` | `chore`：构建日期更新 |
+
+---
+
 ## 总体验证命令
 
 ```bash
@@ -171,4 +180,4 @@ yarn build
 yarn verify:hydration
 ```
 
-结果：类型检查通过；构建与静态页生成通过；37 项 hydration 回归全部通过。两次基础改动已包含在提交 `39d7f52`；2026-12-13 的标题调整已并入本文件，滚轮/复制等后续功能见 `plan_2.md` / `plan_3.md`。
+结果：类型检查通过；构建与静态页生成通过；37 项 hydration 回归全部通过。两次基础改动已包含在提交 `39d7f52`；2026-12-13 的后续提交为 `d530f9b`（标题）、`c8a9f66`（滚轮/锁定）、`472e7a0`（复制）与 `1abe059`（构建日期）。

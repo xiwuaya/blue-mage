@@ -1,7 +1,8 @@
 # 任务卡片栏滚轮滚动与地图弹窗滚动锁定 · 交付结果
 
 日期：2026-12-13
-基线：`683412f`（图腾分类提交）
+基线：`d20aadc`（v6.8）
+提交：`c8a9f66`
 状态：已实现并验证
 
 本文记录滚轮横向滚动和后续的主界面滚动锁定。第二版是在第一版滚轮行为基础上的修改，因此合并记录在本文。Review 入口见文末。
@@ -66,11 +67,12 @@
 ### 建议的 diff 命令
 
 ```bash
-git diff 683412f -- src/components/QuestCardBar.vue
-git diff 683412f -- src/components/MapModal.vue
+git show c8a9f66 --stat
+git show c8a9f66 -- src/components/QuestCardBar.vue
+git show c8a9f66 -- src/components/MapModal.vue
 ```
 
-如果改动已经提交，把 `683412f` 换成对应提交的父提交，或直接用 `git show <commit>`。
+该功能已提交为 `c8a9f66`，基线为 `d20aadc`（v6.8）。
 
 ### 检查清单
 
@@ -92,5 +94,5 @@ git diff 683412f -- src/components/MapModal.vue
 
 ## 备注
 
-- 本次改动位于工作区，基线为 `683412f`；`yarn build` 的 `prebuild` 会把 `src/App.vue` 的帮助文案日期自动更新为构建当天。
+- 本次改动已提交为 `c8a9f66`，基线为 `d20aadc`（v6.8）；`yarn build` 的 `prebuild` 会把 `src/App.vue` 的帮助文案日期自动更新为构建当天。
 - 本功能与复制按钮、支线任务标题调整相互独立；后两者分别见 `plan_3.md` / `result_3.md` 和 `plan.md` / `result.md`。
