@@ -364,4 +364,9 @@ watch(selectedId, () => {
 .map-error {
   color: #ff4c4c;
 }
+
+/* 地图弹窗打开时锁定主界面滚动；弹窗移除后自动解除。 */
+:global(html:has(.map-modal)) {
+  overflow: hidden;
+}
 </style>

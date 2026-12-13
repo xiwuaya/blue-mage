@@ -135,12 +135,39 @@ function onKeydown(event: KeyboardEvent) {
   }
 }
 
+/**
+ * 鼠标滚轮只横向滚动卡片条，不改变选中任务。
+ * 卡片栏区域始终消费滚轮：滚到两端后也不让主界面或地图弹窗继续滚动。
+ */
+function onWheel(event: WheelEvent) {
+  const list = listEl.value;
+  if (!list) return;
+
+  // 卡片栏区域始终吃掉滚轮，避免滚到边缘后继续滚主界面或地图弹窗
+  event.preventDefault();
+
+  // 触控板横向手势优先用 deltaX，普通滚轮用 deltaY
+  let delta = Math.abs(event.deltaX) > Math.abs(event.deltaY)
+    ? event.deltaX
+    : event.deltaY;
+  if (!delta) return;
+
+  // deltaMode: 0 像素、1 行、2 页
+  if (event.deltaMode === 1) delta *= 16;
+  else if (event.deltaMode === 2) delta *= list.clientWidth;
+
+  const max = list.scrollWidth - list.clientWidth;
+  if (max <= 0) return;
+
+  list.scrollLeft = Math.max(0, Math.min(max, list.scrollLeft + delta));
+}
+
 onMounted(onMountedScroll);
 watch(() => props.selectedId, onMountedScroll);
 </script>
 
 <template>
-  <section class="quest-bar" aria-label="解锁流程">
+  <section class="quest-bar" aria-label="解锁流程" @wheel="onWheel">
     <div class="bar-head">
       <button type="button" class="nav" aria-label="上一个任务" :disabled="prevIndex < 0"
         @click="move(-1)">&#8249;</button>
@@ -250,7 +277,8 @@ watch(() => props.selectedId, onMountedScroll);
   list-style: none;
   overflow-x: auto;
   overscroll-behavior-x: contain;
-  scroll-snap-type: x proximity;
+  /* 滚轮横向滚动后不吸附到某张卡，避免看起来像切换了选中任务 */
+  scroll-snap-type: none;
   scrollbar-width: thin;
   scrollbar-color: #666 transparent;
 }
@@ -258,7 +286,6 @@ watch(() => props.selectedId, onMountedScroll);
 .card-wrap {
   flex: none;
   width: clamp(180px, 38vw, 240px);
-  scroll-snap-align: center;
 }
 
 .card {
