@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref, watch } from "vue";
 import type { QuestFlowStep } from "../lib/questFlow";
+import { formatQuestCopy } from "../lib/questCopy";
+import CopyTaskButton from "./CopyTaskButton.vue";
 
 const props = defineProps<{
   steps: QuestFlowStep[];
@@ -32,6 +34,23 @@ const unlockId = computed(() => {
     if (props.steps[i].role === "副本解锁任务") return props.steps[i].id;
   }
   return null;
+});
+
+const selectedStep = computed(() => {
+  if (props.selectedId === null) return undefined;
+  return props.steps.find(step => step.id === props.selectedId);
+});
+
+/** 单行复制文案：任务名、NPC、接取地点、坐标。 */
+const copyText = computed(() => {
+  const step = selectedStep.value;
+  if (!step?.target) return "";
+  return formatQuestCopy({
+    name: step.name,
+    npc: step.npc,
+    map: step.target.map,
+    position: step.target.positions[0]
+  });
 });
 
 function isSelectable(step: QuestFlowStep) {
@@ -174,6 +193,7 @@ watch(() => props.selectedId, onMountedScroll);
       <span class="counter" aria-live="polite">
         第 {{ Math.max(selectedIndex + 1, 1) }} / {{ steps.length }} 步
       </span>
+      <CopyTaskButton :text="copyText" />
       <button type="button" class="nav" aria-label="下一个任务" :disabled="nextIndex < 0"
         @click="move(1)">&#8250;</button>
     </div>

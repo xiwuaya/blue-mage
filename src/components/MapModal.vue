@@ -9,6 +9,8 @@ import type { EorzeaMapInstance, EorzeaMapMarker } from "@thewakingsands/eorzea-
 import { resolveMapKey } from "@/lib/map";
 import type { MethodMapTarget } from "../lib/spell";
 import type { QuestFlowStep, QuestMapTarget } from "../lib/questFlow";
+import { formatQuestCopy } from "../lib/questCopy";
+import CopyTaskButton from "./CopyTaskButton.vue";
 import QuestCardBar from "./QuestCardBar.vue";
 
 const props = defineProps<{
@@ -26,6 +28,17 @@ const loading = ref(false);
 const error = ref("");
 const steps = computed<QuestFlowStep[]>(() => props.method.steps ?? []);
 const hasCards = computed(() => steps.value.length > 1);
+const singleStep = computed(() => steps.value.length === 1 ? steps.value[0] : undefined);
+const copyText = computed(() => {
+  const step = singleStep.value;
+  if (!step?.target) return "";
+  return formatQuestCopy({
+    name: step.name,
+    npc: step.npc,
+    map: step.target.map,
+    position: step.target.positions[0]
+  });
+});
 const dutyName = computed(() => props.method.dutyName);
 const selectedId = ref<number | null>(null);
 
@@ -256,10 +269,13 @@ watch(selectedId, () => {
 
           <div class="map-info">
             <div class="map-info-main">
-              <template v-if="hasCards">
-                {{ spellName }} · {{ dutyName || method.label }}
-              </template>
-              <template v-else>{{ spellName }} · {{ method.label }}</template>
+              <span class="map-info-title">
+                <template v-if="hasCards">
+                  {{ spellName }} · {{ dutyName || method.label }}
+                </template>
+                <template v-else>{{ spellName }} · {{ method.label }}</template>
+              </span>
+              <CopyTaskButton v-if="!hasCards && copyText" :text="copyText" />
             </div>
             <div v-if="!hasCards" class="map-info-sub">
               {{ method.map }}
@@ -308,9 +324,17 @@ watch(selectedId, () => {
 }
 
 .map-info-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
   color: #ffbe31;
   font-size: 1rem;
   line-height: 22px;
+}
+
+.map-info-title {
+  min-width: 0;
 }
 
 .map-info-sub {
