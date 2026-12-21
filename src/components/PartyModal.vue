@@ -720,9 +720,9 @@ onBeforeUnmount(() => {
 
           <div class="help-text">
             <p style="margin-bottom: 20px;">
-              在此填写队伍成员<strong>未掌握</strong>的技能编号，以便一起学习。未单独查看成员时，只要有一名可见队友填了编号，主页就会进入多人模式。<br />
+              在此配置队伍成员<strong>未掌握</strong>的技能编号以开启共同学习。当除用户1外文本框有内容时，自动进入多人模式。<br />
               点击右下角的“一键重置队友数据”来恢复到单人模式。<br />
-              点击队友的人形图标可单独管理 TA 的记录，再点一次退出。拖动卡片标题左侧的手柄可调整顺序。<br />
+              点击队友的人形图标可单独管理 TA 的记录。拖动可调整顺序。<br />
               （注：此功能尚在测试阶段，如果遇到问题可以<a href="https://docs.qq.com/sheet/DSE1BTnd5YkNJeGNk" target="_blank"
                 rel="noopener noreferrer">点此反馈</a>）
             </p>
@@ -732,8 +732,8 @@ onBeforeUnmount(() => {
             </div>
 
             <div v-show="isAlgoExpanded" class="algo-content">
-              <p>想连续刷副本学技能时，先填入队伍人数。系统会在当前选中的学习途径内，推荐全队共同未掌握技能最多的队员组合。</p>
-              <p>点击成员名字右侧的眼睛按钮 <span class="eye-icon icon-visible inline-icon" aria-hidden="true"></span> 可切换组队状态。默认可见，参与计算；点一次标记为必带；再点一次隐藏；第三次恢复可见。隐藏成员不参与推荐、未掌握人数统计或主页的多人勾选同步。</p>
+              <p>本功能用于连续学多人副本技能时，仅部分队员缺失的技能有重合的情况。会推荐重合范围最大的队员组合。</p>
+              <p>如果想指定某人必须参与或排除最优组合计算，点击其名字右侧的<span class="eye-icon icon-visible inline-icon" aria-hidden="true"></span> 按钮切换状态（正常/优先入队/暂时隐藏）。</p>
               <div class="m-input-row">
                 <label>队伍人数：</label>
                 <input class="name-input m-input" type="number" v-model="m" min="1" max="8" placeholder="填入组队人数" />
@@ -767,7 +767,7 @@ onBeforeUnmount(() => {
               <div class="multi-team-section">
                 <div class="multi-team-title">多队伍组合推荐</div>
                 <p class="multi-team-desc">
-                  按上方填写的人数，将可见成员分成尽可能多的满队。各队按共同未学的技能数计分，优先推荐总分最高的分组，同分时选各队得分更均衡的方案。人数不能整除时，只从未标记为必带的成员中挑选轮空者。
+                  将全部用户智能分配为多队，让每队能一起学的技能最多。
                 </p>
                 <div class="multi-team-toolbar">
                   <button class="multi-team-btn" @click="startMultiTeamCompute" :disabled="m === ''">
