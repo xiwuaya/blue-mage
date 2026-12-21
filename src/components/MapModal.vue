@@ -8,6 +8,7 @@ import type { ComponentPublicInstance } from "vue";
 import type { EorzeaMapInstance, EorzeaMapMarker } from "@thewakingsands/eorzea-interactive-map";
 import { resolveMapKey } from "@/lib/map";
 import type { MethodMapTarget } from "../lib/spell";
+import { defaultQuestStep } from "../lib/questFlow";
 import type { QuestFlowStep, QuestMapTarget } from "../lib/questFlow";
 import { formatQuestCopy } from "../lib/questCopy";
 import CopyTaskButton from "./CopyTaskButton.vue";
@@ -81,10 +82,8 @@ function resolveInitialStep(): number | null {
     const step = steps.value.find(entry => entry.id === preferred);
     if (step?.target) return step.id;
   }
-  for (let i = steps.value.length - 1; i >= 0; i--) {
-    if (steps.value[i].target) return steps.value[i].id;
-  }
-  return null;
+  const fallback = defaultQuestStep(steps.value);
+  return fallback ? fallback.id : null;
 }
 
 function clearMarkers() {

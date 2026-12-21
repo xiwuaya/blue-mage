@@ -73,6 +73,19 @@ export function stepMap(id: number): MethodMapTarget | undefined {
 }
 
 /**
+ * 打开流程时默认展示的步骤：优先「支线任务开端」，否则退回最后一个可选步骤。
+ * 弹窗初始选中项与地图图标悬停预览共用这条规则。
+ */
+export function defaultQuestStep(steps: QuestFlowStep[]): QuestFlowStep | undefined {
+  const start = steps.find(step => step.role === "支线任务开端" && !!step.target);
+  if (start) return start;
+  for (let i = steps.length - 1; i >= 0; i--) {
+    if (steps[i].target) return steps[i];
+  }
+  return undefined;
+}
+
+/**
  * 把解锁流程整理为卡片视图模型。角色判定与
  * tools/pagegen/spell-page-template.js 的 questFlowDetails 保持一致。
  */
