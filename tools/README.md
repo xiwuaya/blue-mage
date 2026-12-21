@@ -105,6 +105,14 @@ python tools/update/import-spell-history.py /path/to/ffxiv-datamining-cn
 node tools/update/sync-fate-spawns.js /path/to/fates.json
 ```
 
+### 图腾兑换地点
+
+`data/totem-exchange.json` 记录 13 条天青图腾兑换途径共用的 NPC、地图、`mapKey` 与坐标。
+兑换地点为乌尔达哈来生回廊 · 来生回廊的异男子嘎希迦，地图编号 14 与
+`duty-unlocks.json` 的假面狂欢记录一致；坐标取自 `spells.csv` 中 Wayward Gaheel Ja
+行的 `Ul'dah — Steps of Thal (x12.5,y12.9)`。新增图腾技能时在 `spells.json` 填
+`type: "totem"` 与 `text`，地图入口会自动复用该记录；若兑换 NPC 或地点变化，只需改这一张表。
+
 ### 学习途径 CSV 导入
 
 在仓库根目录运行 `node tools/update/update-methods.js`，或在构建前由 prebuild 调用。按列名读取，支持原 13 列表头与原顺序的无表头数据。保存为 UTF-8 CSV，坐标单元格含逗号，使用表格软件导出时会自动加双引号。`read-csv.js` 支持 BOM、CRLF、单元格内换行及成对双引号。
@@ -113,7 +121,7 @@ node tools/update/sync-fate-spawns.js /path/to/fates.json
 | --- | --- |
 | `no,operation,pos` | 技能书编号；新增用 `+`，pos 是前面已有几条；删除用 `-`，pos 为从 1 开始的序号。留空或 0 均操作首位。 |
 | `type,level` | 新增必填，支持原中文类型别名和英文枚举，等级为正整数。 |
-| `map,name,mob,text` | 野怪、狩猎、理符填 map、mob；FATE 再填 name；副本、职业任务等具名内容填 name、mob；special 填 text。 |
+| `map,name,mob,text` | 野怪、狩猎、理符填 map、mob；FATE 再填 name；副本、职业任务等具名内容填 name、mob；special / totem 填 text。 |
 | `position,rank,note,color` | 可选。position 是战斗单点 X,Y 或 X,Y,Z；hunt 按 mob 和 map 引用共享表，旧单点也可导入。 |
 | `questNpc,questMap,questPosition` | 单条途径需要接取地图时三项一起填写，转换为 questStart 的 npc、map、position。 |
 | `quest,questId,questMapKey` | 可选任务名、任务数字行号、接取地图或楼层数字编号。共享副本解锁依旧按 name 查 duty-unlocks.json。 |
@@ -130,3 +138,19 @@ FATE 行按 name、map 匹配 fate-spawns.json；新增事件请先登记并同�
 静态技能详情页的 `spell-page-template.js` 也为有 position 的 map 途径生成野怪地点深链，与主列表单点入口一致。
 
 `sync-fate-spawns.js` 会先检查本地地图编号为整数，再与上游编号比对，避免两侧同时缺少地图编号时通过校验。
+
+## 支线副本解锁流程
+
+运行 `python tools/update/import-quest-flows.py` 可按固定国服解包提交刷新
+`data/quest-flows.json`。可使用 `--revision <提交 SHA>` 切换版本，
+或用 `--csv-dir <目录>` 读取同一版本的 Quest、ScenarioTree、ENpcResident、
+Level、Map、PlaceName 六张 CSV。普通构建直接读取已提交的数据。
+
+脚本从 duty-unlocks.json 带 questId 的支线解锁记录出发，按 Quest 的四个
+PreviousQuest 槽递归。以 ScenarioTree 标识主线边界，主线保留名称和地点；
+其他任务在无前置时结束。PreviousQuestJoin 为 1 表示全部，为 2 表示任选。
+同名任务按 ID 保留，缺失任务、循环和未知多前置规则会中止生成。
+nodes 以任务 ID 共享名称、接取人、地图、前置 ID 与组合条件，flows 按解锁任务
+ID 存放去重的显示顺序。新增副本时沿用 duty-unlocks.json 的映射，刷新后
+检查对应技能行和详情页。该流程描述任务完成条件；等级、通关、对话等条件
+仍需结合游戏内任务说明。没有接取位置的任务保留步骤并省略地图按钮。

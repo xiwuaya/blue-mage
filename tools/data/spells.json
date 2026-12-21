@@ -571,7 +571,7 @@
     "icon_book_hr1": "072224_hr1.png",
     "method": [
       {
-        "type": "special",
+        "type": "totem",
         "text": "学习 10 个技能后可从[乌尔达哈来生回廊]的[异男子嘎希迦]处获得[天青图腾]",
         "level": 1,
         "color": "yellow"
@@ -1064,7 +1064,7 @@
     "icon_book_hr1": "072229_hr1.png",
     "method": [
       {
-        "type": "special",
+        "type": "totem",
         "text": "学习 5 个技能后可从[乌尔达哈来生回廊]的[异男子嘎希迦]处获得[天青图腾]",
         "level": 1,
         "color": "yellow"
@@ -1188,7 +1188,7 @@
     "icon_book_hr1": "072227_hr1.png",
     "method": [
       {
-        "type": "special",
+        "type": "totem",
         "text": "学习 20 个技能后可从[乌尔达哈来生回廊]的[异男子嘎希迦]处获得[天青图腾]",
         "level": 1,
         "color": "yellow"
@@ -1661,7 +1661,7 @@
     "icon_book_hr1": "072235_hr1.png",
     "method": [
       {
-        "type": "special",
+        "type": "totem",
         "text": "学习 10 个技能后可从[乌尔达哈来生回廊]的[异男子嘎希迦]处获得[天青图腾]",
         "level": 1,
         "color": "yellow"
@@ -2207,7 +2207,7 @@
     "icon_book_hr1": "072233_hr1.png",
     "method": [
       {
-        "type": "special",
+        "type": "totem",
         "text": "完成 10 种假面狂欢关卡后可从[乌尔达哈来生回廊]的[异男子嘎希迦]处获得[天青图腾]",
         "level": 1,
         "color": "yellow"
@@ -2361,7 +2361,7 @@
     "icon_book_hr1": "072234_hr1.png",
     "method": [
       {
-        "type": "special",
+        "type": "totem",
         "text": "完成 20 种假面狂欢关卡后可从[乌尔达哈来生回廊]的[异男子嘎希迦]处获得[天青图腾]",
         "level": 1,
         "color": "yellow"
@@ -2416,6 +2416,24 @@
         "level": 50,
         "note": "无读条瞬发",
         "color": "red"
+      },
+      {
+        "type": "levequests",
+        "map": "龙堡参天高地",
+        "rank": null,
+        "position": null,
+        "mob": "大规模引导任务：找回逃走的陆行鸟 - 七点南加",
+        "level": 52,
+        "note": "未确定可习得",
+        "color":"red",
+        "questStart": {
+          "npc": "艾洛因",
+          "map": "伊修加德基础层",
+          "position": [
+            10.1,
+            10.3
+          ]
+        }
       }
     ]
   },
@@ -3234,7 +3252,7 @@
         "position": null,
         "mob": "焚书任务：回收禁书《青眼怪物》- 离水智蛙",
         "level": 58,
-        "note": "需要靠近才会使用，同一理符还有 55深渊贯穿。从伊修加德基础层接取理符，大规模的也可以。",
+        "note": "需要贴近才会使用，同一理符还有 55深渊贯穿。从伊修加德基础层接取理符，大规模的也可以。",
         "questStart": {
           "npc": "艾洛因",
           "map": "伊修加德基础层",
@@ -3255,7 +3273,7 @@
         ],
         "mob": "智蛙",
         "level": 59,
-        "note": "需要靠近才会使用"
+        "note": "需要贴近才会使用"
       },
       {
         "type": "fate",
@@ -3318,7 +3336,8 @@
         "type": "dungeon",
         "name": "试炼行路巴儿达木霸道",
         "mob": "草原雄鹰",
-        "level": 65
+        "level": 65,
+        "color": "red"
       },
       {
         "type": "fate",
@@ -3572,7 +3591,7 @@
     "icon_book_hr1": "072272_hr1.png",
     "method": [
       {
-        "type": "special",
+        "type": "totem",
         "text": "学习 50 个技能后可从[乌尔达哈来生回廊]的[异男子嘎希迦]处获得[天青图腾]",
         "level": 1,
         "color": "yellow"
@@ -3591,7 +3610,7 @@
     "icon_book_hr1": "072273_hr1.png",
     "method": [
       {
-        "type": "special",
+        "type": "totem",
         "text": "完成 30 个假面狂欢关卡后可从[乌尔达哈来生回廊]的[异男子嘎希迦]处获得[天青图腾]",
         "level": 1,
         "color": "yellow"
@@ -4095,7 +4114,7 @@
     "icon_book_hr1": "072289_hr1.png",
     "method": [
       {
-        "type": "special",
+        "type": "totem",
         "text": "达到 70 级后可从[乌尔达哈来生回廊]的[异男子嘎希迦]处获得[天青图腾]",
         "level": 70,
         "color": "yellow"
@@ -4308,7 +4327,7 @@
     "icon_book_hr1": "072296_hr1.png",
     "method": [
       {
-        "type": "special",
+        "type": "totem",
         "text": "学习 100 个技能后可从[乌尔达哈来生回廊]的[异男子嘎希迦]处获得[天青图腾]",
         "level": 70,
         "color": "yellow"
@@ -4495,7 +4514,7 @@
     "icon_book_hr1": "072301_hr1.png",
     "method": [
       {
-        "type": "special",
+        "type": "totem",
         "text": "学习 100 个技能后可从[乌尔达哈来生回廊]的[异男子嘎希迦]处获得[天青图腾]",
         "level": 70,
         "color": "yellow"
@@ -4788,7 +4807,7 @@
     "icon_book_hr1": "072310_hr1.png",
     "method": [
       {
-        "type": "special",
+        "type": "totem",
         "text": "达到 80 级后可从[乌尔达哈来生回廊]的[异男子嘎希迦]处获得[天青图腾]",
         "level": 80,
         "color": "yellow"
@@ -4987,7 +5006,7 @@
     "icon_book_hr1": "072318_hr1.png",
     "method": [
       {
-        "type": "special",
+        "type": "totem",
         "text": "学习 120 个技能后可从[乌尔达哈来生回廊]的[异男子嘎希迦]处获得[天青图腾]",
         "level": 80,
         "color": "yellow"

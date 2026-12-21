@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { resolveMapLink } from "./lib/mapLink";
 import Book from "./components/Book.vue";
 import SpellList from "./components/SpellList.vue";
 import Filter from "./components/Filter.vue";
@@ -7,7 +8,7 @@ import PartyModal from "./components/PartyModal.vue";
 import { loadSetting, saveSetting } from "./lib/setting";
 import { defineAsyncComponent, onBeforeMount, onMounted, ref, computed, watch } from "vue";
 import type { FilterTypes } from "./lib/interface";
-import { encounterMap, questMap, spells, type MethodMapTarget } from "./lib/spell";
+import type { QuestMapTarget } from "./lib/questFlow";
 import Progress from "./components/Progress.vue";
 import { useSpellSync } from "./lib/useSpellSync";
 
@@ -57,12 +58,14 @@ const showMoreConfig = ref(loadSetting<boolean>("show-more-config") ?? false);
 const showPatchVersion = ref(loadSetting<boolean>("show-patch-version") ?? false);
 const showMainScenarioUnlocks = ref(loadSetting<boolean>("show-main-scenario-unlocks") ?? false);
 const showUnlearnedUsers = ref(loadSetting<boolean>("show-unlearned-users") ?? false)
+// 「隐藏了糟糕的学习途径」开关：主列表与多人模式统计共用同一口径（ADR 0008）。
+const hideSpecialColor = ref(loadSetting<boolean>("hide-special-color") ?? true);
 
 const showHelpModal = ref(false);
 const showPartyModal = ref(false);
 
 // 当前要在地图中查看的途径；为 null 表示关闭地图弹窗
-const mapTarget = ref<{ spellName: string; method: MethodMapTarget } | null>(null);
+const mapTarget = ref<{ spellName: string; method: QuestMapTarget } | null>(null);
 // 监听持久化配置自动保存
 
 watch(level, val => saveSetting("level", val));
@@ -74,6 +77,7 @@ watch(showMoreConfig, val => saveSetting("show-more-config", val));
 watch(showPatchVersion, val => saveSetting("show-patch-version", val));
 watch(showMainScenarioUnlocks, val => saveSetting("show-main-scenario-unlocks", val));
 watch(showUnlearnedUsers, val => saveSetting("show-unlearned-users", val));
+watch(hideSpecialColor, val => saveSetting("hide-special-color", val));
 
 onBeforeMount(() => {
   filterTypes.value = { ...filterTypes.value, ...(loadSetting("filter-types") || {}) };
@@ -87,14 +91,7 @@ onBeforeMount(() => {
 // 没有弹窗，留在 onBeforeMount 会让新访客首屏必然产生一次 hydration 不一致。
 onMounted(() => {
   const params = new URLSearchParams(location.search);
-  const spell = spells.find(entry => String(entry.action) === params.get("action"));
-  const index = params.get("method");
-  const selected = index && /^\d+$/.test(index) ? spell?.method[Number(index)] : undefined;
-  if (selected && spell) {
-    const target = params.get("map") === "quest" ? questMap(selected) :
-      params.get("map") === "encounter" ? encounterMap(selected) : undefined;
-    if (target) mapTarget.value = { spellName: spell.spell, method: target };
-  }
+  mapTarget.value = resolveMapLink(params) ?? null;
   const hasSeenHelp = loadSetting<boolean>("has-seen-help");
   if (!hasSeenHelp && !mapTarget.value) {
     showHelpModal.value = true;
@@ -155,6 +152,7 @@ const handleTypeChange = (type: string, checked: boolean) => {
       />
     </aside>
     <SpellList
+      v-model:hideSpecialColor="hideSpecialColor"
       :focusedSlot="focusedSlot"
       :filter="filter" 
       :filterTypes="filterTypes" 
@@ -208,7 +206,7 @@ const handleTypeChange = (type: string, checked: boolean) => {
               <li><span class="color-def text-grey">灰色代表确定无法学会的途径，以免后人重复实验</span></li>
             </ul>
             <p>
-              本网页内容最近一次更新于<strong>2026年12月5日</strong>（7.59版本）。有对网页的建议反馈、或帮忙提供新的学习途径样本，可以<a href="https://docs.qq.com/sheet/DSE1BTnd5YkNJeGNk" target="_blank"
+              本网页内容最近一次更新于<strong>2026年12月21日</strong>（7.59版本）。有对网页的建议反馈、或帮忙提供新的学习途径样本，可以<a href="https://docs.qq.com/sheet/DSE1BTnd5YkNJeGNk" target="_blank"
                 rel="noopener noreferrer">点此提出</a>
             </p>
             <p>
@@ -225,6 +223,7 @@ const handleTypeChange = (type: string, checked: boolean) => {
 
   <PartyModal 
     :filterTypes="filterTypes"
+    :hideSpecialColor="hideSpecialColor"
     :orderByUnlearned="orderByUnlearned"
     :show="showPartyModal"
     @close="showPartyModal = false"

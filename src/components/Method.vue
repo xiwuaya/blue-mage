@@ -1,7 +1,10 @@
 <script setup lang="ts">
 import { renderSpellMethod, encounterMap, questMap } from "../lib/spell";
-import type { SpellMethod, MethodMapTarget } from "../lib/spell";
+import type { SpellMethod } from "../lib/spell";
 import { typeIcon } from "../icon";
+import { questFlowSteps } from "../lib/questFlow";
+import type { QuestMapTarget } from "../lib/questFlow";
+import { totemMap } from "../lib/totem";
 import MapButton from "./MapButton.vue";
 import { computed } from "vue";
 
@@ -26,7 +29,7 @@ const textColor = computed(() => {
   const color = props.method.color;
   // 如果没有配置 color 字段，缺省使用白色
   if (!color) {
-    return "#ffffff"; 
+    return "#ffffff";
   }
   // 将传入的值转为小写并在映射表中查找
   // 如果找到别名（例如 "red"），则返回对应的十六进制 ("#ff0000")
@@ -37,11 +40,22 @@ const textColor = computed(() => {
 // 1. 定义向外抛出的 search 事件
 const emit = defineEmits<{
   (e: "search", keyword: string): void;
-  (e: "openMap", method: MethodMapTarget): void;
+  (e: "openMap", method: QuestMapTarget): void;
 }>();
 
 const encounter = computed(() => encounterMap(props.method));
-const pickup = computed(() => questMap(props.method, props.showMainScenarioUnlocks));
+const steps = computed(() => questFlowSteps(props.method));
+const totem = computed(() => totemMap(props.method));
+const pickup = computed<QuestMapTarget | undefined>(() => {
+  const base = questMap(props.method, props.showMainScenarioUnlocks);
+  if (!base) return;
+  if (!steps.value.length) return base;
+  return {
+    ...base,
+    dutyName: "name" in props.method ? props.method.name.trim() : undefined,
+    steps: steps.value
+  };
+});
 // 2. 提取地点或副本名称作为搜索关键词，过滤掉特殊途径（因为描述太长）
 const searchKeyword = computed(() => {
   // --- 新增：如果是 fate 类型，强制优先使用 map 字段 ---
@@ -68,8 +82,8 @@ const handleSearch = () => {
 <template>
   <div class="wrap">
     <img class="type" :src="typeIcon(props.method.type)" />
-    
-    <span 
+
+    <span
       :style="{ color: textColor }"
       :class="{ clickable: !!searchKeyword }"
       @click="handleSearch"
@@ -82,6 +96,7 @@ const handleSearch = () => {
       :purpose="method.type === 'map' ? '怪物位置' : '刷新点'"
       @open="emit('openMap', $event)" />
     <MapButton v-if="pickup" :target="pickup" @open="emit('openMap', $event)" />
+    <MapButton v-if="totem" :target="totem" @open="emit('openMap', $event)" />
 
     <p v-if="!!props.method.note" class="note">{{ props.method.note }}</p>
   </div>

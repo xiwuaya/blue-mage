@@ -17,6 +17,7 @@ const typeMap = {
   '讨伐': 'trail',
   'fate': 'fate',
   '文本': 'special',
+  '图腾': 'totem',
   '寻宝': 'treasure',
   '行会令': 'guildhests',
   '狩猎': 'hunt',
@@ -36,7 +37,7 @@ const oldFields = ['no', 'operation', 'pos', 'type', 'position', 'rank', 'map', 
 const fields = [...oldFields.slice(0, -1), 'text', 'questNpc', 'questMap', 'questPosition', 'quest', 'questId', 'questMapKey', 'mainScenario', 'status'];
 const required = {
   map: ['map', 'mob'], hunt: ['map', 'mob'], levequests: ['map', 'mob'],
-  fate: ['map', 'name', 'mob'], special: ['text'],
+  fate: ['map', 'name', 'mob'], special: ['text'], totem: ['text'],
   ...Object.fromEntries(['raid', 'dungeon', 'trail', 'treasure', 'guildhests', 'carnivale', 'jobquest'].map(type => [type, ['name', 'mob']]))
 };
 

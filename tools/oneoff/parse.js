@@ -76,7 +76,7 @@ const parseLocation = function (location) {
       let match = /Learn (\d+) spells/.exec(place.trim())
       if (match) {
         return {
-          type: 'special',
+          type: 'totem',
           text: `学习 ${match[1]} 个技能后可从异男子嘎希迦(乌尔达哈来生回廊)处获得天青图腾`
         }
       }
@@ -84,7 +84,7 @@ const parseLocation = function (location) {
       match = /Clear (\d+) Stages/.exec(place.trim())
       if (match) {
         return {
-          type: 'special',
+          type: 'totem',
           text: `完成 ${match[1]} 种假面狂欢关卡后可从异男子嘎希迦(乌尔达哈来生回廊)处获得天青图腾`
         }
       }

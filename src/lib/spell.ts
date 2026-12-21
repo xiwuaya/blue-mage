@@ -3,6 +3,7 @@ import rawFateSpawns from "../../tools/data/fate-spawns.json";
 import rawHuntSpawns from "../../tools/data/hunt-spawns.json";
 import rawSpells from "../../tools/data/spells.json";
 import type { SpellStatusArray } from "./interface";
+import { formatQuestCopy } from "./questCopy";
 
 // 1. 在枚举中新增 Treasure
 export enum SpellType {
@@ -12,6 +13,7 @@ export enum SpellType {
   Trail = "trail",
   FATE = "fate",
   Special = "special",
+  Totem = "totem", //新增：图腾兑换
   Treasure = "treasure", // 新增：寻宝
   Guildhests = "guildhests", //新增：行会令
   Hunt = "hunt", //新增：怪物狩猎
@@ -68,11 +70,17 @@ export interface SpellMethodSpecial extends SpellMethodBase {
   text: string;
 }
 
+export interface SpellMethodTotem extends SpellMethodBase {
+  type: SpellType.Totem;
+  text: string;
+}
+
 
 // 3. 将其加入联合类型
 export type SpellMethod =
   | SpellMethodMap
   | SpellMethodSpecial
+  | SpellMethodTotem
   | SpellMethodFate
   | SpellMethodInstance
 
@@ -81,6 +89,8 @@ export interface MethodMapTarget {
   mapKey?: number;
   label: string;
   positions: number[][];
+  /** 地图弹窗标题旁的复制文案；没有任务/兑换信息的地图不设置 */
+  copyText?: string;
 }
 
 const fateSpawns: Record<string, { map: string; positions: number[][] }> = rawFateSpawns;
@@ -104,8 +114,23 @@ export function questMap(method: SpellMethod, showMainScenarioUnlocks = true): M
   const start = method.questStart ?? duty;
   if (!start || (start.mainScenario && !showMainScenarioUnlocks)) return;
   const purpose = duty && !start.quest && !method.questStart ? "对话解锁" : "任务接取";
-  const label = [purpose, start.quest, start.npc].filter(Boolean).join(" · ");
-  return { map: start.map, mapKey: start.mapKey, label, positions: [start.position] };
+  const taskName = (start.quest
+    || ("name" in method ? method.name : "")
+    || ("mob" in method ? method.mob : "")
+    || start.npc).trim();
+  const label = [purpose, taskName, start.npc].filter(Boolean).join(" · ");
+  return {
+    map: start.map,
+    mapKey: start.mapKey,
+    label,
+    positions: [start.position],
+    copyText: formatQuestCopy({
+      name: taskName,
+      npc: start.npc,
+      map: start.map,
+      position: start.position
+    })
+  };
 }
 
 export interface Spell {
@@ -155,9 +180,23 @@ export function renderSpellMethod(method: SpellMethod) {
       return `${method.map}${posText} - ${method.name} - ${method.mob}`;
     }
     case SpellType.Special:
+    case SpellType.Totem:
       return `${method.text}`;
   }
 }
+
+/**
+ * 途径颜色判定。数据里同时存在 "grey" / "#666" 这类写法，统一转小写比较。
+ *
+ * 灰色途径表示「确定无法学会」，任何统计口径都不得把它算作可学习途径；
+ * 红色途径表示「不建议考虑但仍可学会」，是否计入由「隐藏了糟糕的学习途径」
+ * 开关决定。见 docs/adr/0008-grey-pathway-exclusion.md。
+ */
+export const isGreyMethod = (method: { color?: string }) =>
+  ["grey", "#666"].includes((method.color || "").toLowerCase());
+
+export const isRedMethod = (method: { color?: string }) =>
+  ["red", "#ff0000"].includes((method.color || "").toLowerCase());
 
 export const learnedByNo = (spellStatus: SpellStatusArray, no: string) => {
   return spellStatus[indexByNo(no)] === 1;

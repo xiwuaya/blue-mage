@@ -38,5 +38,8 @@ export function spellIconSrcset(s: Spell, book?: boolean) {
 }
 
 export function typeIcon(type: string) {
-  return urlOf(typeIconModules, `./assets/icons/type_${type}.png`);
+  // Totem 复用 special 的图标；不复制一份字节相同的资源，
+  // 否则 Vite 会把两个文件名去重成同一份产物，SSR 预渲染会引用不存在的 hash。
+  const iconName = type === "totem" ? "special" : type;
+  return urlOf(typeIconModules, `./assets/icons/type_${iconName}.png`);
 }
