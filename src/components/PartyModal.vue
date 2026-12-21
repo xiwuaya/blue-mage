@@ -381,7 +381,7 @@ const displayName = (originalIndex: number) => {
 // 按钮外层套 span 承接鼠标事件：禁用态按钮（当前/空槽）在各浏览器里鼠标事件
 // 行为不一致，span 始终可靠；空槽无数据则不弹面板。
 // count 仅队伍预览使用：可一起学习该技能的用户数
-type PreviewEntry = { no: number; name: string; icon: string; srcset: string; action: number; count?: number };
+type PreviewEntry = { no: number; name: string; icon: string; srcset: string; action: number; count?: number; countFull?: boolean };
 
 // 两类预览共用同一个面板与贴靠逻辑，渲染模型字段统一
 type PreviewModel = {
@@ -432,6 +432,7 @@ const parsePreviewList = (text: string): PreviewEntry[] => {
 // 暂时隐藏，也照常按其数据统计（队伍组成不随当前显隐状态改变）。
 const buildTeamPreview = (indices: number[], label: string): PreviewModel => {
   const teamSets = indices.map(spellSetOf);
+  const targetM = typeof m.value === 'string' ? parseInt(m.value) : m.value;
 
   const list: PreviewEntry[] = [];
   for (const spell of spells) {
@@ -449,6 +450,7 @@ const buildTeamPreview = (indices: number[], label: string): PreviewModel => {
       srcset: spellIconSrcset(spell, true),
       action: spell.action,
       count,
+      countFull: !isNaN(targetM) && count === targetM,
     });
   }
 
@@ -884,6 +886,7 @@ onBeforeUnmount(() => {
             <span class="preview-no">No.{{ p.no }}</span>
             <span class="preview-name">{{ p.name }}</span>
             <span v-if="p.count !== undefined" class="preview-count"
+              :class="{ 'count-full': p.countFull }"
               :title="`该队伍中有 ${p.count} 个用户未掌握该技能，可以一起学习`">{{ p.count }}人</span>
           </div>
         </div>
@@ -1282,6 +1285,10 @@ onBeforeUnmount(() => {
   color: #ffbe31;
   font-size: 0.7rem;
   font-variant-numeric: tabular-nums;
+}
+
+.preview-count.count-full {
+  color: #4cd964;
 }
 
 .preview-empty {
