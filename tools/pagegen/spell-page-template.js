@@ -177,12 +177,11 @@ function renderHistory(action) {
     const type = confirmed ? "技能效果调整" : "描述文本变更";
     const html = `<li><strong>${esc(version)}</strong> · ${type}
       <p>${esc(summary)}</p>
-      <details><summary>查看改动前后</summary>
       <div class="history-comparison">
         <div><p>改动前 · ${esc(from)}</p><div class="old wording">${compare(0)}</div></div>
         <div><p>改动后 · ${esc(to)}</p><div class="wording">${compare(1)}</div></div>
       </div>
-      </details><p class="sources">${snapshot(from)} · ${snapshot(to)}${confirmed ? ` · <a href="${notes51}">官方更新笔记</a>` : ""}</p></li>`;
+      <p class="sources">${snapshot(from)} · ${snapshot(to)}${confirmed ? ` · <a href="${notes51}">官方更新笔记</a>` : ""}</p></li>`;
     return {html, version, summary};
   });
   return `<details class="history"><summary><strong>历史变更（${rows.length} 条）</strong>
