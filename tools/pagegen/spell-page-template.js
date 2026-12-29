@@ -406,6 +406,7 @@ function renderSpellPage({
 <meta name="twitter:description" content="${esc(metaDesc)}">
 <meta name="twitter:image" content="${origin}/og-image.png">
 <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="cc892898-1957-4da4-8db1-8ac4319824a3"></script>
 <style>${PAGE_CSS}</style>
 </head>
 <body>
