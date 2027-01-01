@@ -406,7 +406,7 @@ function renderSpellPage({
 <meta name="twitter:description" content="${esc(metaDesc)}">
 <meta name="twitter:image" content="${origin}/og-image.png">
 <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
-<script defer src="https://stats-js.badend.cn/script.js" data-website-id="cc892898-1957-4da4-8db1-8ac4319824a3" data-host-url="https://stats-api.badend.cn"></script>
+<script async src="${base}script.js" data-website-id="cc892898-1957-4da4-8db1-8ac4319824a3" data-host-url="https://stats-api.badend.cn"></script>
 <style>${PAGE_CSS}</style>
 </head>
 <body>
